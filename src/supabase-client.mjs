@@ -1,0 +1,276 @@
+// Only the public publishable/anon key belongs here. Game data comes from RPCs.
+export class ApiError extends Error {
+  constructor(status, body) {
+    super(
+      body?.message ||
+        body?.msg ||
+        body?.error_description ||
+        `Request failed (${status})`,
+    );
+    this.status = status;
+    this.code = body?.code;
+  }
+}
+
+export function createGameClient({
+  url,
+  key,
+  storage = globalThis.localStorage,
+  fetch: request = globalThis.fetch,
+  now = Date.now,
+  WebSocket: Socket = globalThis.WebSocket,
+}) {
+  const base = new URL(url);
+  if (!["https:", "http:"].includes(base.protocol))
+    throw new Error("Invalid Supabase URL");
+  if (!key) throw new Error("Supabase public key is required");
+  const root = base.href.replace(/\/$/, "");
+  const storageKey = `mom-game-session:${root}`;
+  let session;
+  try {
+    session = JSON.parse(storage?.getItem(storageKey) || "null");
+  } catch {
+    session = null;
+  }
+  let authenticating;
+
+  async function send(path, body, token, signal) {
+    const response = await request(`${root}${path}`, {
+      method: "POST",
+      signal,
+      headers: {
+        apikey: key,
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(body),
+    });
+    const text = await response.text();
+    let data;
+    try {
+      data = text ? JSON.parse(text) : null;
+    } catch {
+      data = null;
+    }
+    if (!response.ok) throw new ApiError(response.status, data);
+    return data;
+  }
+
+  async function authenticate() {
+    if (session?.access_token && session.expires_at * 1000 > now() + 60000)
+      return session;
+    if (authenticating) return authenticating;
+    authenticating = (async () => {
+      let next;
+      if (session?.refresh_token) {
+        // Do not silently replace an identity after a failed refresh: room access
+        // belongs to that identity and must be restored with the recovery code.
+        next = await send("/auth/v1/token?grant_type=refresh_token", {
+          refresh_token: session.refresh_token,
+        });
+      } else {
+        next = await send("/auth/v1/signup", { data: {} });
+      }
+      if (!next?.access_token || !next?.refresh_token)
+        throw new Error("Anonymous authentication returned no session");
+      session = {
+        ...next,
+        expires_at:
+          next.expires_at ?? Math.floor(now() / 1000) + next.expires_in,
+      };
+      storage?.setItem(storageKey, JSON.stringify(session));
+      return session;
+    })();
+    try {
+      return await authenticating;
+    } finally {
+      authenticating = undefined;
+    }
+  }
+
+  async function rpc(name, body, signal) {
+    const auth = await authenticate();
+    // Never retry writes automatically; a lost response may follow a committed write.
+    return send(`/rest/v1/rpc/${name}`, body, auth.access_token, signal);
+  }
+  const codeArgs = (code) => ({ p_code: code.trim().toUpperCase() });
+  const client = {
+    authenticate,
+    createRoom: (
+      languagePack = "be-ru",
+      requestId = globalThis.crypto.randomUUID(),
+    ) =>
+      rpc("create_room", {
+        p_language_pack: languagePack,
+        p_request_id: requestId,
+      }),
+    joinRoom: (code, name, avatar) =>
+      rpc("join_room", { ...codeArgs(code), p_name: name, p_avatar: avatar }),
+    recoverPlayer: (code, recoveryCode) =>
+      rpc("recover_player", {
+        ...codeArgs(code),
+        p_recovery_code: recoveryCode,
+      }),
+    snapshot: (code, signal) => rpc("get_snapshot", codeArgs(code), signal),
+    start: (code) => rpc("start_game", codeArgs(code)),
+    advance: (code, version) =>
+      rpc("advance_game", { ...codeArgs(code), p_expected_version: version }),
+    close: (code, questionId) =>
+      rpc("close_question", { ...codeArgs(code), p_question_id: questionId }),
+    answer: (code, questionId, slot) => {
+      if (!Number.isInteger(slot) || slot < 0 || slot > 3)
+        throw new RangeError("Answer slot must be 0–3");
+      return rpc("submit_answer", {
+        ...codeArgs(code),
+        p_question_id: questionId,
+        p_slot: slot,
+      });
+    },
+    rematch: (code, gameId) =>
+      rpc("rematch", { ...codeArgs(code), p_game_id: gameId }),
+    history: (code) => rpc("get_game_history", codeArgs(code)),
+    // Realtime carries revision notifications only; RPC remains authoritative.
+    // Polling also reconciles missed events and disconnected sockets.
+    watch(code, onSnapshot, onError, interval = 1500) {
+      let stopped = false,
+        running = false,
+        queued = false;
+      let timer,
+        retry,
+        heartbeat,
+        socket,
+        roomId,
+        joined = false,
+        ref = 0;
+      const controller = new AbortController();
+      const topic = `realtime:room:${code}`;
+      function push(event, payload) {
+        if (socket?.readyState === 1)
+          socket.send(
+            JSON.stringify({ topic, event, payload, ref: String(++ref) }),
+          );
+      }
+      function connect() {
+        if (stopped || !Socket || !roomId) return;
+        void authenticate()
+          .then((auth) => {
+            if (stopped) return;
+            const ws = new URL(`${root}/realtime/v1/websocket`);
+            ws.protocol = ws.protocol === "https:" ? "wss:" : "ws:";
+            ws.searchParams.set("apikey", key);
+            ws.searchParams.set("vsn", "1.0.0");
+            const current = new Socket(ws.href);
+            socket = current;
+            current.onopen = () => {
+              push("phx_join", {
+                config: {
+                  broadcast: { self: false },
+                  presence: { key: "" },
+                  postgres_changes: [
+                    {
+                      event: "*",
+                      schema: "public",
+                      table: "room_signals",
+                      filter: `room_id=eq.${roomId}`,
+                    },
+                  ],
+                },
+                access_token: auth.access_token,
+              });
+              heartbeat = setInterval(() => {
+                if (current.readyState === 1)
+                  current.send(
+                    JSON.stringify({
+                      topic: "phoenix",
+                      event: "heartbeat",
+                      payload: {},
+                      ref: String(++ref),
+                    }),
+                  );
+                void authenticate()
+                  .then((next) => {
+                    if (!stopped && current === socket)
+                      push("access_token", { access_token: next.access_token });
+                  })
+                  .catch(() => current.close());
+              }, 25000);
+            };
+            current.onmessage = (event) => {
+              if (stopped || current !== socket) return;
+              let data;
+              try {
+                data = JSON.parse(event.data);
+              } catch {
+                return;
+              }
+              if (data.topic !== topic) return;
+              if (
+                data.event === "phx_reply" &&
+                data.payload?.response?.postgres_changes
+              ) {
+                joined = data.payload.status === "ok";
+                void poll();
+              }
+              if (data.event === "postgres_changes") void poll();
+              if (
+                ["phx_error", "phx_close"].includes(data.event) ||
+                data.payload?.status === "error"
+              )
+                current.close();
+            };
+            current.onerror = () => current.close();
+            current.onclose = () => {
+              clearInterval(heartbeat);
+              joined = false;
+              if (!stopped) {
+                retry = setTimeout(connect, 5000);
+                void poll();
+              }
+            };
+          })
+          .catch(() => {
+            if (!stopped) retry = setTimeout(connect, 5000);
+          });
+      }
+      async function poll() {
+        if (stopped) return;
+        if (running) {
+          queued = true;
+          return;
+        }
+        clearTimeout(timer);
+        running = true;
+        try {
+          const snapshot = await client.snapshot(code, controller.signal);
+          if (!stopped) {
+            onSnapshot(snapshot);
+            if (!roomId && snapshot.roomId) {
+              roomId = snapshot.roomId;
+              connect();
+            }
+          }
+        } catch (error) {
+          if (!stopped) onError(error);
+        } finally {
+          running = false;
+          if (!stopped) {
+            if (queued) {
+              queued = false;
+              void poll();
+            } else timer = setTimeout(poll, joined ? 15000 : interval);
+          }
+        }
+      }
+      void poll();
+      return () => {
+        stopped = true;
+        clearTimeout(timer);
+        clearTimeout(retry);
+        clearInterval(heartbeat);
+        controller.abort();
+        socket?.close();
+      };
+    },
+  };
+  return client;
+}

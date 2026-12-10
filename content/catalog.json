@@ -1,0 +1,5308 @@
+{
+  "schemaVersion": 1,
+  "languagePack": "be-ru",
+  "questions": [
+    {
+      "key": "r1-sun",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Сонца"
+      },
+      "options": [
+        {
+          "text": "солнце",
+          "label": "Сонца — солнце"
+        },
+        {
+          "text": "яблоко",
+          "label": "Яблык — яблоко"
+        },
+        {
+          "text": "носки",
+          "label": "Шкарпэткі — носки"
+        },
+        {
+          "text": "карандаш",
+          "label": "Аловак — карандаш"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-apple",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Яблык"
+      },
+      "options": [
+        {
+          "text": "яблоко",
+          "label": "Яблык — яблоко"
+        },
+        {
+          "text": "дом",
+          "label": "Дом — дом"
+        },
+        {
+          "text": "зонт",
+          "label": "Парасон — зонт"
+        },
+        {
+          "text": "тетрадь",
+          "label": "Сшытак — тетрадь"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-house",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Дом"
+      },
+      "options": [
+        {
+          "text": "дом",
+          "label": "Дом — дом"
+        },
+        {
+          "text": "тыква",
+          "label": "Гарбуз — тыква"
+        },
+        {
+          "text": "полотенце",
+          "label": "Ручнік — полотенце"
+        },
+        {
+          "text": "пуговица",
+          "label": "Гузік — пуговица"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-pumpkin",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Гарбуз"
+      },
+      "options": [
+        {
+          "text": "тыква",
+          "label": "Гарбуз — тыква"
+        },
+        {
+          "text": "арбуз",
+          "label": "Кавун — арбуз"
+        },
+        {
+          "text": "ковёр",
+          "label": "Дыван — ковёр"
+        },
+        {
+          "text": "шляпа",
+          "label": "Капялюш — шляпа"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-watermelon",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Кавун"
+      },
+      "options": [
+        {
+          "text": "арбуз",
+          "label": "Кавун — арбуз"
+        },
+        {
+          "text": "свёкла",
+          "label": "Бурак — свёкла"
+        },
+        {
+          "text": "диван",
+          "label": "Канапа — диван"
+        },
+        {
+          "text": "платье",
+          "label": "Сукенка — платье"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-beet",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Бурак"
+      },
+      "options": [
+        {
+          "text": "свёкла",
+          "label": "Бурак — свёкла"
+        },
+        {
+          "text": "дыня",
+          "label": "Дыня — дыня"
+        },
+        {
+          "text": "чай",
+          "label": "Гарбата — чай"
+        },
+        {
+          "text": "юбка",
+          "label": "Спадніца — юбка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-melon",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Дыня"
+      },
+      "options": [
+        {
+          "text": "дыня",
+          "label": "Дыня — дыня"
+        },
+        {
+          "text": "носки",
+          "label": "Шкарпэткі — носки"
+        },
+        {
+          "text": "карандаш",
+          "label": "Аловак — карандаш"
+        },
+        {
+          "text": "рубашка",
+          "label": "Кашуля — рубашка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-socks",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Шкарпэткі"
+      },
+      "options": [
+        {
+          "text": "носки",
+          "label": "Шкарпэткі — носки"
+        },
+        {
+          "text": "зонт",
+          "label": "Парасон — зонт"
+        },
+        {
+          "text": "тетрадь",
+          "label": "Сшытак — тетрадь"
+        },
+        {
+          "text": "вилка",
+          "label": "Відэлец — вилка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-umbrella",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Парасон"
+      },
+      "options": [
+        {
+          "text": "зонт",
+          "label": "Парасон — зонт"
+        },
+        {
+          "text": "полотенце",
+          "label": "Ручнік — полотенце"
+        },
+        {
+          "text": "пуговица",
+          "label": "Гузік — пуговица"
+        },
+        {
+          "text": "тарелка",
+          "label": "Талерка — тарелка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-towel",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Ручнік"
+      },
+      "options": [
+        {
+          "text": "полотенце",
+          "label": "Ручнік — полотенце"
+        },
+        {
+          "text": "ковёр",
+          "label": "Дыван — ковёр"
+        },
+        {
+          "text": "шляпа",
+          "label": "Капялюш — шляпа"
+        },
+        {
+          "text": "поезд",
+          "label": "Цягнік — поезд"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-rug",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Дыван"
+      },
+      "options": [
+        {
+          "text": "ковёр",
+          "label": "Дыван — ковёр"
+        },
+        {
+          "text": "диван",
+          "label": "Канапа — диван"
+        },
+        {
+          "text": "платье",
+          "label": "Сукенка — платье"
+        },
+        {
+          "text": "велосипед",
+          "label": "Ровар — велосипед"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-sofa",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Канапа"
+      },
+      "options": [
+        {
+          "text": "диван",
+          "label": "Канапа — диван"
+        },
+        {
+          "text": "чай",
+          "label": "Гарбата — чай"
+        },
+        {
+          "text": "юбка",
+          "label": "Спадніца — юбка"
+        },
+        {
+          "text": "зеркало",
+          "label": "Люстэрка — зеркало"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-tea",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Гарбата"
+      },
+      "options": [
+        {
+          "text": "чай",
+          "label": "Гарбата — чай"
+        },
+        {
+          "text": "карандаш",
+          "label": "Аловак — карандаш"
+        },
+        {
+          "text": "рубашка",
+          "label": "Кашуля — рубашка"
+        },
+        {
+          "text": "клубника",
+          "label": "Трускаўка — клубника"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-pencil",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Аловак"
+      },
+      "options": [
+        {
+          "text": "карандаш",
+          "label": "Аловак — карандаш"
+        },
+        {
+          "text": "тетрадь",
+          "label": "Сшытак — тетрадь"
+        },
+        {
+          "text": "вилка",
+          "label": "Відэлец — вилка"
+        },
+        {
+          "text": "лук",
+          "label": "Цыбуля — лук"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-notebook",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Сшытак"
+      },
+      "options": [
+        {
+          "text": "тетрадь",
+          "label": "Сшытак — тетрадь"
+        },
+        {
+          "text": "пуговица",
+          "label": "Гузік — пуговица"
+        },
+        {
+          "text": "тарелка",
+          "label": "Талерка — тарелка"
+        },
+        {
+          "text": "книга",
+          "label": "Кніга — книга"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-button",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Гузік"
+      },
+      "options": [
+        {
+          "text": "пуговица",
+          "label": "Гузік — пуговица"
+        },
+        {
+          "text": "шляпа",
+          "label": "Капялюш — шляпа"
+        },
+        {
+          "text": "поезд",
+          "label": "Цягнік — поезд"
+        },
+        {
+          "text": "ключ",
+          "label": "Ключ — ключ"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-hat",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Капялюш"
+      },
+      "options": [
+        {
+          "text": "шляпа",
+          "label": "Капялюш — шляпа"
+        },
+        {
+          "text": "платье",
+          "label": "Сукенка — платье"
+        },
+        {
+          "text": "велосипед",
+          "label": "Ровар — велосипед"
+        },
+        {
+          "text": "гриб",
+          "label": "Грыб — гриб"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-dress",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Сукенка"
+      },
+      "options": [
+        {
+          "text": "платье",
+          "label": "Сукенка — платье"
+        },
+        {
+          "text": "юбка",
+          "label": "Спадніца — юбка"
+        },
+        {
+          "text": "зеркало",
+          "label": "Люстэрка — зеркало"
+        },
+        {
+          "text": "стул",
+          "label": "Крэсла — стул"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-skirt",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Спадніца"
+      },
+      "options": [
+        {
+          "text": "юбка",
+          "label": "Спадніца — юбка"
+        },
+        {
+          "text": "рубашка",
+          "label": "Кашуля — рубашка"
+        },
+        {
+          "text": "клубника",
+          "label": "Трускаўка — клубника"
+        },
+        {
+          "text": "часы",
+          "label": "Гадзіннік — часы"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-shirt",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Кашуля"
+      },
+      "options": [
+        {
+          "text": "рубашка",
+          "label": "Кашуля — рубашка"
+        },
+        {
+          "text": "вилка",
+          "label": "Відэлец — вилка"
+        },
+        {
+          "text": "лук",
+          "label": "Цыбуля — лук"
+        },
+        {
+          "text": "воздушный шар",
+          "label": "Паветраны шар — воздушный шар"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-fork",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Відэлец"
+      },
+      "options": [
+        {
+          "text": "вилка",
+          "label": "Відэлец — вилка"
+        },
+        {
+          "text": "тарелка",
+          "label": "Талерка — тарелка"
+        },
+        {
+          "text": "книга",
+          "label": "Кніга — книга"
+        },
+        {
+          "text": "лист дерева",
+          "label": "Ліст дрэва — лист дерева"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-plate",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Талерка"
+      },
+      "options": [
+        {
+          "text": "тарелка",
+          "label": "Талерка — тарелка"
+        },
+        {
+          "text": "поезд",
+          "label": "Цягнік — поезд"
+        },
+        {
+          "text": "ключ",
+          "label": "Ключ — ключ"
+        },
+        {
+          "text": "подарок",
+          "label": "Падарунак — подарок"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-train",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Цягнік"
+      },
+      "options": [
+        {
+          "text": "поезд",
+          "label": "Цягнік — поезд"
+        },
+        {
+          "text": "велосипед",
+          "label": "Ровар — велосипед"
+        },
+        {
+          "text": "гриб",
+          "label": "Грыб — гриб"
+        },
+        {
+          "text": "гвоздь",
+          "label": "Цвік — гвоздь"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-bike",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Ровар"
+      },
+      "options": [
+        {
+          "text": "велосипед",
+          "label": "Ровар — велосипед"
+        },
+        {
+          "text": "зеркало",
+          "label": "Люстэрка — зеркало"
+        },
+        {
+          "text": "стул",
+          "label": "Крэсла — стул"
+        },
+        {
+          "text": "ложка",
+          "label": "Лыжка — ложка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-mirror",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Люстэрка"
+      },
+      "options": [
+        {
+          "text": "зеркало",
+          "label": "Люстэрка — зеркало"
+        },
+        {
+          "text": "клубника",
+          "label": "Трускаўка — клубника"
+        },
+        {
+          "text": "часы",
+          "label": "Гадзіннік — часы"
+        },
+        {
+          "text": "ножницы",
+          "label": "Нажніцы — ножницы"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-strawberry",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Трускаўка"
+      },
+      "options": [
+        {
+          "text": "клубника",
+          "label": "Трускаўка — клубника"
+        },
+        {
+          "text": "лук",
+          "label": "Цыбуля — лук"
+        },
+        {
+          "text": "воздушный шар",
+          "label": "Паветраны шар — воздушный шар"
+        },
+        {
+          "text": "расчёска",
+          "label": "Грабянец — расчёска"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-onion",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Цыбуля"
+      },
+      "options": [
+        {
+          "text": "лук",
+          "label": "Цыбуля — лук"
+        },
+        {
+          "text": "книга",
+          "label": "Кніга — книга"
+        },
+        {
+          "text": "лист дерева",
+          "label": "Ліст дрэва — лист дерева"
+        },
+        {
+          "text": "морковь",
+          "label": "Морква — морковь"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-book",
+      "version": 1,
+      "round": 1,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Кніга"
+      },
+      "options": [
+        {
+          "text": "книга",
+          "label": "Кніга — книга"
+        },
+        {
+          "text": "ключ",
+          "label": "Ключ — ключ"
+        },
+        {
+          "text": "подарок",
+          "label": "Падарунак — подарок"
+        },
+        {
+          "text": "груша",
+          "label": "Груша — груша"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-key",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Ключ"
+      },
+      "options": [
+        {
+          "text": "ключ",
+          "label": "Ключ — ключ"
+        },
+        {
+          "text": "гриб",
+          "label": "Грыб — гриб"
+        },
+        {
+          "text": "гвоздь",
+          "label": "Цвік — гвоздь"
+        },
+        {
+          "text": "огурец",
+          "label": "Агурок — огурец"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-mushroom",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Грыб"
+      },
+      "options": [
+        {
+          "text": "гриб",
+          "label": "Грыб — гриб"
+        },
+        {
+          "text": "стул",
+          "label": "Крэсла — стул"
+        },
+        {
+          "text": "ложка",
+          "label": "Лыжка — ложка"
+        },
+        {
+          "text": "картофелина",
+          "label": "Бульбіна — картофелина"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-chair",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Крэсла"
+      },
+      "options": [
+        {
+          "text": "стул",
+          "label": "Крэсла — стул"
+        },
+        {
+          "text": "часы",
+          "label": "Гадзіннік — часы"
+        },
+        {
+          "text": "ножницы",
+          "label": "Нажніцы — ножницы"
+        },
+        {
+          "text": "снежинка",
+          "label": "Сняжынка — снежинка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-clock",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Гадзіннік"
+      },
+      "options": [
+        {
+          "text": "часы",
+          "label": "Гадзіннік — часы"
+        },
+        {
+          "text": "воздушный шар",
+          "label": "Паветраны шар — воздушный шар"
+        },
+        {
+          "text": "расчёска",
+          "label": "Грабянец — расчёска"
+        },
+        {
+          "text": "солнце",
+          "label": "Сонца — солнце"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-balloon",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Паветраны шар"
+      },
+      "options": [
+        {
+          "text": "воздушный шар",
+          "label": "Паветраны шар — воздушный шар"
+        },
+        {
+          "text": "лист дерева",
+          "label": "Ліст дрэва — лист дерева"
+        },
+        {
+          "text": "морковь",
+          "label": "Морква — морковь"
+        },
+        {
+          "text": "яблоко",
+          "label": "Яблык — яблоко"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-leaf",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Ліст дрэва"
+      },
+      "options": [
+        {
+          "text": "лист дерева",
+          "label": "Ліст дрэва — лист дерева"
+        },
+        {
+          "text": "подарок",
+          "label": "Падарунак — подарок"
+        },
+        {
+          "text": "груша",
+          "label": "Груша — груша"
+        },
+        {
+          "text": "дом",
+          "label": "Дом — дом"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-gift",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Падарунак"
+      },
+      "options": [
+        {
+          "text": "подарок",
+          "label": "Падарунак — подарок"
+        },
+        {
+          "text": "гвоздь",
+          "label": "Цвік — гвоздь"
+        },
+        {
+          "text": "огурец",
+          "label": "Агурок — огурец"
+        },
+        {
+          "text": "тыква",
+          "label": "Гарбуз — тыква"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-nail",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Цвік"
+      },
+      "options": [
+        {
+          "text": "гвоздь",
+          "label": "Цвік — гвоздь"
+        },
+        {
+          "text": "ложка",
+          "label": "Лыжка — ложка"
+        },
+        {
+          "text": "картофелина",
+          "label": "Бульбіна — картофелина"
+        },
+        {
+          "text": "арбуз",
+          "label": "Кавун — арбуз"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-spoon",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Лыжка"
+      },
+      "options": [
+        {
+          "text": "ложка",
+          "label": "Лыжка — ложка"
+        },
+        {
+          "text": "ножницы",
+          "label": "Нажніцы — ножницы"
+        },
+        {
+          "text": "снежинка",
+          "label": "Сняжынка — снежинка"
+        },
+        {
+          "text": "свёкла",
+          "label": "Бурак — свёкла"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-scissors",
+      "version": 1,
+      "round": 1,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Нажніцы"
+      },
+      "options": [
+        {
+          "text": "ножницы",
+          "label": "Нажніцы — ножницы"
+        },
+        {
+          "text": "расчёска",
+          "label": "Грабянец — расчёска"
+        },
+        {
+          "text": "солнце",
+          "label": "Сонца — солнце"
+        },
+        {
+          "text": "дыня",
+          "label": "Дыня — дыня"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-comb",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Грабянец"
+      },
+      "options": [
+        {
+          "text": "расчёска",
+          "label": "Грабянец — расчёска"
+        },
+        {
+          "text": "морковь",
+          "label": "Морква — морковь"
+        },
+        {
+          "text": "яблоко",
+          "label": "Яблык — яблоко"
+        },
+        {
+          "text": "носки",
+          "label": "Шкарпэткі — носки"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-carrot",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Морква"
+      },
+      "options": [
+        {
+          "text": "морковь",
+          "label": "Морква — морковь"
+        },
+        {
+          "text": "груша",
+          "label": "Груша — груша"
+        },
+        {
+          "text": "дом",
+          "label": "Дом — дом"
+        },
+        {
+          "text": "зонт",
+          "label": "Парасон — зонт"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-pear",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Груша"
+      },
+      "options": [
+        {
+          "text": "груша",
+          "label": "Груша — груша"
+        },
+        {
+          "text": "огурец",
+          "label": "Агурок — огурец"
+        },
+        {
+          "text": "тыква",
+          "label": "Гарбуз — тыква"
+        },
+        {
+          "text": "полотенце",
+          "label": "Ручнік — полотенце"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-cucumber",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Агурок"
+      },
+      "options": [
+        {
+          "text": "огурец",
+          "label": "Агурок — огурец"
+        },
+        {
+          "text": "картофелина",
+          "label": "Бульбіна — картофелина"
+        },
+        {
+          "text": "арбуз",
+          "label": "Кавун — арбуз"
+        },
+        {
+          "text": "ковёр",
+          "label": "Дыван — ковёр"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-potato",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Бульбіна"
+      },
+      "options": [
+        {
+          "text": "картофелина",
+          "label": "Бульбіна — картофелина"
+        },
+        {
+          "text": "снежинка",
+          "label": "Сняжынка — снежинка"
+        },
+        {
+          "text": "свёкла",
+          "label": "Бурак — свёкла"
+        },
+        {
+          "text": "диван",
+          "label": "Канапа — диван"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r1-snowflake",
+      "version": 1,
+      "round": 1,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Сняжынка"
+      },
+      "options": [
+        {
+          "text": "снежинка",
+          "label": "Сняжынка — снежинка"
+        },
+        {
+          "text": "солнце",
+          "label": "Сонца — солнце"
+        },
+        {
+          "text": "дыня",
+          "label": "Дыня — дыня"
+        },
+        {
+          "text": "чай",
+          "label": "Гарбата — чай"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      }
+    },
+    {
+      "key": "r2-sun",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Сонца"
+      },
+      "options": [
+        {
+          "image": "asset-27756f050e14a1cb",
+          "label": "Сонца — солнце"
+        },
+        {
+          "image": "asset-3a7bd3e2360a3d29",
+          "label": "Яблык — яблоко"
+        },
+        {
+          "image": "asset-54f6d9fbe8ee576f",
+          "label": "Шкарпэткі — носки"
+        },
+        {
+          "image": "asset-13809668fb436386",
+          "label": "Аловак — карандаш"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-apple",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Яблык"
+      },
+      "options": [
+        {
+          "image": "asset-3a7bd3e2360a3d29",
+          "label": "Яблык — яблоко"
+        },
+        {
+          "image": "asset-d6e21286621a8586",
+          "label": "Дом — дом"
+        },
+        {
+          "image": "asset-2974744982f08b20",
+          "label": "Парасон — зонт"
+        },
+        {
+          "image": "asset-b53bcf919f24746d",
+          "label": "Сшытак — тетрадь"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-house",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Дом"
+      },
+      "options": [
+        {
+          "image": "asset-d6e21286621a8586",
+          "label": "Дом — дом"
+        },
+        {
+          "image": "asset-ff48e511e1638fc3",
+          "label": "Гарбуз — тыква"
+        },
+        {
+          "image": "asset-10ca50a8a7148afd",
+          "label": "Ручнік — полотенце"
+        },
+        {
+          "image": "asset-c3e2d78f3ff33572",
+          "label": "Гузік — пуговица"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-pumpkin",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Гарбуз"
+      },
+      "options": [
+        {
+          "image": "asset-ff48e511e1638fc3",
+          "label": "Гарбуз — тыква"
+        },
+        {
+          "image": "asset-31a2d5282683edb3",
+          "label": "Кавун — арбуз"
+        },
+        {
+          "image": "asset-9fdaa7ee3f13a29e",
+          "label": "Дыван — ковёр"
+        },
+        {
+          "image": "asset-18e1dd392168f601",
+          "label": "Капялюш — шляпа"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-watermelon",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Кавун"
+      },
+      "options": [
+        {
+          "image": "asset-31a2d5282683edb3",
+          "label": "Кавун — арбуз"
+        },
+        {
+          "image": "asset-8ff449dcfa6e7bb6",
+          "label": "Бурак — свёкла"
+        },
+        {
+          "image": "asset-d32ce7bf0277fd2c",
+          "label": "Канапа — диван"
+        },
+        {
+          "image": "asset-5b612edb571c479d",
+          "label": "Сукенка — платье"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-beet",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Бурак"
+      },
+      "options": [
+        {
+          "image": "asset-8ff449dcfa6e7bb6",
+          "label": "Бурак — свёкла"
+        },
+        {
+          "image": "asset-a73860a05ec07cb9",
+          "label": "Дыня — дыня"
+        },
+        {
+          "image": "asset-a9f74d1ec36ebdeb",
+          "label": "Гарбата — чай"
+        },
+        {
+          "image": "asset-3abafce5bc548613",
+          "label": "Спадніца — юбка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-melon",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Дыня"
+      },
+      "options": [
+        {
+          "image": "asset-a73860a05ec07cb9",
+          "label": "Дыня — дыня"
+        },
+        {
+          "image": "asset-54f6d9fbe8ee576f",
+          "label": "Шкарпэткі — носки"
+        },
+        {
+          "image": "asset-13809668fb436386",
+          "label": "Аловак — карандаш"
+        },
+        {
+          "image": "asset-a52514252adf8606",
+          "label": "Кашуля — рубашка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-socks",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Шкарпэткі"
+      },
+      "options": [
+        {
+          "image": "asset-54f6d9fbe8ee576f",
+          "label": "Шкарпэткі — носки"
+        },
+        {
+          "image": "asset-2974744982f08b20",
+          "label": "Парасон — зонт"
+        },
+        {
+          "image": "asset-b53bcf919f24746d",
+          "label": "Сшытак — тетрадь"
+        },
+        {
+          "image": "asset-8d0c7ac992af2f49",
+          "label": "Відэлец — вилка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-umbrella",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Парасон"
+      },
+      "options": [
+        {
+          "image": "asset-2974744982f08b20",
+          "label": "Парасон — зонт"
+        },
+        {
+          "image": "asset-10ca50a8a7148afd",
+          "label": "Ручнік — полотенце"
+        },
+        {
+          "image": "asset-c3e2d78f3ff33572",
+          "label": "Гузік — пуговица"
+        },
+        {
+          "image": "asset-3b56c3520006aaeb",
+          "label": "Талерка — тарелка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-towel",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Ручнік"
+      },
+      "options": [
+        {
+          "image": "asset-10ca50a8a7148afd",
+          "label": "Ручнік — полотенце"
+        },
+        {
+          "image": "asset-9fdaa7ee3f13a29e",
+          "label": "Дыван — ковёр"
+        },
+        {
+          "image": "asset-18e1dd392168f601",
+          "label": "Капялюш — шляпа"
+        },
+        {
+          "image": "asset-116f54c41d0405db",
+          "label": "Цягнік — поезд"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-rug",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Дыван"
+      },
+      "options": [
+        {
+          "image": "asset-9fdaa7ee3f13a29e",
+          "label": "Дыван — ковёр"
+        },
+        {
+          "image": "asset-d32ce7bf0277fd2c",
+          "label": "Канапа — диван"
+        },
+        {
+          "image": "asset-5b612edb571c479d",
+          "label": "Сукенка — платье"
+        },
+        {
+          "image": "asset-163c18e0068f0a59",
+          "label": "Ровар — велосипед"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-sofa",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Канапа"
+      },
+      "options": [
+        {
+          "image": "asset-d32ce7bf0277fd2c",
+          "label": "Канапа — диван"
+        },
+        {
+          "image": "asset-a9f74d1ec36ebdeb",
+          "label": "Гарбата — чай"
+        },
+        {
+          "image": "asset-3abafce5bc548613",
+          "label": "Спадніца — юбка"
+        },
+        {
+          "image": "asset-00154761637ca746",
+          "label": "Люстэрка — зеркало"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-tea",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Гарбата"
+      },
+      "options": [
+        {
+          "image": "asset-a9f74d1ec36ebdeb",
+          "label": "Гарбата — чай"
+        },
+        {
+          "image": "asset-13809668fb436386",
+          "label": "Аловак — карандаш"
+        },
+        {
+          "image": "asset-a52514252adf8606",
+          "label": "Кашуля — рубашка"
+        },
+        {
+          "image": "asset-5e737f891db11754",
+          "label": "Трускаўка — клубника"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-pencil",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Аловак"
+      },
+      "options": [
+        {
+          "image": "asset-13809668fb436386",
+          "label": "Аловак — карандаш"
+        },
+        {
+          "image": "asset-b53bcf919f24746d",
+          "label": "Сшытак — тетрадь"
+        },
+        {
+          "image": "asset-8d0c7ac992af2f49",
+          "label": "Відэлец — вилка"
+        },
+        {
+          "image": "asset-288971671685b8da",
+          "label": "Цыбуля — лук"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-notebook",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Сшытак"
+      },
+      "options": [
+        {
+          "image": "asset-b53bcf919f24746d",
+          "label": "Сшытак — тетрадь"
+        },
+        {
+          "image": "asset-c3e2d78f3ff33572",
+          "label": "Гузік — пуговица"
+        },
+        {
+          "image": "asset-3b56c3520006aaeb",
+          "label": "Талерка — тарелка"
+        },
+        {
+          "image": "asset-92719fe0cf8cd515",
+          "label": "Кніга — книга"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-button",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Гузік"
+      },
+      "options": [
+        {
+          "image": "asset-c3e2d78f3ff33572",
+          "label": "Гузік — пуговица"
+        },
+        {
+          "image": "asset-18e1dd392168f601",
+          "label": "Капялюш — шляпа"
+        },
+        {
+          "image": "asset-116f54c41d0405db",
+          "label": "Цягнік — поезд"
+        },
+        {
+          "image": "asset-2c70e12b7a0646f9",
+          "label": "Ключ — ключ"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-hat",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Капялюш"
+      },
+      "options": [
+        {
+          "image": "asset-18e1dd392168f601",
+          "label": "Капялюш — шляпа"
+        },
+        {
+          "image": "asset-5b612edb571c479d",
+          "label": "Сукенка — платье"
+        },
+        {
+          "image": "asset-163c18e0068f0a59",
+          "label": "Ровар — велосипед"
+        },
+        {
+          "image": "asset-5ef2c394d5b63e41",
+          "label": "Грыб — гриб"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-dress",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Сукенка"
+      },
+      "options": [
+        {
+          "image": "asset-5b612edb571c479d",
+          "label": "Сукенка — платье"
+        },
+        {
+          "image": "asset-3abafce5bc548613",
+          "label": "Спадніца — юбка"
+        },
+        {
+          "image": "asset-00154761637ca746",
+          "label": "Люстэрка — зеркало"
+        },
+        {
+          "image": "asset-3d7eb3d3dab17ee5",
+          "label": "Крэсла — стул"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-skirt",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Спадніца"
+      },
+      "options": [
+        {
+          "image": "asset-3abafce5bc548613",
+          "label": "Спадніца — юбка"
+        },
+        {
+          "image": "asset-a52514252adf8606",
+          "label": "Кашуля — рубашка"
+        },
+        {
+          "image": "asset-5e737f891db11754",
+          "label": "Трускаўка — клубника"
+        },
+        {
+          "image": "asset-d8198efa3604d164",
+          "label": "Гадзіннік — часы"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-shirt",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Кашуля"
+      },
+      "options": [
+        {
+          "image": "asset-a52514252adf8606",
+          "label": "Кашуля — рубашка"
+        },
+        {
+          "image": "asset-8d0c7ac992af2f49",
+          "label": "Відэлец — вилка"
+        },
+        {
+          "image": "asset-288971671685b8da",
+          "label": "Цыбуля — лук"
+        },
+        {
+          "image": "asset-00477ad8a4431d45",
+          "label": "Паветраны шар — воздушный шар"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-fork",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Відэлец"
+      },
+      "options": [
+        {
+          "image": "asset-8d0c7ac992af2f49",
+          "label": "Відэлец — вилка"
+        },
+        {
+          "image": "asset-3b56c3520006aaeb",
+          "label": "Талерка — тарелка"
+        },
+        {
+          "image": "asset-92719fe0cf8cd515",
+          "label": "Кніга — книга"
+        },
+        {
+          "image": "asset-9f91161f43433e49",
+          "label": "Ліст дрэва — лист дерева"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-plate",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Талерка"
+      },
+      "options": [
+        {
+          "image": "asset-3b56c3520006aaeb",
+          "label": "Талерка — тарелка"
+        },
+        {
+          "image": "asset-116f54c41d0405db",
+          "label": "Цягнік — поезд"
+        },
+        {
+          "image": "asset-2c70e12b7a0646f9",
+          "label": "Ключ — ключ"
+        },
+        {
+          "image": "asset-a1954b15a7459a2f",
+          "label": "Падарунак — подарок"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-train",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Цягнік"
+      },
+      "options": [
+        {
+          "image": "asset-116f54c41d0405db",
+          "label": "Цягнік — поезд"
+        },
+        {
+          "image": "asset-163c18e0068f0a59",
+          "label": "Ровар — велосипед"
+        },
+        {
+          "image": "asset-5ef2c394d5b63e41",
+          "label": "Грыб — гриб"
+        },
+        {
+          "image": "asset-0ac41a0ec75bfa52",
+          "label": "Цвік — гвоздь"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-bike",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Ровар"
+      },
+      "options": [
+        {
+          "image": "asset-163c18e0068f0a59",
+          "label": "Ровар — велосипед"
+        },
+        {
+          "image": "asset-00154761637ca746",
+          "label": "Люстэрка — зеркало"
+        },
+        {
+          "image": "asset-3d7eb3d3dab17ee5",
+          "label": "Крэсла — стул"
+        },
+        {
+          "image": "asset-7f480e744a79953e",
+          "label": "Лыжка — ложка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-mirror",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Люстэрка"
+      },
+      "options": [
+        {
+          "image": "asset-00154761637ca746",
+          "label": "Люстэрка — зеркало"
+        },
+        {
+          "image": "asset-5e737f891db11754",
+          "label": "Трускаўка — клубника"
+        },
+        {
+          "image": "asset-d8198efa3604d164",
+          "label": "Гадзіннік — часы"
+        },
+        {
+          "image": "asset-493a15e7bda88b07",
+          "label": "Нажніцы — ножницы"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-strawberry",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Трускаўка"
+      },
+      "options": [
+        {
+          "image": "asset-5e737f891db11754",
+          "label": "Трускаўка — клубника"
+        },
+        {
+          "image": "asset-288971671685b8da",
+          "label": "Цыбуля — лук"
+        },
+        {
+          "image": "asset-00477ad8a4431d45",
+          "label": "Паветраны шар — воздушный шар"
+        },
+        {
+          "image": "asset-ef4e3f5079838746",
+          "label": "Грабянец — расчёска"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-onion",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Цыбуля"
+      },
+      "options": [
+        {
+          "image": "asset-288971671685b8da",
+          "label": "Цыбуля — лук"
+        },
+        {
+          "image": "asset-92719fe0cf8cd515",
+          "label": "Кніга — книга"
+        },
+        {
+          "image": "asset-9f91161f43433e49",
+          "label": "Ліст дрэва — лист дерева"
+        },
+        {
+          "image": "asset-b96482290a873ee9",
+          "label": "Морква — морковь"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-book",
+      "version": 1,
+      "round": 2,
+      "difficulty": "EASY",
+      "prompt": {
+        "text": "Кніга"
+      },
+      "options": [
+        {
+          "image": "asset-92719fe0cf8cd515",
+          "label": "Кніга — книга"
+        },
+        {
+          "image": "asset-2c70e12b7a0646f9",
+          "label": "Ключ — ключ"
+        },
+        {
+          "image": "asset-a1954b15a7459a2f",
+          "label": "Падарунак — подарок"
+        },
+        {
+          "image": "asset-97cfbe87531abe0c",
+          "label": "Груша — груша"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-key",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Ключ"
+      },
+      "options": [
+        {
+          "image": "asset-2c70e12b7a0646f9",
+          "label": "Ключ — ключ"
+        },
+        {
+          "image": "asset-5ef2c394d5b63e41",
+          "label": "Грыб — гриб"
+        },
+        {
+          "image": "asset-0ac41a0ec75bfa52",
+          "label": "Цвік — гвоздь"
+        },
+        {
+          "image": "asset-dd832404e8eeb907",
+          "label": "Агурок — огурец"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-mushroom",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Грыб"
+      },
+      "options": [
+        {
+          "image": "asset-5ef2c394d5b63e41",
+          "label": "Грыб — гриб"
+        },
+        {
+          "image": "asset-3d7eb3d3dab17ee5",
+          "label": "Крэсла — стул"
+        },
+        {
+          "image": "asset-7f480e744a79953e",
+          "label": "Лыжка — ложка"
+        },
+        {
+          "image": "asset-e91c254ad58860a0",
+          "label": "Бульбіна — картофелина"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-chair",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Крэсла"
+      },
+      "options": [
+        {
+          "image": "asset-3d7eb3d3dab17ee5",
+          "label": "Крэсла — стул"
+        },
+        {
+          "image": "asset-d8198efa3604d164",
+          "label": "Гадзіннік — часы"
+        },
+        {
+          "image": "asset-493a15e7bda88b07",
+          "label": "Нажніцы — ножницы"
+        },
+        {
+          "image": "asset-de5a1adf4fedcce1",
+          "label": "Сняжынка — снежинка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-clock",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Гадзіннік"
+      },
+      "options": [
+        {
+          "image": "asset-d8198efa3604d164",
+          "label": "Гадзіннік — часы"
+        },
+        {
+          "image": "asset-00477ad8a4431d45",
+          "label": "Паветраны шар — воздушный шар"
+        },
+        {
+          "image": "asset-ef4e3f5079838746",
+          "label": "Грабянец — расчёска"
+        },
+        {
+          "image": "asset-27756f050e14a1cb",
+          "label": "Сонца — солнце"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-balloon",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Паветраны шар"
+      },
+      "options": [
+        {
+          "image": "asset-00477ad8a4431d45",
+          "label": "Паветраны шар — воздушный шар"
+        },
+        {
+          "image": "asset-9f91161f43433e49",
+          "label": "Ліст дрэва — лист дерева"
+        },
+        {
+          "image": "asset-b96482290a873ee9",
+          "label": "Морква — морковь"
+        },
+        {
+          "image": "asset-3a7bd3e2360a3d29",
+          "label": "Яблык — яблоко"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-leaf",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Ліст дрэва"
+      },
+      "options": [
+        {
+          "image": "asset-9f91161f43433e49",
+          "label": "Ліст дрэва — лист дерева"
+        },
+        {
+          "image": "asset-a1954b15a7459a2f",
+          "label": "Падарунак — подарок"
+        },
+        {
+          "image": "asset-97cfbe87531abe0c",
+          "label": "Груша — груша"
+        },
+        {
+          "image": "asset-d6e21286621a8586",
+          "label": "Дом — дом"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-gift",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Падарунак"
+      },
+      "options": [
+        {
+          "image": "asset-a1954b15a7459a2f",
+          "label": "Падарунак — подарок"
+        },
+        {
+          "image": "asset-0ac41a0ec75bfa52",
+          "label": "Цвік — гвоздь"
+        },
+        {
+          "image": "asset-dd832404e8eeb907",
+          "label": "Агурок — огурец"
+        },
+        {
+          "image": "asset-ff48e511e1638fc3",
+          "label": "Гарбуз — тыква"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-nail",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Цвік"
+      },
+      "options": [
+        {
+          "image": "asset-0ac41a0ec75bfa52",
+          "label": "Цвік — гвоздь"
+        },
+        {
+          "image": "asset-7f480e744a79953e",
+          "label": "Лыжка — ложка"
+        },
+        {
+          "image": "asset-e91c254ad58860a0",
+          "label": "Бульбіна — картофелина"
+        },
+        {
+          "image": "asset-31a2d5282683edb3",
+          "label": "Кавун — арбуз"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-spoon",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Лыжка"
+      },
+      "options": [
+        {
+          "image": "asset-7f480e744a79953e",
+          "label": "Лыжка — ложка"
+        },
+        {
+          "image": "asset-493a15e7bda88b07",
+          "label": "Нажніцы — ножницы"
+        },
+        {
+          "image": "asset-de5a1adf4fedcce1",
+          "label": "Сняжынка — снежинка"
+        },
+        {
+          "image": "asset-8ff449dcfa6e7bb6",
+          "label": "Бурак — свёкла"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-scissors",
+      "version": 1,
+      "round": 2,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "text": "Нажніцы"
+      },
+      "options": [
+        {
+          "image": "asset-493a15e7bda88b07",
+          "label": "Нажніцы — ножницы"
+        },
+        {
+          "image": "asset-ef4e3f5079838746",
+          "label": "Грабянец — расчёска"
+        },
+        {
+          "image": "asset-27756f050e14a1cb",
+          "label": "Сонца — солнце"
+        },
+        {
+          "image": "asset-a73860a05ec07cb9",
+          "label": "Дыня — дыня"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-comb",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Грабянец"
+      },
+      "options": [
+        {
+          "image": "asset-ef4e3f5079838746",
+          "label": "Грабянец — расчёска"
+        },
+        {
+          "image": "asset-b96482290a873ee9",
+          "label": "Морква — морковь"
+        },
+        {
+          "image": "asset-3a7bd3e2360a3d29",
+          "label": "Яблык — яблоко"
+        },
+        {
+          "image": "asset-54f6d9fbe8ee576f",
+          "label": "Шкарпэткі — носки"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-carrot",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Морква"
+      },
+      "options": [
+        {
+          "image": "asset-b96482290a873ee9",
+          "label": "Морква — морковь"
+        },
+        {
+          "image": "asset-97cfbe87531abe0c",
+          "label": "Груша — груша"
+        },
+        {
+          "image": "asset-d6e21286621a8586",
+          "label": "Дом — дом"
+        },
+        {
+          "image": "asset-2974744982f08b20",
+          "label": "Парасон — зонт"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-pear",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Груша"
+      },
+      "options": [
+        {
+          "image": "asset-97cfbe87531abe0c",
+          "label": "Груша — груша"
+        },
+        {
+          "image": "asset-dd832404e8eeb907",
+          "label": "Агурок — огурец"
+        },
+        {
+          "image": "asset-ff48e511e1638fc3",
+          "label": "Гарбуз — тыква"
+        },
+        {
+          "image": "asset-10ca50a8a7148afd",
+          "label": "Ручнік — полотенце"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-cucumber",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Агурок"
+      },
+      "options": [
+        {
+          "image": "asset-dd832404e8eeb907",
+          "label": "Агурок — огурец"
+        },
+        {
+          "image": "asset-e91c254ad58860a0",
+          "label": "Бульбіна — картофелина"
+        },
+        {
+          "image": "asset-31a2d5282683edb3",
+          "label": "Кавун — арбуз"
+        },
+        {
+          "image": "asset-9fdaa7ee3f13a29e",
+          "label": "Дыван — ковёр"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-potato",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Бульбіна"
+      },
+      "options": [
+        {
+          "image": "asset-e91c254ad58860a0",
+          "label": "Бульбіна — картофелина"
+        },
+        {
+          "image": "asset-de5a1adf4fedcce1",
+          "label": "Сняжынка — снежинка"
+        },
+        {
+          "image": "asset-8ff449dcfa6e7bb6",
+          "label": "Бурак — свёкла"
+        },
+        {
+          "image": "asset-d32ce7bf0277fd2c",
+          "label": "Канапа — диван"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r2-snowflake",
+      "version": 1,
+      "round": 2,
+      "difficulty": "HARD",
+      "prompt": {
+        "text": "Сняжынка"
+      },
+      "options": [
+        {
+          "image": "asset-de5a1adf4fedcce1",
+          "label": "Сняжынка — снежинка"
+        },
+        {
+          "image": "asset-27756f050e14a1cb",
+          "label": "Сонца — солнце"
+        },
+        {
+          "image": "asset-a73860a05ec07cb9",
+          "label": "Дыня — дыня"
+        },
+        {
+          "image": "asset-a9f74d1ec36ebdeb",
+          "label": "Гарбата — чай"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-sun",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-27756f050e14a1cb"
+      },
+      "options": [
+        {
+          "text": "Сонца",
+          "label": "Сонца — солнце"
+        },
+        {
+          "text": "Яблык",
+          "label": "Яблык — яблоко"
+        },
+        {
+          "text": "Шкарпэткі",
+          "label": "Шкарпэткі — носки"
+        },
+        {
+          "text": "Аловак",
+          "label": "Аловак — карандаш"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-apple",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-3a7bd3e2360a3d29"
+      },
+      "options": [
+        {
+          "text": "Яблык",
+          "label": "Яблык — яблоко"
+        },
+        {
+          "text": "Дом",
+          "label": "Дом — дом"
+        },
+        {
+          "text": "Парасон",
+          "label": "Парасон — зонт"
+        },
+        {
+          "text": "Сшытак",
+          "label": "Сшытак — тетрадь"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-house",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-d6e21286621a8586"
+      },
+      "options": [
+        {
+          "text": "Дом",
+          "label": "Дом — дом"
+        },
+        {
+          "text": "Гарбуз",
+          "label": "Гарбуз — тыква"
+        },
+        {
+          "text": "Ручнік",
+          "label": "Ручнік — полотенце"
+        },
+        {
+          "text": "Гузік",
+          "label": "Гузік — пуговица"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-pumpkin",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-ff48e511e1638fc3"
+      },
+      "options": [
+        {
+          "text": "Гарбуз",
+          "label": "Гарбуз — тыква"
+        },
+        {
+          "text": "Кавун",
+          "label": "Кавун — арбуз"
+        },
+        {
+          "text": "Дыван",
+          "label": "Дыван — ковёр"
+        },
+        {
+          "text": "Капялюш",
+          "label": "Капялюш — шляпа"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-watermelon",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-31a2d5282683edb3"
+      },
+      "options": [
+        {
+          "text": "Кавун",
+          "label": "Кавун — арбуз"
+        },
+        {
+          "text": "Бурак",
+          "label": "Бурак — свёкла"
+        },
+        {
+          "text": "Канапа",
+          "label": "Канапа — диван"
+        },
+        {
+          "text": "Сукенка",
+          "label": "Сукенка — платье"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-beet",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-8ff449dcfa6e7bb6"
+      },
+      "options": [
+        {
+          "text": "Бурак",
+          "label": "Бурак — свёкла"
+        },
+        {
+          "text": "Дыня",
+          "label": "Дыня — дыня"
+        },
+        {
+          "text": "Гарбата",
+          "label": "Гарбата — чай"
+        },
+        {
+          "text": "Спадніца",
+          "label": "Спадніца — юбка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-melon",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-a73860a05ec07cb9"
+      },
+      "options": [
+        {
+          "text": "Дыня",
+          "label": "Дыня — дыня"
+        },
+        {
+          "text": "Шкарпэткі",
+          "label": "Шкарпэткі — носки"
+        },
+        {
+          "text": "Аловак",
+          "label": "Аловак — карандаш"
+        },
+        {
+          "text": "Кашуля",
+          "label": "Кашуля — рубашка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-socks",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-54f6d9fbe8ee576f"
+      },
+      "options": [
+        {
+          "text": "Шкарпэткі",
+          "label": "Шкарпэткі — носки"
+        },
+        {
+          "text": "Парасон",
+          "label": "Парасон — зонт"
+        },
+        {
+          "text": "Сшытак",
+          "label": "Сшытак — тетрадь"
+        },
+        {
+          "text": "Відэлец",
+          "label": "Відэлец — вилка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-umbrella",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-2974744982f08b20"
+      },
+      "options": [
+        {
+          "text": "Парасон",
+          "label": "Парасон — зонт"
+        },
+        {
+          "text": "Ручнік",
+          "label": "Ручнік — полотенце"
+        },
+        {
+          "text": "Гузік",
+          "label": "Гузік — пуговица"
+        },
+        {
+          "text": "Талерка",
+          "label": "Талерка — тарелка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-towel",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-10ca50a8a7148afd"
+      },
+      "options": [
+        {
+          "text": "Ручнік",
+          "label": "Ручнік — полотенце"
+        },
+        {
+          "text": "Дыван",
+          "label": "Дыван — ковёр"
+        },
+        {
+          "text": "Капялюш",
+          "label": "Капялюш — шляпа"
+        },
+        {
+          "text": "Цягнік",
+          "label": "Цягнік — поезд"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-rug",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-9fdaa7ee3f13a29e"
+      },
+      "options": [
+        {
+          "text": "Дыван",
+          "label": "Дыван — ковёр"
+        },
+        {
+          "text": "Канапа",
+          "label": "Канапа — диван"
+        },
+        {
+          "text": "Сукенка",
+          "label": "Сукенка — платье"
+        },
+        {
+          "text": "Ровар",
+          "label": "Ровар — велосипед"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-sofa",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-d32ce7bf0277fd2c"
+      },
+      "options": [
+        {
+          "text": "Канапа",
+          "label": "Канапа — диван"
+        },
+        {
+          "text": "Гарбата",
+          "label": "Гарбата — чай"
+        },
+        {
+          "text": "Спадніца",
+          "label": "Спадніца — юбка"
+        },
+        {
+          "text": "Люстэрка",
+          "label": "Люстэрка — зеркало"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-tea",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-a9f74d1ec36ebdeb"
+      },
+      "options": [
+        {
+          "text": "Гарбата",
+          "label": "Гарбата — чай"
+        },
+        {
+          "text": "Аловак",
+          "label": "Аловак — карандаш"
+        },
+        {
+          "text": "Кашуля",
+          "label": "Кашуля — рубашка"
+        },
+        {
+          "text": "Трускаўка",
+          "label": "Трускаўка — клубника"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-pencil",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-13809668fb436386"
+      },
+      "options": [
+        {
+          "text": "Аловак",
+          "label": "Аловак — карандаш"
+        },
+        {
+          "text": "Сшытак",
+          "label": "Сшытак — тетрадь"
+        },
+        {
+          "text": "Відэлец",
+          "label": "Відэлец — вилка"
+        },
+        {
+          "text": "Цыбуля",
+          "label": "Цыбуля — лук"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-notebook",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-b53bcf919f24746d"
+      },
+      "options": [
+        {
+          "text": "Сшытак",
+          "label": "Сшытак — тетрадь"
+        },
+        {
+          "text": "Гузік",
+          "label": "Гузік — пуговица"
+        },
+        {
+          "text": "Талерка",
+          "label": "Талерка — тарелка"
+        },
+        {
+          "text": "Кніга",
+          "label": "Кніга — книга"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-button",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-c3e2d78f3ff33572"
+      },
+      "options": [
+        {
+          "text": "Гузік",
+          "label": "Гузік — пуговица"
+        },
+        {
+          "text": "Капялюш",
+          "label": "Капялюш — шляпа"
+        },
+        {
+          "text": "Цягнік",
+          "label": "Цягнік — поезд"
+        },
+        {
+          "text": "Ключ",
+          "label": "Ключ — ключ"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-hat",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-18e1dd392168f601"
+      },
+      "options": [
+        {
+          "text": "Капялюш",
+          "label": "Капялюш — шляпа"
+        },
+        {
+          "text": "Сукенка",
+          "label": "Сукенка — платье"
+        },
+        {
+          "text": "Ровар",
+          "label": "Ровар — велосипед"
+        },
+        {
+          "text": "Грыб",
+          "label": "Грыб — гриб"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-dress",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-5b612edb571c479d"
+      },
+      "options": [
+        {
+          "text": "Сукенка",
+          "label": "Сукенка — платье"
+        },
+        {
+          "text": "Спадніца",
+          "label": "Спадніца — юбка"
+        },
+        {
+          "text": "Люстэрка",
+          "label": "Люстэрка — зеркало"
+        },
+        {
+          "text": "Крэсла",
+          "label": "Крэсла — стул"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-skirt",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-3abafce5bc548613"
+      },
+      "options": [
+        {
+          "text": "Спадніца",
+          "label": "Спадніца — юбка"
+        },
+        {
+          "text": "Кашуля",
+          "label": "Кашуля — рубашка"
+        },
+        {
+          "text": "Трускаўка",
+          "label": "Трускаўка — клубника"
+        },
+        {
+          "text": "Гадзіннік",
+          "label": "Гадзіннік — часы"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-shirt",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-a52514252adf8606"
+      },
+      "options": [
+        {
+          "text": "Кашуля",
+          "label": "Кашуля — рубашка"
+        },
+        {
+          "text": "Відэлец",
+          "label": "Відэлец — вилка"
+        },
+        {
+          "text": "Цыбуля",
+          "label": "Цыбуля — лук"
+        },
+        {
+          "text": "Паветраны шар",
+          "label": "Паветраны шар — воздушный шар"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-fork",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-8d0c7ac992af2f49"
+      },
+      "options": [
+        {
+          "text": "Відэлец",
+          "label": "Відэлец — вилка"
+        },
+        {
+          "text": "Талерка",
+          "label": "Талерка — тарелка"
+        },
+        {
+          "text": "Кніга",
+          "label": "Кніга — книга"
+        },
+        {
+          "text": "Ліст дрэва",
+          "label": "Ліст дрэва — лист дерева"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-plate",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-3b56c3520006aaeb"
+      },
+      "options": [
+        {
+          "text": "Талерка",
+          "label": "Талерка — тарелка"
+        },
+        {
+          "text": "Цягнік",
+          "label": "Цягнік — поезд"
+        },
+        {
+          "text": "Ключ",
+          "label": "Ключ — ключ"
+        },
+        {
+          "text": "Падарунак",
+          "label": "Падарунак — подарок"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-train",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-116f54c41d0405db"
+      },
+      "options": [
+        {
+          "text": "Цягнік",
+          "label": "Цягнік — поезд"
+        },
+        {
+          "text": "Ровар",
+          "label": "Ровар — велосипед"
+        },
+        {
+          "text": "Грыб",
+          "label": "Грыб — гриб"
+        },
+        {
+          "text": "Цвік",
+          "label": "Цвік — гвоздь"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-bike",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-163c18e0068f0a59"
+      },
+      "options": [
+        {
+          "text": "Ровар",
+          "label": "Ровар — велосипед"
+        },
+        {
+          "text": "Люстэрка",
+          "label": "Люстэрка — зеркало"
+        },
+        {
+          "text": "Крэсла",
+          "label": "Крэсла — стул"
+        },
+        {
+          "text": "Лыжка",
+          "label": "Лыжка — ложка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-mirror",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-00154761637ca746"
+      },
+      "options": [
+        {
+          "text": "Люстэрка",
+          "label": "Люстэрка — зеркало"
+        },
+        {
+          "text": "Трускаўка",
+          "label": "Трускаўка — клубника"
+        },
+        {
+          "text": "Гадзіннік",
+          "label": "Гадзіннік — часы"
+        },
+        {
+          "text": "Нажніцы",
+          "label": "Нажніцы — ножницы"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-strawberry",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-5e737f891db11754"
+      },
+      "options": [
+        {
+          "text": "Трускаўка",
+          "label": "Трускаўка — клубника"
+        },
+        {
+          "text": "Цыбуля",
+          "label": "Цыбуля — лук"
+        },
+        {
+          "text": "Паветраны шар",
+          "label": "Паветраны шар — воздушный шар"
+        },
+        {
+          "text": "Грабянец",
+          "label": "Грабянец — расчёска"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-onion",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-288971671685b8da"
+      },
+      "options": [
+        {
+          "text": "Цыбуля",
+          "label": "Цыбуля — лук"
+        },
+        {
+          "text": "Кніга",
+          "label": "Кніга — книга"
+        },
+        {
+          "text": "Ліст дрэва",
+          "label": "Ліст дрэва — лист дерева"
+        },
+        {
+          "text": "Морква",
+          "label": "Морква — морковь"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-book",
+      "version": 1,
+      "round": 3,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-92719fe0cf8cd515"
+      },
+      "options": [
+        {
+          "text": "Кніга",
+          "label": "Кніга — книга"
+        },
+        {
+          "text": "Ключ",
+          "label": "Ключ — ключ"
+        },
+        {
+          "text": "Падарунак",
+          "label": "Падарунак — подарок"
+        },
+        {
+          "text": "Груша",
+          "label": "Груша — груша"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-key",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-2c70e12b7a0646f9"
+      },
+      "options": [
+        {
+          "text": "Ключ",
+          "label": "Ключ — ключ"
+        },
+        {
+          "text": "Грыб",
+          "label": "Грыб — гриб"
+        },
+        {
+          "text": "Цвік",
+          "label": "Цвік — гвоздь"
+        },
+        {
+          "text": "Агурок",
+          "label": "Агурок — огурец"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-mushroom",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-5ef2c394d5b63e41"
+      },
+      "options": [
+        {
+          "text": "Грыб",
+          "label": "Грыб — гриб"
+        },
+        {
+          "text": "Крэсла",
+          "label": "Крэсла — стул"
+        },
+        {
+          "text": "Лыжка",
+          "label": "Лыжка — ложка"
+        },
+        {
+          "text": "Бульбіна",
+          "label": "Бульбіна — картофелина"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-chair",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-3d7eb3d3dab17ee5"
+      },
+      "options": [
+        {
+          "text": "Крэсла",
+          "label": "Крэсла — стул"
+        },
+        {
+          "text": "Гадзіннік",
+          "label": "Гадзіннік — часы"
+        },
+        {
+          "text": "Нажніцы",
+          "label": "Нажніцы — ножницы"
+        },
+        {
+          "text": "Сняжынка",
+          "label": "Сняжынка — снежинка"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-clock",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-d8198efa3604d164"
+      },
+      "options": [
+        {
+          "text": "Гадзіннік",
+          "label": "Гадзіннік — часы"
+        },
+        {
+          "text": "Паветраны шар",
+          "label": "Паветраны шар — воздушный шар"
+        },
+        {
+          "text": "Грабянец",
+          "label": "Грабянец — расчёска"
+        },
+        {
+          "text": "Сонца",
+          "label": "Сонца — солнце"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-balloon",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-00477ad8a4431d45"
+      },
+      "options": [
+        {
+          "text": "Паветраны шар",
+          "label": "Паветраны шар — воздушный шар"
+        },
+        {
+          "text": "Ліст дрэва",
+          "label": "Ліст дрэва — лист дерева"
+        },
+        {
+          "text": "Морква",
+          "label": "Морква — морковь"
+        },
+        {
+          "text": "Яблык",
+          "label": "Яблык — яблоко"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-leaf",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-9f91161f43433e49"
+      },
+      "options": [
+        {
+          "text": "Ліст дрэва",
+          "label": "Ліст дрэва — лист дерева"
+        },
+        {
+          "text": "Падарунак",
+          "label": "Падарунак — подарок"
+        },
+        {
+          "text": "Груша",
+          "label": "Груша — груша"
+        },
+        {
+          "text": "Дом",
+          "label": "Дом — дом"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-gift",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-a1954b15a7459a2f"
+      },
+      "options": [
+        {
+          "text": "Падарунак",
+          "label": "Падарунак — подарок"
+        },
+        {
+          "text": "Цвік",
+          "label": "Цвік — гвоздь"
+        },
+        {
+          "text": "Агурок",
+          "label": "Агурок — огурец"
+        },
+        {
+          "text": "Гарбуз",
+          "label": "Гарбуз — тыква"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-nail",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-0ac41a0ec75bfa52"
+      },
+      "options": [
+        {
+          "text": "Цвік",
+          "label": "Цвік — гвоздь"
+        },
+        {
+          "text": "Лыжка",
+          "label": "Лыжка — ложка"
+        },
+        {
+          "text": "Бульбіна",
+          "label": "Бульбіна — картофелина"
+        },
+        {
+          "text": "Кавун",
+          "label": "Кавун — арбуз"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-spoon",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-7f480e744a79953e"
+      },
+      "options": [
+        {
+          "text": "Лыжка",
+          "label": "Лыжка — ложка"
+        },
+        {
+          "text": "Нажніцы",
+          "label": "Нажніцы — ножницы"
+        },
+        {
+          "text": "Сняжынка",
+          "label": "Сняжынка — снежинка"
+        },
+        {
+          "text": "Бурак",
+          "label": "Бурак — свёкла"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-scissors",
+      "version": 1,
+      "round": 3,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-493a15e7bda88b07"
+      },
+      "options": [
+        {
+          "text": "Нажніцы",
+          "label": "Нажніцы — ножницы"
+        },
+        {
+          "text": "Грабянец",
+          "label": "Грабянец — расчёска"
+        },
+        {
+          "text": "Сонца",
+          "label": "Сонца — солнце"
+        },
+        {
+          "text": "Дыня",
+          "label": "Дыня — дыня"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-comb",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-ef4e3f5079838746"
+      },
+      "options": [
+        {
+          "text": "Грабянец",
+          "label": "Грабянец — расчёска"
+        },
+        {
+          "text": "Морква",
+          "label": "Морква — морковь"
+        },
+        {
+          "text": "Яблык",
+          "label": "Яблык — яблоко"
+        },
+        {
+          "text": "Шкарпэткі",
+          "label": "Шкарпэткі — носки"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-carrot",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-b96482290a873ee9"
+      },
+      "options": [
+        {
+          "text": "Морква",
+          "label": "Морква — морковь"
+        },
+        {
+          "text": "Груша",
+          "label": "Груша — груша"
+        },
+        {
+          "text": "Дом",
+          "label": "Дом — дом"
+        },
+        {
+          "text": "Парасон",
+          "label": "Парасон — зонт"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-pear",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-97cfbe87531abe0c"
+      },
+      "options": [
+        {
+          "text": "Груша",
+          "label": "Груша — груша"
+        },
+        {
+          "text": "Агурок",
+          "label": "Агурок — огурец"
+        },
+        {
+          "text": "Гарбуз",
+          "label": "Гарбуз — тыква"
+        },
+        {
+          "text": "Ручнік",
+          "label": "Ручнік — полотенце"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-cucumber",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-dd832404e8eeb907"
+      },
+      "options": [
+        {
+          "text": "Агурок",
+          "label": "Агурок — огурец"
+        },
+        {
+          "text": "Бульбіна",
+          "label": "Бульбіна — картофелина"
+        },
+        {
+          "text": "Кавун",
+          "label": "Кавун — арбуз"
+        },
+        {
+          "text": "Дыван",
+          "label": "Дыван — ковёр"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-potato",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-e91c254ad58860a0"
+      },
+      "options": [
+        {
+          "text": "Бульбіна",
+          "label": "Бульбіна — картофелина"
+        },
+        {
+          "text": "Сняжынка",
+          "label": "Сняжынка — снежинка"
+        },
+        {
+          "text": "Бурак",
+          "label": "Бурак — свёкла"
+        },
+        {
+          "text": "Канапа",
+          "label": "Канапа — диван"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r3-snowflake",
+      "version": 1,
+      "round": 3,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-de5a1adf4fedcce1"
+      },
+      "options": [
+        {
+          "text": "Сняжынка",
+          "label": "Сняжынка — снежинка"
+        },
+        {
+          "text": "Сонца",
+          "label": "Сонца — солнце"
+        },
+        {
+          "text": "Дыня",
+          "label": "Дыня — дыня"
+        },
+        {
+          "text": "Гарбата",
+          "label": "Гарбата — чай"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-zyuzya-bike",
+      "version": 1,
+      "round": 4,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-79de093da969619a"
+      },
+      "options": [
+        {
+          "text": "Зюзя едзе на ровары",
+          "label": "Зюзя едет на велосипеде"
+        },
+        {
+          "text": "Зюзя рамантуе ровар",
+          "label": "Зюзя ремонтирует велосипед"
+        },
+        {
+          "text": "Зюзя едзе на санках",
+          "label": "Зюзя едет на санках"
+        },
+        {
+          "text": "Зюзя нясе ровар",
+          "label": "Зюзя несёт велосипед"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "zyuzya",
+        "object": "bike",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-rabbit-tea",
+      "version": 1,
+      "round": 4,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-1b9a6f03367bbe49"
+      },
+      "options": [
+        {
+          "text": "Трус п’е гарбату",
+          "label": "Кролик пьёт чай"
+        },
+        {
+          "text": "Трус гатуе гарбату",
+          "label": "Кролик готовит чай"
+        },
+        {
+          "text": "Трус нясе гарбату",
+          "label": "Кролик несёт чай"
+        },
+        {
+          "text": "Трус разліў гарбату",
+          "label": "Кролик разлил чай"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "rabbit",
+        "object": "tea",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-hedgehog-umbrella",
+      "version": 1,
+      "round": 4,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-fe949f2902a31ef6"
+      },
+      "options": [
+        {
+          "text": "Вожык стаіць пад парасонам",
+          "label": "Ёжик стоит под зонтом"
+        },
+        {
+          "text": "Вожык нясе парасон",
+          "label": "Ёжик несёт зонт"
+        },
+        {
+          "text": "Вожык сядзіць на парасоне",
+          "label": "Ёжик сидит на зонте"
+        },
+        {
+          "text": "Вожык малюе парасон",
+          "label": "Ёжик рисует зонт"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "hedgehog",
+        "object": "umbrella",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-squirrel-watermelon",
+      "version": 1,
+      "round": 4,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-d7d4fb31a56fe7bd"
+      },
+      "options": [
+        {
+          "text": "Вавёрка есць кавун",
+          "label": "Белка ест арбуз"
+        },
+        {
+          "text": "Вавёрка нясе кавун",
+          "label": "Белка несёт арбуз"
+        },
+        {
+          "text": "Вавёрка малюе кавун",
+          "label": "Белка рисует арбуз"
+        },
+        {
+          "text": "Вавёрка хавае кавун",
+          "label": "Белка прячет арбуз"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "squirrel",
+        "object": "watermelon",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-duck-train",
+      "version": 1,
+      "round": 4,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-b7327c82c9a863d2"
+      },
+      "options": [
+        {
+          "text": "Качка едзе ў цягніку",
+          "label": "Утка едет в поезде"
+        },
+        {
+          "text": "Качка чакае цягнік",
+          "label": "Утка ждёт поезд"
+        },
+        {
+          "text": "Качка малюе цягнік",
+          "label": "Утка рисует поезд"
+        },
+        {
+          "text": "Качка бяжыць за цягніком",
+          "label": "Утка бежит за поездом"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "duck",
+        "object": "train",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-monster-mirror",
+      "version": 1,
+      "round": 4,
+      "difficulty": "EASY",
+      "prompt": {
+        "image": "asset-2e2c0ed8e1d8dde6"
+      },
+      "options": [
+        {
+          "text": "Пачвара глядзіць у люстэрка",
+          "label": "Чудовище смотрит в зеркало"
+        },
+        {
+          "text": "Пачвара нясе люстэрка",
+          "label": "Чудовище несёт зеркало"
+        },
+        {
+          "text": "Пачвара мые люстэрка",
+          "label": "Чудовище моет зеркало"
+        },
+        {
+          "text": "Пачвара хавае люстэрка",
+          "label": "Чудовище прячет зеркало"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "monster",
+        "object": "mirror",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-snail-strawberry",
+      "version": 1,
+      "round": 4,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-5a5aef3593e6e5a7"
+      },
+      "options": [
+        {
+          "text": "Слімак есць трускаўку",
+          "label": "Улитка ест клубнику"
+        },
+        {
+          "text": "Слімак малюе трускаўку",
+          "label": "Улитка рисует клубнику"
+        },
+        {
+          "text": "Слімак нясе трускаўку",
+          "label": "Улитка несёт клубнику"
+        },
+        {
+          "text": "Слімак хавае трускаўку",
+          "label": "Улитка прячет клубнику"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "snail",
+        "object": "strawberry",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-bear-book",
+      "version": 1,
+      "round": 4,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-e2d9c59723c96c31"
+      },
+      "options": [
+        {
+          "text": "Мядзведзь чытае кнігу",
+          "label": "Медведь читает книгу"
+        },
+        {
+          "text": "Мядзведзь нясе кнігу",
+          "label": "Медведь несёт книгу"
+        },
+        {
+          "text": "Мядзведзь хавае кнігу",
+          "label": "Медведь прячет книгу"
+        },
+        {
+          "text": "Мядзведзь малюе кнігу",
+          "label": "Медведь рисует книгу"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "bear",
+        "object": "book",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-fox-gift",
+      "version": 1,
+      "round": 4,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-e16b80f5f2ac683a"
+      },
+      "options": [
+        {
+          "text": "Ліса нясе падарунак",
+          "label": "Лиса несёт подарок"
+        },
+        {
+          "text": "Ліса адкрывае падарунак",
+          "label": "Лиса открывает подарок"
+        },
+        {
+          "text": "Ліса хавае падарунак",
+          "label": "Лиса прячет подарок"
+        },
+        {
+          "text": "Ліса малюе падарунак",
+          "label": "Лиса рисует подарок"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "fox",
+        "object": "gift",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-owl-clock",
+      "version": 1,
+      "round": 4,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-4f4cbf19806d1c60"
+      },
+      "options": [
+        {
+          "text": "Сава глядзіць на гадзіннік",
+          "label": "Сова смотрит на часы"
+        },
+        {
+          "text": "Сава рамантуе гадзіннік",
+          "label": "Сова ремонтирует часы"
+        },
+        {
+          "text": "Сава хавае гадзіннік",
+          "label": "Сова прячет часы"
+        },
+        {
+          "text": "Сава нясе гадзіннік",
+          "label": "Сова несёт часы"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "owl",
+        "object": "clock",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-frog-umbrella",
+      "version": 1,
+      "round": 4,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-1c43c430f0ea5c74"
+      },
+      "options": [
+        {
+          "text": "Жаба стаіць пад парасонам",
+          "label": "Лягушка стоит под зонтом"
+        },
+        {
+          "text": "Жаба малюе парасон",
+          "label": "Лягушка рисует зонт"
+        },
+        {
+          "text": "Жаба нясе парасон",
+          "label": "Лягушка несёт зонт"
+        },
+        {
+          "text": "Жаба сядзіць на парасоне",
+          "label": "Лягушка сидит на зонте"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "frog",
+        "object": "umbrella",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-rabbit-bike",
+      "version": 1,
+      "round": 4,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-4b5b85d970f69705"
+      },
+      "options": [
+        {
+          "text": "Трус едзе на ровары",
+          "label": "Кролик едет на велосипеде"
+        },
+        {
+          "text": "Трус нясе ровар",
+          "label": "Кролик несёт велосипед"
+        },
+        {
+          "text": "Трус рамантуе ровар",
+          "label": "Кролик ремонтирует велосипед"
+        },
+        {
+          "text": "Трус малюе ровар",
+          "label": "Кролик рисует велосипед"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "rabbit",
+        "object": "bike",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-bear-tea",
+      "version": 1,
+      "round": 4,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-3a087455c3197993"
+      },
+      "options": [
+        {
+          "text": "Мядзведзь п’е гарбату",
+          "label": "Медведь пьёт чай"
+        },
+        {
+          "text": "Мядзведзь нясе гарбату",
+          "label": "Медведь несёт чай"
+        },
+        {
+          "text": "Мядзведзь гатуе гарбату",
+          "label": "Медведь готовит чай"
+        },
+        {
+          "text": "Мядзведзь разліў гарбату",
+          "label": "Медведь разлил чай"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "bear",
+        "object": "tea",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-fox-mirror",
+      "version": 1,
+      "round": 4,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-414b9bcdada7dba1"
+      },
+      "options": [
+        {
+          "text": "Ліса глядзіць у люстэрка",
+          "label": "Лиса смотрит в зеркало"
+        },
+        {
+          "text": "Ліса нясе люстэрка",
+          "label": "Лиса несёт зеркало"
+        },
+        {
+          "text": "Ліса мые люстэрка",
+          "label": "Лиса моет зеркало"
+        },
+        {
+          "text": "Ліса хавае люстэрка",
+          "label": "Лиса прячет зеркало"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "fox",
+        "object": "mirror",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-squirrel-book",
+      "version": 1,
+      "round": 4,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-8a9f5d792ff1ce92"
+      },
+      "options": [
+        {
+          "text": "Вавёрка чытае кнігу",
+          "label": "Белка читает книгу"
+        },
+        {
+          "text": "Вавёрка хавае кнігу",
+          "label": "Белка прячет книгу"
+        },
+        {
+          "text": "Вавёрка нясе кнігу",
+          "label": "Белка несёт книгу"
+        },
+        {
+          "text": "Вавёрка малюе кнігу",
+          "label": "Белка рисует книгу"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "squirrel",
+        "object": "book",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-hedgehog-gift",
+      "version": 1,
+      "round": 4,
+      "difficulty": "MEDIUM",
+      "prompt": {
+        "image": "asset-88fbb5465f8b03b8"
+      },
+      "options": [
+        {
+          "text": "Вожык нясе падарунак",
+          "label": "Ёжик несёт подарок"
+        },
+        {
+          "text": "Вожык адкрывае падарунак",
+          "label": "Ёжик открывает подарок"
+        },
+        {
+          "text": "Вожык хавае падарунак",
+          "label": "Ёжик прячет подарок"
+        },
+        {
+          "text": "Вожык малюе падарунак",
+          "label": "Ёжик рисует подарок"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "hedgehog",
+        "object": "gift",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-duck-watermelon",
+      "version": 1,
+      "round": 4,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-2311482cc5164ce7"
+      },
+      "options": [
+        {
+          "text": "Качка есць кавун",
+          "label": "Утка ест арбуз"
+        },
+        {
+          "text": "Качка нясе кавун",
+          "label": "Утка несёт арбуз"
+        },
+        {
+          "text": "Качка малюе кавун",
+          "label": "Утка рисует арбуз"
+        },
+        {
+          "text": "Качка хавае кавун",
+          "label": "Утка прячет арбуз"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "duck",
+        "object": "watermelon",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-monster-bike",
+      "version": 1,
+      "round": 4,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-18b9b3f189690085"
+      },
+      "options": [
+        {
+          "text": "Пачвара едзе на ровары",
+          "label": "Чудовище едет на велосипеде"
+        },
+        {
+          "text": "Пачвара нясе ровар",
+          "label": "Чудовище несёт велосипед"
+        },
+        {
+          "text": "Пачвара рамантуе ровар",
+          "label": "Чудовище ремонтирует велосипед"
+        },
+        {
+          "text": "Пачвара малюе ровар",
+          "label": "Чудовище рисует велосипед"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "monster",
+        "object": "bike",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-owl-book",
+      "version": 1,
+      "round": 4,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-edc28a477ed4baa8"
+      },
+      "options": [
+        {
+          "text": "Сава чытае кнігу",
+          "label": "Сова читает книгу"
+        },
+        {
+          "text": "Сава нясе кнігу",
+          "label": "Сова несёт книгу"
+        },
+        {
+          "text": "Сава хавае кнігу",
+          "label": "Сова прячет книгу"
+        },
+        {
+          "text": "Сава малюе кнігу",
+          "label": "Сова рисует книгу"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "owl",
+        "object": "book",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-frog-train",
+      "version": 1,
+      "round": 4,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-6aef77ae0cc3122f"
+      },
+      "options": [
+        {
+          "text": "Жаба едзе ў цягніку",
+          "label": "Лягушка едет в поезде"
+        },
+        {
+          "text": "Жаба чакае цягнік",
+          "label": "Лягушка ждёт поезд"
+        },
+        {
+          "text": "Жаба малюе цягнік",
+          "label": "Лягушка рисует поезд"
+        },
+        {
+          "text": "Жаба бяжыць за цягніком",
+          "label": "Лягушка бежит за поездом"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "frog",
+        "object": "train",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-snail-tea",
+      "version": 1,
+      "round": 4,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-5c23aa4a0e857e6a"
+      },
+      "options": [
+        {
+          "text": "Слімак п’е гарбату",
+          "label": "Улитка пьёт чай"
+        },
+        {
+          "text": "Слімак нясе гарбату",
+          "label": "Улитка несёт чай"
+        },
+        {
+          "text": "Слімак гатуе гарбату",
+          "label": "Улитка готовит чай"
+        },
+        {
+          "text": "Слімак разліў гарбату",
+          "label": "Улитка разлил чай"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "snail",
+        "object": "tea",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    },
+    {
+      "key": "r4-zyuzya-book",
+      "version": 1,
+      "round": 4,
+      "difficulty": "HARD",
+      "prompt": {
+        "image": "asset-ba2b6c1ece0279aa"
+      },
+      "options": [
+        {
+          "text": "Зюзя чытае кнігу",
+          "label": "Зюзя читает книгу"
+        },
+        {
+          "text": "Зюзя хавае кнігу",
+          "label": "Зюзя прячет книгу"
+        },
+        {
+          "text": "Зюзя нясе кнігу",
+          "label": "Зюзя несёт книгу"
+        },
+        {
+          "text": "Зюзя малюе кнігу",
+          "label": "Зюзя рисует книгу"
+        }
+      ],
+      "correctSlot": 0,
+      "review": {
+        "status": "DRAFT",
+        "reviewer": null,
+        "reference": null
+      },
+      "illustration": {
+        "actor": "zyuzya",
+        "object": "book",
+        "status": "DRAFT"
+      },
+      "artReview": "DRAFT"
+    }
+  ]
+}

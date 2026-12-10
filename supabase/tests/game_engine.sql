@@ -1,5 +1,6 @@
 -- Run against an isolated Supabase database after migrations; all fixtures roll back.
 begin;
+update game_private.settings set allow_draft_content=true;
 do $$
 declare host uuid:=gen_random_uuid(); a uuid:=gen_random_uuid(); b uuid:=gen_random_uuid(); c uuid:=gen_random_uuid(); code text; gid uuid; qid uuid; snap jsonb; rec jsonb; pid uuid; n int; pos int; refused boolean;
 begin

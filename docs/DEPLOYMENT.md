@@ -1,0 +1,11 @@
+# GitHub Pages preview
+
+`CI and Pages` checks every push and pull request. Only `main` deploys, after unit/content tests, TypeScript, build, bundle audit, mock Playwright tests, PostgreSQL integration/concurrency tests and real Supabase multiplayer E2E all pass. A manual run is available in Actions.
+
+The cloud E2E creates anonymous users, a room and game history in the dedicated preview project. It requires anonymous sign-ins and the test installer with draft content enabled. Never point it at production. Public preview configuration is in `deploy/supabase-public.json`; it contains a publishable browser key, not an administrative credential. `scripts/pages-env.mjs` rejects secret keys. Local `.env.local` stays ignored.
+
+In repository Settings → Pages, select **GitHub Actions** as the source. Deploy uses the `github-pages` environment and a short-lived OIDC token; no personal access token or service-role key is stored in the workflow. Only `dist/` is uploaded; question catalogs, migrations and answer keys are excluded and audited.
+
+Vite's relative base and hash routes support `/mom-now-i-understand/`, invitations and page reloads. Published URL: https://b10nicle.github.io/mom-now-i-understand/ .
+
+This is a preview using unreviewed content. A passing deployment does not establish linguistic approval, 100-player load capacity or mobile/QR validation. The earlier multiplayer implementation is preserved in `archive/prototype/`; the active entry point uses the tested RPC adapter in `src/supabase-client.mjs`.
