@@ -8,7 +8,6 @@ import {
 import { createRoot } from "react-dom/client";
 import { createGameClient } from "./supabase-client.mjs";
 import {
-  avatars,
   colors,
   colorNames,
   imageUrl,
@@ -147,14 +146,13 @@ function ProfileForm({
   onJoin,
   disabled,
 }: {
-  onJoin: (name: string, avatar: string) => void;
+  onJoin: (name: string) => void;
   disabled: boolean;
 }) {
   const [name, setName] = useState("");
-  const [avatar, setAvatar] = useState("fox");
   function submit(e: FormEvent) {
     e.preventDefault();
-    onJoin(name.trim(), avatar);
+    onJoin(name.trim());
   }
   return (
     <form onSubmit={submit}>
@@ -167,16 +165,6 @@ function ProfileForm({
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
-      </label>
-      <label>
-        Аватар
-        <select value={avatar} onChange={(e) => setAvatar(e.target.value)}>
-          {Object.entries(avatars).map(([id, label]) => (
-            <option key={id} value={id}>
-              {label}
-            </option>
-          ))}
-        </select>
       </label>
       <button disabled={disabled || !name.trim()}>Присоединиться</button>
     </form>
@@ -193,6 +181,7 @@ function App() {
   const [codeInput, setCodeInput] = useState("");
   const [recoveryInput, setRecoveryInput] = useState("");
   const [recovery, setRecovery] = useState("");
+  const recoveryRoom = useRef("");
   const [history, setHistory] = useState<History>([]);
   const [pendingAnswer, setPendingAnswer] = useState<{
     id: string;
@@ -237,7 +226,7 @@ function App() {
     setError("");
     setPendingAnswer(undefined);
     setHistory([]);
-    setRecovery("");
+    if (recoveryRoom.current !== route.code) setRecovery("");
     if (!client || !route.code || route.view === "join") return;
     return client.watch(
       route.code,
@@ -278,24 +267,31 @@ function App() {
       setBusy(false);
     }
   }
-  async function join(name: string, avatar: string) {
+  async function join(name: string) {
+    const code = route.code;
     await act(async () => {
-      const result = await client!.joinRoom(route.code, name, avatar);
-      if (result.recoveryCode) setRecovery(result.recoveryCode);
-      if (route.view === "join") {
-        // Keep the secret in memory only. Explicit acknowledgement navigates to the remote.
-        if (!result.recoveryCode) go("play", route.code);
+      // Migration 002 still requires an internal avatar value; the UI uses names only.
+      const result = await client!.joinRoom(code, name, "fox");
+      if (currentRoute.current.code !== code) return;
+      if (result.recoveryCode) {
+        recoveryRoom.current = code;
+        setRecovery(result.recoveryCode);
       }
+      if (route.view === "join") go("play", code);
     });
   }
   async function recover() {
+    const code = route.code;
     await act(async () => {
       const result = await client!.recoverPlayer(
-        route.code,
+        code,
         recoveryInput.trim(),
       );
+      if (currentRoute.current.code !== code) return;
+      recoveryRoom.current = code;
       setRecovery(result.recoveryCode);
       setRecoveryInput("");
+      go("play", code);
     });
   }
   const q = snapshot?.question;
@@ -393,25 +389,10 @@ function App() {
               {route.view === "join" ? (
                 <section>
                   <h2>Присоединяйся к нам!</h2>
-                  {!recovery && (
                     <ProfileForm
                       disabled={busy}
-                      onJoin={(name, avatar) => void join(name, avatar)}
+                      onJoin={(name) => void join(name)}
                     />
-                  )}
-                  {recovery ? (
-                    <div className="notice">
-                      <h3>Твой персанальны код</h3>
-                      <p>
-                        Сохрани его приватно: он вернёт твои баллы на другом
-                        устройстве. После восстановления код меняется.
-                      </p>
-                      <code className="secret">{recovery}</code>
-                      <button onClick={() => go("play", route.code)}>
-                        Код сохранён — открыть пульт
-                      </button>
-                    </div>
-                  ) : (
                     <details>
                       <summary>Я уже играю — восстановить профиль</summary>
                       <form
@@ -435,7 +416,6 @@ function App() {
                         Продолжить в этом браузере
                       </a>
                     </details>
-                  )}
                 </section>
               ) : !snapshot ? (
                 <section>
@@ -582,25 +562,12 @@ function App() {
                                 <summary>Хочу тоже играть</summary>
                                 <ProfileForm
                                   disabled={busy}
-                                  onJoin={(name, avatar) =>
-                                    void join(name, avatar)
-                                  }
+                                  onJoin={(name) => void join(name)}
                                 />
                               </details>
                             )}
-                          {recovery && (
-                            <div className="notice">
-                              <p>Сохрани персональный код игрока:</p>
-                              <code className="secret">{recovery}</code>
-                              <button
-                                onClick={() => {
-                                  setRecovery("");
-                                  go("play", route.code);
-                                }}
-                              >
-                                Открыть свой пульт
-                              </button>
-                            </div>
+                          {snapshot.playerId && recovery && recoveryRoom.current === route.code && (
+                            <RecoveryDetails secret={recovery} />
                           )}
                           {snapshot.playerId && (
                             <a
@@ -736,6 +703,9 @@ function App() {
                                   )}
                                 </>
                               )}
+                              {snapshot.playerId && recovery && recoveryRoom.current === route.code && (
+                                <RecoveryDetails secret={recovery} />
+                              )}
                             </>
                           ) : snapshot.status === "LOBBY" ? (
                             <>
@@ -761,15 +731,6 @@ function App() {
                               <ul className="roster">
                                 {snapshot.players?.map((p) => (
                                   <li key={p.id}>
-                                    <img
-                                      className="avatar"
-                                      src={imageUrl(`avatar-${p.avatar}`)}
-                                      alt={
-                                        (avatars as Record<string, string>)[
-                                          p.avatar
-                                        ] || p.avatar
-                                      }
-                                    />
                                     {p.name}
                                   </li>
                                 ))}
@@ -884,6 +845,15 @@ function App() {
         </>
       )}
     </main>
+  );
+}
+function RecoveryDetails({ secret }: { secret: string }) {
+  return (
+    <details className="recovery-details">
+      <summary>Восстановление на другом устройстве</summary>
+      <p>Сохрани код для входа с другого устройства. Он доступен здесь до обновления страницы. После использования код меняется.</p>
+      <code className="secret">{secret}</code>
+    </details>
   );
 }
 function Waiting({ label }: { label: string }) {

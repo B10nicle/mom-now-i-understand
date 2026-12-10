@@ -20,16 +20,19 @@ test("real Supabase: 44 cards, two clients, history, rematch and recovery", asyn
     const code = host.url().split("/").pop();
     const guest = await guestContext.newPage();
     await guest.goto(`/#/join/${code}`);
+    await expect(guest.getByRole("combobox")).toHaveCount(0);
     await guest.getByLabel("Имя", { exact: true }).fill("Игрок E2E");
     await guest.getByRole("button", { name: "Присоединиться", exact: true }).click();
-    const secret = await guest.locator(".secret").innerText();
-    await guest
-      .getByRole("button", { name: "Код сохранён — открыть пульт" })
-      .click();
+    await expect(guest).toHaveURL(new RegExp(`#/play/${code}$`));
     await expect(guest.getByText("Ты в игре!")).toBeVisible();
+    await expect(guest.locator(".secret")).toBeHidden();
+    await guest.getByText("Восстановление на другом устройстве", { exact: true }).click();
+    const secret = await guest.locator(".secret").innerText();
+    await guest.getByText("Восстановление на другом устройстве", { exact: true }).click();
     const screen = await hostContext.newPage();
     await screen.goto(`/#/screen/${code}`);
     await expect(screen.getByText("Игрок E2E", { exact: true })).toBeVisible();
+    await expect(screen.locator(".roster img")).toHaveCount(0);
     await host.getByRole("button", { name: "Начать игру" }).click();
     await expect(
       screen.getByText("Правила игры", { exact: true }),
@@ -73,11 +76,11 @@ test("real Supabase: 44 cards, two clients, history, rematch and recovery", asyn
       .getByLabel("Персональный код", { exact: true })
       .fill(secret);
     await recovered.getByRole("button", { name: "Восстановить" }).click();
-    await expect(recovered.locator(".secret")).not.toHaveText(secret);
-    await recovered
-      .getByRole("button", { name: "Код сохранён — открыть пульт" })
-      .click();
+    await expect(recovered).toHaveURL(new RegExp(`#/play/${code}$`));
     await expect(recovered.getByText("Ты в игре!")).toBeVisible();
+    await recovered.getByText("Восстановление на другом устройстве", { exact: true }).click();
+    await expect(recovered.locator(".secret")).toHaveText(/^[0-9a-f]{48}$/);
+    await expect(recovered.locator(".secret")).not.toHaveText(secret);
     await host.goto(`/#/history/${code}`);
     await host.getByRole("button", { name: "Обновить историю" }).click();
     await expect(
