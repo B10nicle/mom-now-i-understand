@@ -826,11 +826,7 @@ function App() {
                               {snapshot.leaderboard && (
                                 <Ranking rows={snapshot.leaderboard} />
                               )}
-                              <p>
-                                {snapshot.status === "ROUND_RESULTS"
-                                  ? "Следующий раунд — по команде ведущего."
-                                  : "Спасибо за игру!"}
-                              </p>
+                              {snapshot.status !== "ROUND_RESULTS" && <p>Спасибо за игру!</p>}
                             </>
                           )}
                         </section>
