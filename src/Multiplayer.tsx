@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { game, watchRoom, type Snapshot } from './multiplayer';
+import { game, watchRoom, type Snapshot, type Result } from './multiplayer';
 
 const colors = ['#BD4343', '#3974BD', '#D5A124', '#38945E'];
 const rounds = ['Што гэта значыць?', 'Знайдзі карцінку!', 'Як гэта называецца?', 'Мама, што тут адбываецца?'];
@@ -16,6 +16,7 @@ export function Multiplayer() {
   const [secret, setSecret] = useState('');
   const [recovery, setRecovery] = useState('');
   const [snapshot, setSnapshot] = useState<Snapshot>();
+  const [history, setHistory] = useState<{gameId: string; finishedAt: string; leaderboard: Result[]}[]>();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [clock, setClock] = useState(Date.now());
@@ -29,6 +30,7 @@ export function Multiplayer() {
   }, []);
   useEffect(() => {
     setSnapshot(undefined);
+    setHistory(undefined);
     setError('');
     if (!active) return;
     return watchRoom(room, s => {
@@ -66,12 +68,12 @@ export function Multiplayer() {
       <form onSubmit={e => { e.preventDefault(); void run(async () => {
         const c = (room || code).trim().toUpperCase();
         const r = secret ? await game.recover(c, secret.trim()) : await game.join(c, name.trim(), avatar);
-        setRecovery(r.recoveryCode || ''); enter(c);
+        setRecovery(r.recoveryCode || ''); setSecret(''); enter(c);
       }); }}>
         <label>Код комнаты <input required value={room || code} readOnly={!!room} onChange={e => setCode(e.target.value)} /></label>
         <label>Имя <input required={!secret} maxLength={40} value={name} onChange={e => setName(e.target.value)} /></label>
         <label>Аватар <select value={avatar} onChange={e => setAvatar(e.target.value)}>{Object.entries(avatars).map(([id, emoji]) => <option key={id} value={id}>{emoji}</option>)}</select></label>
-        <label>Код восстановления (если есть) <input value={secret} onChange={e => setSecret(e.target.value)} /></label>
+        <label>Код восстановления (если есть) <input type="password" autoComplete="off" value={secret} onChange={e => setSecret(e.target.value)} /></label>
         <button disabled={busy}>Далучыцца</button>
       </form>
     </section> : !s ? <section><p>Подключение к комнате {room}…</p><a href={'#/join/' + room}>Регистрация или восстановление</a></section> : <section>
@@ -89,6 +91,8 @@ export function Multiplayer() {
       </>}
       {['ROUND_RESULTS','FINAL_RESULTS','FINISHED'].includes(s.status) && <><h2>Вынікі</h2>{(s.myResult || s.leaderboard?.find(p => p.playerId === s.playerId)) && player && <p>Место: {(s.myResult || s.leaderboard?.find(p => p.playerId === s.playerId))?.place}; баллы: {s.myScore ?? 0}</p>}{screen && s.leaderboard?.map(p => <p key={p.playerId}>{p.place}. {avatarIcon(p.avatar)} {p.name} — {p.score}</p>)}</>}
       {host && <div>
+        <button disabled={busy} onClick={() => void run(async () => setHistory(await game.history(room)))}>История игр</button>
+        {history && <section><h2>История игр</h2><button onClick={() => setHistory(undefined)}>Закрыть</button>{history.length === 0 && <p>Завершённых игр пока нет.</p>}{history.map(h => <article key={h.gameId}><h3>{new Date(h.finishedAt).toLocaleString('ru-RU')}</h3>{h.leaderboard.map(p => <p key={p.playerId}>{p.place}. {avatarIcon(p.avatar)} {p.name} — {p.score}</p>)}</article>)}</section>}
         {s.status === 'LOBBY' ? <button disabled={busy} onClick={() => void run(() => game.start(room))}>Пачаць гульню</button> : s.status === 'QUESTION_ACTIVE' && q ? <button disabled={busy} onClick={() => void run(() => game.close(room,q.id))}>Завершить голосование</button> : s.status === 'FINISHED' ? <button disabled={busy} onClick={() => void run(() => game.rematch(room))}>Гуляць яшчэ раз</button> : <button disabled={busy} onClick={() => void run(() => game.advance(room,s.version))}>Далее</button>}
       </div>}
       <p><a href="#/">На главную</a></p>
