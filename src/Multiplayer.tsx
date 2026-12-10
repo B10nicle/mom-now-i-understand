@@ -3,14 +3,16 @@ import { game, watchRoom, type Snapshot } from './multiplayer';
 
 const colors = ['#BD4343', '#3974BD', '#D5A124', '#38945E'];
 const rounds = ['Што гэта значыць?', 'Знайдзі карцінку!', 'Як гэта называецца?', 'Мама, што тут адбываецца?'];
-const avatars = ['🦊','🐻','🐱','🐰','🐼','🐸'];
+const avatars = { hedgehog:'🦔', fox:'🦊', squirrel:'🐿️', frog:'🐸', bear:'🐻', rabbit:'🐰', owl:'🦉', duck:'🦆', stork:'🐦', bison:'🦬' };
+const avatarIcon = (id: string) => avatars[id as keyof typeof avatars] ?? '👤';
+const participantLabel = (n: number) => n % 100 >= 11 && n % 100 <= 14 ? 'удзельнікаў' : n % 10 === 1 ? 'удзельнік' : n % 10 >= 2 && n % 10 <= 4 ? 'удзельнікі' : 'удзельнікаў';
 const errorText = (e: unknown) => e instanceof Error ? e.message : String(e);
 
 export function Multiplayer() {
   const [route, setRoute] = useState(location.hash.slice(1));
   const [code, setCode] = useState('');
   const [name, setName] = useState('');
-  const [avatar, setAvatar] = useState(avatars[0]);
+  const [avatar, setAvatar] = useState('fox');
   const [secret, setSecret] = useState('');
   const [recovery, setRecovery] = useState('');
   const [snapshot, setSnapshot] = useState<Snapshot>();
@@ -68,24 +70,24 @@ export function Multiplayer() {
       }); }}>
         <label>Код комнаты <input required value={room || code} readOnly={!!room} onChange={e => setCode(e.target.value)} /></label>
         <label>Имя <input required={!secret} maxLength={40} value={name} onChange={e => setName(e.target.value)} /></label>
-        <label>Аватар <select value={avatar} onChange={e => setAvatar(e.target.value)}>{avatars.map(a => <option key={a}>{a}</option>)}</select></label>
+        <label>Аватар <select value={avatar} onChange={e => setAvatar(e.target.value)}>{Object.entries(avatars).map(([id, emoji]) => <option key={id} value={id}>{emoji}</option>)}</select></label>
         <label>Код восстановления (если есть) <input value={secret} onChange={e => setSecret(e.target.value)} /></label>
         <button disabled={busy}>Далучыцца</button>
       </form>
     </section> : !s ? <section><p>Подключение к комнате {room}…</p><a href={'#/join/' + room}>Регистрация или восстановление</a></section> : <section>
       <p>Пакой {s.code} · {s.status}</p>
       {host && <nav><a target="_blank" rel="noopener" href={'#/screen/' + room}>Открыть общий экран</a> · <a target="_blank" rel="noopener" href={invite}>Войти как игрок</a></nav>}
-      {s.status === 'LOBBY' && <><h2>Лобі</h2>{!player && <p>Ссылка для игроков: <a href={invite}>{invite}</a></p>}<p>Участников: {s.players?.length || 0}</p>{s.players?.map(p => <p key={p.id}>{p.avatar} {p.name}</p>)}</>}
+      {s.status === 'LOBBY' && <><h2>Лобі</h2>{!player && <p>Ссылка для игроков: <a href={invite}>{invite}</a></p>}<p>{s.players?.length ?? 0} {participantLabel(s.players?.length ?? 0)}</p>{s.players?.map(p => <p key={p.id}>{avatarIcon(p.avatar)} {p.name}</p>)}</>}
       {s.status === 'RULES' && <><h2>Правілы гульні</h2><p>Смотри на общий экран. Четыре раунда, в каждом разминка и десять зачётных вопросов. Ответ после нуля принимается до закрытия голосования.</p></>}
       {s.status === 'ROUND_INTRO' && <h2>{rounds[s.round - 1]}</h2>}
       {q && <>
         <div className="meta"><span>РАЎНД {s.round}/4</span><span>{s.position === 0 ? 'Размінка' : s.position + '/10'}</span><strong>{String(Math.floor(seconds / 60)).padStart(2,'0')}:{String(seconds % 60).padStart(2,'0')}</strong></div>
         {seconds === 0 && !revealed && <p>Время истекло — отвечать ещё можно.</p>}
         {screen && <><h2>{q.prompt?.text}</h2>{q.prompt?.image && <img src={q.prompt.image} alt="" />}<div className="answers">{q.options?.map((o,i) => <div key={i} style={{background: revealed ? (i === q.correctSlot ? '#208B49' : '#777') : colors[i]}}>{o.image ? <img src={o.image} alt="" /> : o.text}{revealed && <><p>{o.label}</p><small>{q.percentages?.[i] ?? 0}%</small></>}</div>)}</div></>}
-        {player && <><p>Баллы: {s.myScore ?? 0}</p><div className="remote">{colors.map((c,i) => <button key={c} aria-label={['Красный','Синий','Жёлтый','Зелёный'][i]} disabled={busy || revealed || q.myAnswer !== null || !s.playerId} style={{background: revealed ? (i === q.correctSlot ? '#208B49' : '#777') : c, opacity: q.myAnswer !== null && q.myAnswer !== i && !revealed ? .35 : 1}} onClick={() => void run(async () => { await game.answer(room,q.id,i); setSnapshot(await game.snapshot(room)); })}/>)}</div>{q.myAnswer !== null && <p>Ответ принят</p>}</>}
+        {player && <><p>Баллы: {s.myScore ?? 0}</p><div className="remote">{colors.map((c,i) => <button key={c} aria-label={['Красный','Синий','Жёлтый','Зелёный'][i]} disabled={busy || revealed || q.myAnswer !== null || !s.playerId} style={{background: revealed ? (i === q.correctSlot ? '#208B49' : '#777') : c, opacity: q.myAnswer !== null && q.myAnswer !== i && !revealed ? .35 : 1}} onClick={() => void run(async () => { await game.answer(room,q.id,i); setSnapshot(await game.snapshot(room)); })}/>)}</div>{q.myAnswer !== null && <p>Ответ принят</p>}{!s.playerId && <a href={'#/join/' + room}>Зарегистрироваться как игрок</a>}</>}
         {!player && <p>Ответили: {q.answeredCount}/{q.eligibleCount}</p>}
       </>}
-      {['ROUND_RESULTS','FINAL_RESULTS','FINISHED'].includes(s.status) && <><h2>Вынікі</h2>{s.myResult && <p>Место: {s.myResult.place}; баллы: {s.myResult.score}</p>}{screen && s.leaderboard?.map(p => <p key={p.playerId}>{p.place}. {p.avatar} {p.name} — {p.score}</p>)}</>}
+      {['ROUND_RESULTS','FINAL_RESULTS','FINISHED'].includes(s.status) && <><h2>Вынікі</h2>{(s.myResult || s.leaderboard?.find(p => p.playerId === s.playerId)) && player && <p>Место: {(s.myResult || s.leaderboard?.find(p => p.playerId === s.playerId))?.place}; баллы: {s.myScore ?? 0}</p>}{screen && s.leaderboard?.map(p => <p key={p.playerId}>{p.place}. {avatarIcon(p.avatar)} {p.name} — {p.score}</p>)}</>}
       {host && <div>
         {s.status === 'LOBBY' ? <button disabled={busy} onClick={() => void run(() => game.start(room))}>Пачаць гульню</button> : s.status === 'QUESTION_ACTIVE' && q ? <button disabled={busy} onClick={() => void run(() => game.close(room,q.id))}>Завершить голосование</button> : s.status === 'FINISHED' ? <button disabled={busy} onClick={() => void run(() => game.rematch(room))}>Гуляць яшчэ раз</button> : <button disabled={busy} onClick={() => void run(() => game.advance(room,s.version))}>Далее</button>}
       </div>}
