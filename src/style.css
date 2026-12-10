@@ -276,6 +276,31 @@ nav {
   font-size: 30px;
   font-weight: 600;
 }
+.waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+  color: #5d705e;
+  font-size: 14px;
+}
+.spinner {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border: 3px solid #dce5d8;
+  border-top-color: #37674c;
+  border-radius: 50%;
+  animation: waiting-spin 1s linear infinite;
+}
+@keyframes waiting-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+  .remote button { transition: none; }
+}
 .join-link {
   overflow-wrap: anywhere;
   font-size: 18px;

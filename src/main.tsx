@@ -447,6 +447,7 @@ function App() {
               ) : !snapshot ? (
                 <section>
                   <h2>Подключаемся…</h2>
+                  <Waiting label="Подключаемся к комнате" />
                   <p>Получаем состояние комнаты.</p>
                   {!online && (
                     <a href={`#/join/${route.code}`}>Восстановить доступ</a>
@@ -743,6 +744,7 @@ function App() {
                                       ? "Ждём остальных участников и ведущего."
                                       : "Ведущий откроет следующую карточку."}
                                   </p>
+                                  {snapshot.status === "LOBBY" && <Waiting label="Ожидаем начала игры" />}
                                   {snapshot.myResult && (
                                     <p>
                                       По раундам:{" "}
@@ -761,6 +763,7 @@ function App() {
                                   snapshot.players?.length ?? 0,
                                 )}
                               </p>
+                              <Waiting label="Ожидаем участников и начала игры" />
                               <p>
                                 Открой ссылку на своём устройстве и выбери имя.
                               </p>
@@ -895,6 +898,14 @@ function App() {
       )}
       {!shared && <footer>Без спешки. Без звука. Понимаем вместе.</footer>}
     </main>
+  );
+}
+function Waiting({ label }: { label: string }) {
+  return (
+    <div className="waiting" role="status" aria-label={label}>
+      <span className="spinner" aria-hidden="true" />
+      <span>{label}</span>
+    </div>
   );
 }
 function Qr({ value }: { value: string }) {
