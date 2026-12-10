@@ -745,11 +745,13 @@ function App() {
                             <Rules />
                           ) : snapshot.status === "ROUND_INTRO" ? (
                             <>
-                              <small>РАУНД {snapshot.round}/4</small>
+                              <small>РАУНД {snapshot.round}</small>
                               <h2>{roundNames[snapshot.round - 1]}</h2>
                               <p>{roundInstructions[snapshot.round - 1]}</p>
                               <p>
-                                В раунде 10 вопросов.{" "}
+                                В раунде 10 вопросов.
+                              </p>
+                              <p>
                                 {snapshot.round}{" "}
                                 {snapshot.round === 1 ? "балл" : "балла"} за
                                 правильный ответ.
@@ -758,7 +760,7 @@ function App() {
                           ) : q ? (
                             <>
                               <div className="meta">
-                                <span>РАУНД {snapshot.round}/4</span>
+                                <span>РАУНД {snapshot.round}</span>
                                 <strong>
                                   {snapshot.position > 0 ? `Вопрос ${snapshot.position}/10` : "Вопрос"}
                                 </strong>
