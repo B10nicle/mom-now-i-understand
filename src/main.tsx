@@ -1,3 +1,4 @@
+import { reviewedArt } from "./reviewed-art.mjs";
 import {
   useEffect,
   useRef,
@@ -71,6 +72,13 @@ function Illustration({
   image: string;
   alt?: string;
 }) {
+  const art = reviewedArt[image];
+  if (art) return (
+    <svg className="illustration" role="img" aria-label={alt}
+      viewBox={art.viewBox.join(" ")} overflow="hidden">
+      <image href={`./art/${art.file}`} width={art.width} height={art.height} />
+    </svg>
+  );
   const src = imageUrl(image);
   return src ? (
     <img className="illustration" src={src} alt={alt} />
