@@ -9,3 +9,5 @@ In repository Settings → Pages, select **GitHub Actions** as the source. Deplo
 Vite's relative base and hash routes support `/mom-now-i-understand/`, invitations and page reloads. Published URL: https://b10nicle.github.io/mom-now-i-understand/ .
 
 This is a preview using unreviewed content. A passing deployment does not establish linguistic approval, 100-player load capacity or mobile/QR validation. The earlier multiplayer implementation is preserved in `archive/prototype/`; the active entry point uses the tested RPC adapter in `src/supabase-client.mjs`.
+
+Existing preview installations through migration 004 must apply `supabase/migrations/005_game_flow.sql` in SQL Editor before deploying the 40-question client. Apply only that migration to an existing project, not the fresh-project installer. Migration 005 retains stored questions, answers and history; new games contain 40 scored questions. An already-open legacy position-0 card may finish, while future round introductions open question 1 directly. The last reveal of round 4 advances straight to the final saved rating.

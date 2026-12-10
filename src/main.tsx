@@ -99,7 +99,7 @@ function Rules() {
         ))}
       </div>
       <p>
-        В каждом раунде одна «Разминка» без баллов и 10 зачётных вопросов.
+        В каждом раунде 10 зачётных вопросов. Всего 40 вопросов.
         Максимум — 100 баллов.
       </p>
       <p>
@@ -547,9 +547,7 @@ function App() {
                             {roundNames[snapshot.round - 1]} ·{" "}
                             {snapshot.status === "LOBBY"
                               ? "лобби"
-                              : snapshot.position === 0
-                                ? "Разминка"
-                                : `${snapshot.position}/10`}
+                              : q ? `${Math.max(1, snapshot.position)}/10` : "Подготовка"}
                           </p>
                           {q && (
                             <p>
@@ -606,9 +604,7 @@ function App() {
                               ) : q ? (
                                 <>
                                   <h2>
-                                    {snapshot.position === 0
-                                      ? "Разминка"
-                                      : `Вопрос ${snapshot.position}/10`}
+                                    {snapshot.position > 0 ? `Вопрос ${snapshot.position}/10` : "Вопрос"}
                                   </h2>
                                   <div className="timer" role="timer">
                                     {seconds} <small>секунд</small>
@@ -736,7 +732,7 @@ function App() {
                               <h2>{roundNames[snapshot.round - 1]}</h2>
                               <p>{roundInstructions[snapshot.round - 1]}</p>
                               <p>
-                                Сначала «Разминка», затем 10 вопросов.{" "}
+                                В раунде 10 вопросов.{" "}
                                 {snapshot.round}{" "}
                                 {snapshot.round === 1 ? "балл" : "балла"} за
                                 правильный ответ.
@@ -747,9 +743,7 @@ function App() {
                               <div className="meta">
                                 <span>РАУНД {snapshot.round}/4</span>
                                 <strong>
-                                  {snapshot.position === 0
-                                    ? "Разминка"
-                                    : `Вопрос ${snapshot.position}/10`}
+                                  {snapshot.position > 0 ? `Вопрос ${snapshot.position}/10` : "Вопрос"}
                                 </strong>
                                 <span>
                                   {reveal

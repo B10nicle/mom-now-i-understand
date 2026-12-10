@@ -65,7 +65,7 @@ jobs:
       - name: Load public preview configuration
         run: node scripts/pages-env.mjs
       - run: npx playwright install --with-deps chromium
-      - name: Real Supabase multiplayer, 44 cards, recovery and history
+      - name: Real Supabase multiplayer, 40 cards, recovery and history
         run: npm run test:e2e -- --grep 'real Supabase'
         env:
           RUN_SUPABASE_E2E: '1'

@@ -8,5 +8,5 @@ if [[ "$(psql "$TEST_DATABASE_URL" -XAtqc "select to_regclass('public.rooms') is
 fi
 psql "$TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/tests/bootstrap.sql
 for file in supabase/migrations/*.sql; do psql "$TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f "$file"; done
-for file in supabase/tests/game_engine.sql supabase/tests/full_game.sql supabase/tests/security.sql; do psql "$TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f "$file"; done
+for file in supabase/tests/game_engine.sql supabase/tests/full_game.sql supabase/tests/security.sql supabase/tests/legacy_flow.sql; do psql "$TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f "$file"; done
 node scripts/test-concurrency.mjs

@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 // Use a disposable Supabase project with preview content explicitly enabled.
 // This test creates rooms and durable game history; never point it at production.
-test("real Supabase: 44 cards, two clients, history, rematch and recovery", async ({
+test("real Supabase: 40 cards, two clients, history, rematch and recovery", async ({
   browser,
 }) => {
   test.skip(
@@ -40,12 +40,12 @@ test("real Supabase: 44 cards, two clients, history, rematch and recovery", asyn
     await host.getByRole("button", { name: "Далее", exact: true }).click();
     for (let round = 1; round <= 4; round++) {
       await expect(
-        screen.getByText("Сначала «Разминка», затем 10 вопросов.", {
+        screen.getByText("В раунде 10 вопросов.", {
           exact: false,
         }),
       ).toBeVisible();
       await host.getByRole("button", { name: "Далее", exact: true }).click();
-      for (let pos = 0; pos <= 10; pos++) {
+      for (let pos = 1; pos <= 10; pos++) {
         const remote = guest.locator(".remote button").first();
         await expect(remote).toBeEnabled();
         await remote.click();
@@ -54,10 +54,12 @@ test("real Supabase: 44 cards, two clients, history, rematch and recovery", asyn
         ).toBeVisible();
         await host.getByRole("button", { name: "Далее", exact: true }).click();
       }
-      await expect(
-        screen.getByText("Итоги раунда", { exact: true }),
-      ).toBeVisible();
-      await host.getByRole("button", { name: "Далее", exact: true }).click();
+      if (round < 4) {
+        await expect(screen.getByText("Итоги раунда", { exact: true })).toBeVisible();
+        await host.getByRole("button", { name: "Далее", exact: true }).click();
+      } else {
+        await expect(screen.getByText("Итоги раунда", { exact: true })).toHaveCount(0);
+      }
     }
     await expect(
       screen.getByText("Итоги игры", { exact: true }),

@@ -9,7 +9,7 @@ test("catalog supplies two complete games with unique editable drafts", () => {
   validateCatalog(catalog);
   for (let round = 1; round <= 4; round++)
     for (const [difficulty, minimum] of [
-      ["EASY", 6],
+      ["EASY", 4],
       ["MEDIUM", 10],
       ["HARD", 6],
     ])
