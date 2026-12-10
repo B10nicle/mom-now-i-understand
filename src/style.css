@@ -307,9 +307,68 @@ nav {
 }
 .qr {
   display: block;
-  width: 170px;
-  height: 170px;
-  margin: 20px auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #fff;
+}
+.qr-card {
+  width: 340px;
+  max-width: 100%;
+  margin: 28px auto;
+  padding: 24px;
+  border: 1px solid #ded2bc;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 8px 0 #e8dfce;
+}
+.qr-frame {
+  position: relative;
+  padding: 14px;
+  background: #fff;
+}
+.qr-corner {
+  position: absolute;
+  width: calc(50% - 6px);
+  height: calc(50% - 6px);
+  border: 0 solid var(--corner-color);
+  pointer-events: none;
+}
+.qr-corner-0 {
+  top: 0; left: 0;
+  border-top-width: 7px; border-left-width: 7px;
+  border-top-left-radius: 22px;
+}
+.qr-corner-1 {
+  top: 0; right: 0;
+  border-top-width: 7px; border-right-width: 7px;
+  border-top-right-radius: 22px;
+}
+.qr-corner-2 {
+  bottom: 0; left: 0;
+  border-bottom-width: 7px; border-left-width: 7px;
+  border-bottom-left-radius: 22px;
+}
+.qr-corner-3 {
+  bottom: 0; right: 0;
+  border-bottom-width: 7px; border-right-width: 7px;
+  border-bottom-right-radius: 22px;
+}
+.qr-card figcaption {
+  margin-top: 20px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.qr-room-code {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 6px 20px;
+  border-radius: 10px;
+  background: #f0e8d8;
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
 }
 .roster {
   list-style: none;

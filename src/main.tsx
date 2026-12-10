@@ -770,7 +770,7 @@ function App() {
                               <a className="join-link" href={link}>
                                 {link}
                               </a>
-                              <Qr value={link} />
+                              <Qr value={link} code={route.code} />
                               <ul className="roster">
                                 {snapshot.players?.map((p) => (
                                   <li key={p.id}>
@@ -908,14 +908,30 @@ function Waiting({ label }: { label: string }) {
     </div>
   );
 }
-function Qr({ value }: { value: string }) {
+function Qr({ value, code }: { value: string; code: string }) {
   try {
     return (
-      <img
-        className="qr"
-        src={qrDataUrl(value)}
-        alt="QR-код ссылки входа в комнату"
-      />
+      <figure className="qr-card">
+        <div className="qr-frame">
+          {colors.map((color, i) => (
+            <span
+              key={color}
+              className={`qr-corner qr-corner-${i}`}
+              style={{ "--corner-color": color } as CSSProperties}
+              aria-hidden="true"
+            />
+          ))}
+          <img
+            className="qr"
+            src={qrDataUrl(value)}
+            alt="QR-код ссылки входа в комнату"
+          />
+        </div>
+        <figcaption>
+          Сканируй, чтобы присоединиться
+          <strong className="qr-room-code" aria-label={`Код комнаты ${code}`}>{code}</strong>
+        </figcaption>
+      </figure>
     );
   } catch {
     return <p>Для входа открой ссылку выше.</p>;
