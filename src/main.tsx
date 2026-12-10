@@ -795,7 +795,9 @@ function App() {
                                     {reveal && (
                                       <>
                                         <p className="answer-label">
-                                          {option.label}
+                                          {snapshot.round === 1
+                                            ? capitalizeAnswer(option.label?.split(" — ")[0])
+                                            : option.label}
                                         </p>
                                         <small>
                                           {q.percentages?.[i] ?? 0}%

@@ -105,7 +105,7 @@ test("shared screen has content without private controls or early answers", asyn
   await expect(page.getByText("Правильный ответ")).toHaveCount(0);
   await expect(page.locator(".secret")).toHaveCount(0);
 });
-test("reveal shows correct answer and all translations after close", async ({
+test("reveal shows correct answer and Belarusian captions without repeating Russian", async ({
   page,
 }) => {
   const state = {
@@ -129,6 +129,7 @@ test("reveal shows correct answer and all translations after close", async ({
   await page.goto(`/#/screen/${code}`);
   await expect(page.getByText("100% · Правильный ответ")).toBeVisible();
   await expect(page.locator(".answer-label")).toHaveCount(4);
+  await expect(page.locator(".answer-label")).toHaveText(["Канапа", "Дыван", "Падушка", "Коўдра"]);
 });
 test("player cannot render private host screen", async ({ page }) => {
   await mock(page, structuredClone(initial));
