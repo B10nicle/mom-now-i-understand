@@ -512,3 +512,31 @@ footer {
     padding: 30px 16px;
   }
 }
+
+/* Keep the shared countdown below the response counter, away from the prompt. */
+.shared .question-with-timer {
+  position: relative;
+}
+.shared .question-with-timer > h2 {
+  margin-inline: 104px;
+}
+.shared .question-with-timer > .timer {
+  position: absolute;
+  top: 72px;
+  right: 32px;
+  width: 96px;
+  text-align: center;
+}
+.shared .question-with-timer > .timer small {
+  display: block;
+}
+@media (max-width: 600px) {
+  .shared .question-with-timer > h2 {
+    margin-inline: 76px;
+  }
+  .shared .question-with-timer > .timer {
+    right: 18px;
+    width: 64px;
+    font-size: 44px;
+  }
+}

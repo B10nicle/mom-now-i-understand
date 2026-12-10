@@ -62,6 +62,8 @@ test("phone shows four empty colors, accepts overtime and locks one answer", asy
   await expect(page.getByText(/^Место:/)).toHaveCount(0);
   await expect(page.getByText("Выбери цвет ответа на общем экране")).toHaveCount(0);
   await expect(page.getByRole("timer")).toHaveText("0 секунд");
+  const phoneTimer = await page.getByRole("timer").boundingBox();
+  expect(Math.abs(phoneTimer.x + phoneTimer.width / 2 - 195)).toBeLessThan(2);
   await expect(page.getByText("Время вышло — отвечать ещё можно.")).toHaveCount(0);
   const buttons = page.locator(".remote button");
   await expect(buttons).toHaveCount(4);
@@ -99,6 +101,12 @@ test("shared screen has content without private controls or early answers", asyn
   await expect(page.getByText("Воздушный шар", { exact: true })).toBeVisible();
   await expect(page.getByText("Ковёр", { exact: true })).toBeVisible();
   await expect(page.getByRole("timer")).toHaveText("0 секунд");
+  const sharedTimer = await page.getByRole("timer").boundingBox();
+  const questionCard = await page.locator("section.question-with-timer").boundingBox();
+  const answers = await page.locator(".answers").boundingBox();
+  expect(sharedTimer.x).toBeGreaterThan(questionCard.x + questionCard.width * 0.75);
+  expect(sharedTimer.y + sharedTimer.height).toBeLessThan(answers.y);
+  expect(sharedTimer.x + sharedTimer.width).toBeLessThan(questionCard.x + questionCard.width);
   await expect(page.getByText("Ответили 0/2", { exact: true })).toBeVisible();
   await expect(page.locator(".answers article")).toHaveCount(4);
   await expect(
