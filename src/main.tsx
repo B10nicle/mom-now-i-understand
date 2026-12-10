@@ -758,6 +758,8 @@ function App() {
                             <>
                               <small>КОМНАТА {route.code}</small>
                               <h2>Собираемся вместе</h2>
+                              <div className="lobby-invite">
+                              <div className="lobby-details">
                               <p className="count">
                                 {participantCount(
                                   snapshot.players?.length ?? 0,
@@ -770,7 +772,9 @@ function App() {
                               <a className="join-link" href={link}>
                                 {link}
                               </a>
+                              </div>
                               <Qr value={link} code={route.code} />
+                              </div>
                               <ul className="roster">
                                 {snapshot.players?.map((p) => (
                                   <li key={p.id}>

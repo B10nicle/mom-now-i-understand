@@ -322,6 +322,32 @@ nav {
   background: #fff;
   box-shadow: 0 8px 0 #e8dfce;
 }
+.lobby-invite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: 36px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.lobby-invite .qr-card {
+  width: 300px;
+  padding: 18px;
+  margin: 8px auto 16px;
+}
+.lobby-details .join-link {
+  display: block;
+  font-size: 15px;
+}
+.lobby-details .count {
+  font-size: 36px;
+}
+@media (max-width: 760px) {
+  .lobby-invite {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
 .qr-frame {
   position: relative;
   padding: 14px;
