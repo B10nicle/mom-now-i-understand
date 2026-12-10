@@ -1,5 +1,6 @@
 import { reviewedArt } from "./reviewed-art.mjs";
 import {
+  useId,
   useEffect,
   useRef,
   useState,
@@ -72,11 +73,19 @@ function Illustration({
   image: string;
   alt?: string;
 }) {
+  const clipId = useId();
   const art = reviewedArt[image];
   if (art) return (
     <svg className="illustration" role="img" aria-label={alt}
       viewBox={art.viewBox.join(" ")} overflow="hidden">
-      <image href={`./art/${art.file}`} width={art.width} height={art.height} />
+      <defs>
+        <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
+          <rect x={art.viewBox[0]} y={art.viewBox[1]}
+            width={art.viewBox[2]} height={art.viewBox[3]} />
+        </clipPath>
+      </defs>
+      <image href={`./art/${art.file}`} width={art.width} height={art.height}
+        clipPath={`url(#${clipId})`} />
     </svg>
   );
   const src = imageUrl(image);

@@ -151,6 +151,21 @@ test('reviewed illustrations load in rounds two, three and four without review c
   await expect(page.locator('.answers svg.illustration')).toHaveCount(4);
   await expect(page.locator('.answers')).not.toContainText('Яблык');
   await expect(page.locator('.answers svg.illustration').first()).toHaveAttribute('overflow', 'hidden');
+  const clips = await page.locator('svg.illustration').evaluateAll(nodes => nodes.map(svg => {
+    const rect = svg.querySelector('clipPath rect');
+    const clip = svg.querySelector('clipPath');
+    return {
+      box: svg.getAttribute('viewBox').split(' ').map(Number),
+      rect: ['x','y','width','height'].map(key => Number(rect.getAttribute(key))),
+      applied: svg.querySelector('image').getAttribute('clip-path') === `url(#${clip.id})`,
+      units: clip.getAttribute('clipPathUnits'),
+    };
+  }));
+  for (const clip of clips) {
+    expect(clip.rect).toEqual(clip.box);
+    expect(clip.applied).toBeTruthy();
+    expect(clip.units).toBe('userSpaceOnUse');
+  }
   const urls = await page.locator('svg.illustration image').evaluateAll(nodes => nodes.map(n => n.href.baseVal));
   for (const url of new Set(urls)) {
     const response = await page.request.get(url);
