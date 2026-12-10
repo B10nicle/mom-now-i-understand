@@ -12,6 +12,7 @@ const initial = {
   playerId: "player",
   myProfile: { id: "player", name: "Олег", avatar: "fox" },
   myScore: 0,
+  contentPreview: true,
   serverTime: new Date().toISOString(),
   question: {
     id: "question",
@@ -54,14 +55,17 @@ test("phone shows four empty colors, accepts overtime and locks one answer", asy
   await mock(page, state, actions);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`/#/play/${code}`);
-  await expect(
-    page.getByText("Время вышло — отвечать ещё можно."),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Мама, теперь я понимаю белорусский язык!" })).toHaveCount(0);
+  await expect(page.getByText(/Пробный каталог:/)).toHaveCount(0);
+  await expect(page.getByRole("timer")).toHaveText("0 секунд");
+  await expect(page.getByText("Время вышло — отвечать ещё можно.")).toHaveCount(0);
   const buttons = page.locator(".remote button");
   await expect(buttons).toHaveCount(4);
   for (const button of await buttons.all()) await expect(button).toHaveText("");
   await buttons.nth(1).click();
   await expect(page.getByText("Ответ принят", { exact: true })).toBeVisible();
+  await expect(buttons.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(buttons.nth(0)).toHaveAttribute("aria-pressed", "false");
   await expect(buttons.nth(0)).toBeDisabled();
   expect(actions.filter((a) => a.method === "submit_answer")).toEqual([
     {
@@ -84,6 +88,9 @@ test("shared screen has content without private controls or early answers", asyn
   ];
   await mock(page, state);
   await page.goto(`/#/screen/${code}`);
+  await expect(page.getByRole("heading", { name: "Мама, теперь я понимаю белорусский язык!" })).toHaveCount(0);
+  await expect(page.getByText(/Пробный каталог:/)).toHaveCount(0);
+  await expect(page.getByText("Время вышло — отвечать ещё можно.")).toHaveCount(0);
   await expect(page.getByText("Дыван", { exact: true })).toBeVisible();
   await expect(page.locator(".answers article")).toHaveCount(4);
   await expect(

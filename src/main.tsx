@@ -315,7 +315,7 @@ function App() {
         <a className="brand" href="#/">
           Мама, теперь я понимаю!
         </a>
-        {!player && <h1>{title}</h1>}
+        {!player && !shared && <h1>{title}</h1>}
         {player && <h1>Твой пульт</h1>}
       </header>
       {!client || configurationError ? (
@@ -459,7 +459,7 @@ function App() {
                       Связь потеряна. Экран обновится после подключения.
                     </p>
                   )}
-                  {snapshot.contentPreview && (
+                  {snapshot.contentPreview && !player && !shared && (
                     <p className="notice">
                       Пробный каталог: вопросы и иллюстрации требуют языковой и
                       редакторской проверки.
@@ -661,9 +661,6 @@ function App() {
                                   <div className="timer" role="timer">
                                     {seconds} <small>секунд</small>
                                   </div>
-                                  {seconds === 0 && active && (
-                                    <p>Время вышло — отвечать ещё можно.</p>
-                                  )}
                                   <div className="remote">
                                     {colors.map((color, i) => (
                                       <button
@@ -684,7 +681,7 @@ function App() {
                                             : color,
                                           opacity:
                                             chosen != null && chosen !== i
-                                              ? 0.45
+                                              ? 0.3
                                               : 1,
                                         }}
                                         onClick={() => {
@@ -757,7 +754,7 @@ function App() {
                             </>
                           ) : snapshot.status === "LOBBY" ? (
                             <>
-                              <small>ПАКОЙ {route.code}</small>
+                              <small>КОМНАТА {route.code}</small>
                               <h2>Собираемся вместе</h2>
                               <p className="count">
                                 {participantCount(
@@ -825,9 +822,6 @@ function App() {
                                 <div className="scene">
                                   <Illustration image={q.prompt.image} />
                                 </div>
-                              )}
-                              {seconds === 0 && active && (
-                                <p>Время вышло — отвечать ещё можно.</p>
                               )}
                               <div className="answers">
                                 {q.options?.map((option, i) => (
