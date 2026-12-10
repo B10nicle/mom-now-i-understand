@@ -98,6 +98,8 @@ test("shared screen has content without private controls or early answers", asyn
   await expect(page.getByText("Дыван", { exact: true })).toBeVisible();
   await expect(page.getByText("Воздушный шар", { exact: true })).toBeVisible();
   await expect(page.getByText("Ковёр", { exact: true })).toBeVisible();
+  await expect(page.getByRole("timer")).toHaveText("0 секунд");
+  await expect(page.getByText("Ответили 0/2", { exact: true })).toBeVisible();
   await expect(page.locator(".answers article")).toHaveCount(4);
   await expect(
     page.getByRole("button", { name: "Завершить голосование" }),

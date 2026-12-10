@@ -754,7 +754,7 @@ function App() {
                                 <span>
                                   {reveal
                                     ? "Голосование завершено"
-                                    : `${seconds} с · ответили ${q.answeredCount}/${q.eligibleCount}`}
+                                    : `Ответили ${q.answeredCount}/${q.eligibleCount}`}
                                 </span>
                               </div>
                               <h2>{roundNames[snapshot.round - 1]}</h2>
@@ -764,6 +764,11 @@ function App() {
                               {q.prompt?.image && (
                                 <div className="scene">
                                   <Illustration image={q.prompt.image} />
+                                </div>
+                              )}
+                              {active && (
+                                <div className="timer" role="timer">
+                                  {seconds} <small>секунд</small>
                                 </div>
                               )}
                               <div className="answers">
