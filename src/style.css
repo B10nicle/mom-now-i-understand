@@ -445,6 +445,15 @@ thead th {
 .shared section {
   min-height: 60vh;
 }
+.shared .round-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.round-intro p {
+  max-width: 760px;
+}
 .shared .answers img {
   height: 180px;
 }

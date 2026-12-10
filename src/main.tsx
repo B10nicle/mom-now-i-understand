@@ -582,7 +582,7 @@ function App() {
                         </section>
                       )}
                       {!host && (
-                        <section className={snapshot.status === "LOBBY" ? "lobby" : undefined}>
+                        <section className={snapshot.status === "LOBBY" ? "lobby" : shared && snapshot.status === "ROUND_INTRO" ? "round-intro" : undefined}>
                           {player ? (
                             <>
                               <div className="meta">
