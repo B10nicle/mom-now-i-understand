@@ -119,7 +119,7 @@ function Ranking({ rows }: { rows: Result[] }) {
             <th>Место</th>
             <th>Участник</th>
             {[1, 2, 3, 4].map((n) => (
-              <th key={n}>Р{n}</th>
+              <th key={n}>Раунд {n}</th>
             ))}
             <th>Всего</th>
           </tr>
