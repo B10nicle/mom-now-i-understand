@@ -81,10 +81,10 @@ test("shared screen has content without private controls or early answers", asyn
   const state = { ...structuredClone(initial), isHost: true, playerId: null };
   state.question.prompt = { text: "Дыван" };
   state.question.options = [
-    { text: "Диван" },
-    { text: "Ковёр" },
-    { text: "Подушка" },
-    { text: "Одеяло" },
+    { text: "диван" },
+    { text: "ковёр" },
+    { text: "воздушный шар" },
+    { text: "одеяло" },
   ];
   await mock(page, state);
   await page.goto(`/#/screen/${code}`);
@@ -92,6 +92,8 @@ test("shared screen has content without private controls or early answers", asyn
   await expect(page.getByText(/Пробный каталог:/)).toHaveCount(0);
   await expect(page.getByText("Время вышло — отвечать ещё можно.")).toHaveCount(0);
   await expect(page.getByText("Дыван", { exact: true })).toBeVisible();
+  await expect(page.getByText("Воздушный шар", { exact: true })).toBeVisible();
+  await expect(page.getByText("Ковёр", { exact: true })).toBeVisible();
   await expect(page.locator(".answers article")).toHaveCount(4);
   await expect(
     page.getByRole("button", { name: "Завершить голосование" }),

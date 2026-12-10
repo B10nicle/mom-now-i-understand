@@ -15,6 +15,10 @@ main {
   max-width: 1060px;
   margin: auto;
   padding: 28px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 header {
   border-top: 8px solid #a4473d;
@@ -323,29 +327,35 @@ nav {
   box-shadow: 0 8px 0 #e8dfce;
 }
 .lobby-invite {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 36px;
-  max-width: 900px;
+  gap: 8px;
+  max-width: 620px;
   margin: 0 auto;
 }
 .lobby-invite .qr-card {
-  width: 300px;
-  padding: 18px;
-  margin: 8px auto 16px;
+  width: 280px;
+  padding: 16px;
+  margin: 8px auto 12px;
 }
+.lobby { padding: 24px; }
+.lobby > h2 { font-size: 32px; margin: 8px 0 12px; }
+.lobby-details { width: 100%; }
+.lobby-details .waiting { margin: 8px 0; }
+.lobby-details p:not(.count) { margin: 8px 0; font-size: 15px; }
+.lobby .roster:empty { display: none; }
 .lobby-details .join-link {
   display: block;
-  font-size: 15px;
+  font-size: 14px;
 }
 .lobby-details .count {
-  font-size: 36px;
+  font-size: 28px;
+  margin: 4px 0;
 }
 @media (max-width: 760px) {
   .lobby-invite {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 8px;
   }
 }
 .qr-frame {
@@ -384,17 +394,6 @@ nav {
   margin-top: 20px;
   font-size: 17px;
   font-weight: 600;
-}
-.qr-room-code {
-  display: block;
-  width: fit-content;
-  margin: 14px auto 0;
-  padding: 6px 20px;
-  border-radius: 10px;
-  background: #f0e8d8;
-  font-size: 20px;
-  letter-spacing: 0.1em;
-  font-variant-numeric: tabular-nums;
 }
 .roster {
   list-style: none;

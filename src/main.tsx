@@ -18,6 +18,7 @@ import {
   roundNames,
   roundInstructions,
   secondsLeft,
+  capitalizeAnswer,
 } from "./presentation.mjs";
 import type { Snapshot, History, Result } from "./types";
 import { qrDataUrl } from "./qr.mjs";
@@ -37,7 +38,6 @@ try {
 } catch {
   configurationError = "Не удалось прочитать настройки подключения.";
 }
-const title = "Мама, теперь я понимаю белорусский язык!";
 const errors: Record<string, string> = {
   "join required":
     "Сначала войди в комнату или восстанови профиль по персональному коду.",
@@ -311,13 +311,6 @@ function App() {
   const link = route.code ? roomLink("join", route.code) : "";
   return (
     <main className={shared ? "shared" : player ? "player" : ""}>
-      <header>
-        <a className="brand" href="#/">
-          Мама, теперь я понимаю!
-        </a>
-        {!player && !shared && <h1>{title}</h1>}
-        {player && <h1>Твой пульт</h1>}
-      </header>
       {!client || configurationError ? (
         <section>
           <h2>Подготовка к игре</h2>
@@ -460,12 +453,6 @@ function App() {
                       Связь потеряна. Экран обновится после подключения.
                     </p>
                   )}
-                  {snapshot.contentPreview && !player && !shared && (
-                    <p className="notice">
-                      Пробный каталог: вопросы и иллюстрации требуют языковой и
-                      редакторской проверки.
-                    </p>
-                  )}
                   {(host || shared || route.view === "history") &&
                   !snapshot.isHost ? (
                     <section>
@@ -506,10 +493,6 @@ function App() {
                       {host && (
                         <section className="host-controls">
                           <h2>Пульт ведущего</h2>
-                          <p>
-                            Демонстрируй отдельную вкладку общего экрана. Эта
-                            панель остаётся приватной.
-                          </p>
                           <div className="actions">
                             <a
                               className="button"
@@ -631,7 +614,7 @@ function App() {
                         </section>
                       )}
                       {!host && (
-                        <section>
+                        <section className={snapshot.status === "LOBBY" ? "lobby" : undefined}>
                           {player ? (
                             <>
                               <div className="meta">
@@ -773,7 +756,7 @@ function App() {
                                 {link}
                               </a>
                               </div>
-                              <Qr value={link} code={route.code} />
+                              <Qr value={link} />
                               </div>
                               <ul className="roster">
                                 {snapshot.players?.map((p) => (
@@ -854,7 +837,7 @@ function App() {
                                         alt="Вариант ответа"
                                       />
                                     ) : (
-                                      <span>{option.text}</span>
+                                      <span>{capitalizeAnswer(option.text)}</span>
                                     )}
                                     {reveal && (
                                       <>
@@ -900,7 +883,6 @@ function App() {
           )}
         </>
       )}
-      {!shared && <footer>Без спешки. Без звука. Понимаем вместе.</footer>}
     </main>
   );
 }
@@ -912,7 +894,7 @@ function Waiting({ label }: { label: string }) {
     </div>
   );
 }
-function Qr({ value, code }: { value: string; code: string }) {
+function Qr({ value }: { value: string }) {
   try {
     return (
       <figure className="qr-card">
@@ -933,7 +915,6 @@ function Qr({ value, code }: { value: string; code: string }) {
         </div>
         <figcaption>
           Сканируй, чтобы присоединиться
-          <strong className="qr-room-code" aria-label={`Код комнаты ${code}`}>{code}</strong>
         </figcaption>
       </figure>
     );
