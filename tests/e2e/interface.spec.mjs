@@ -87,9 +87,9 @@ test("shared screen has content without private controls or early answers", asyn
   await expect(page.getByText("Дыван", { exact: true })).toBeVisible();
   await expect(page.locator(".answers article")).toHaveCount(4);
   await expect(
-    page.getByRole("button", { name: "Завяршыць галасаванне" }),
+    page.getByRole("button", { name: "Завершить голосование" }),
   ).toHaveCount(0);
-  await expect(page.getByText("Правільны адказ")).toHaveCount(0);
+  await expect(page.getByText("Правильный ответ")).toHaveCount(0);
   await expect(page.locator(".secret")).toHaveCount(0);
 });
 test("reveal shows correct answer and all translations after close", async ({
@@ -114,12 +114,12 @@ test("reveal shows correct answer and all translations after close", async ({
   };
   await mock(page, state);
   await page.goto(`/#/screen/${code}`);
-  await expect(page.getByText("100% · Правільны адказ")).toBeVisible();
+  await expect(page.getByText("100% · Правильный ответ")).toBeVisible();
   await expect(page.locator(".answer-label")).toHaveCount(4);
 });
 test("player cannot render private host screen", async ({ page }) => {
   await mock(page, structuredClone(initial));
   await page.goto(`/#/host/${code}`);
-  await expect(page.getByText("Няма доступу")).toBeVisible();
+  await expect(page.getByText("Нет доступа")).toBeVisible();
   await expect(page.locator(".host-controls")).toHaveCount(0);
 });

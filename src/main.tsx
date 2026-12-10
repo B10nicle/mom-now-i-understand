@@ -37,7 +37,7 @@ try {
 } catch {
   configurationError = "Не удалось прочитать настройки подключения.";
 }
-const title = "Мама, цяпер я разумею беларускую мову!";
+const title = "Мама, теперь я понимаю белорусский язык!";
 const errors: Record<string, string> = {
   "join required":
     "Сначала войди в комнату или восстанови профиль по персональному коду.",
@@ -82,7 +82,7 @@ function Illustration({
 function Rules() {
   return (
     <>
-      <h2>Правілы гульні</h2>
+      <h2>Правила игры</h2>
       <p>
         Смотри на общий экран ведущего. На своём устройстве выбирай цвет
         правильного ответа.
@@ -90,7 +90,7 @@ function Rules() {
       <div className="rules-grid">
         {roundNames.map((name, i) => (
           <article key={name}>
-            <small>РАЎНД {i + 1}</small>
+            <small>РАУНД {i + 1}</small>
             <h3>{name}</h3>
             <p>{roundInstructions[i]}</p>
             <strong>
@@ -100,7 +100,7 @@ function Rules() {
         ))}
       </div>
       <p>
-        В каждом раунде одна «Размінка» без баллов и 10 зачётных вопросов.
+        В каждом раунде одна «Разминка» без баллов и 10 зачётных вопросов.
         Максимум — 100 баллов.
       </p>
       <p>
@@ -117,12 +117,12 @@ function Ranking({ rows }: { rows: Result[] }) {
         <caption className="sr-only">Рейтинг участников</caption>
         <thead>
           <tr>
-            <th>Месца</th>
-            <th>Удзельнік</th>
+            <th>Место</th>
+            <th>Участник</th>
             {[1, 2, 3, 4].map((n) => (
               <th key={n}>Р{n}</th>
             ))}
-            <th>Усяго</th>
+            <th>Всего</th>
           </tr>
         </thead>
         <tbody>
@@ -178,7 +178,7 @@ function ProfileForm({
           ))}
         </select>
       </label>
-      <button disabled={disabled || !name.trim()}>Далучыцца</button>
+      <button disabled={disabled || !name.trim()}>Присоединиться</button>
     </form>
   );
 }
@@ -313,14 +313,14 @@ function App() {
     <main className={shared ? "shared" : player ? "player" : ""}>
       <header>
         <a className="brand" href="#/">
-          Mom, Now I Understand!
+          Мама, теперь я понимаю!
         </a>
         {!player && <h1>{title}</h1>}
         {player && <h1>Твой пульт</h1>}
       </header>
       {!client || configurationError ? (
         <section>
-          <h2>Падрыхтоўка да гульні</h2>
+          <h2>Подготовка к игре</h2>
           <p>
             {configurationError ||
               "Подключение к игровому серверу ещё не настроено."}
@@ -340,8 +340,8 @@ function App() {
           )}
           {route.view === "home" ? (
             <section className="welcome">
-              <small>ЧАТЫРЫ РАЎНДЫ · АДЗІН АГУЛЬНЫ ЭКРАН</small>
-              <h2>Зразумеем разам!</h2>
+              <small>ЧЕТЫРЕ РАУНДА · ОДИН ОБЩИЙ ЭКРАН</small>
+              <h2>Поймём вместе!</h2>
               <p>
                 Белорусские слова, неожиданные картинки и одна большая компания.
               </p>
@@ -358,7 +358,7 @@ function App() {
                   })
                 }
               >
-                Стварыць пакой
+                Создать комнату
               </button>
               <form
                 onSubmit={(e) => {
@@ -377,7 +377,7 @@ function App() {
                     placeholder="Например, A1B2C3D4"
                   />
                 </label>
-                <button className="secondary">Далучыцца</button>
+                <button className="secondary">Присоединиться</button>
               </form>
               <details>
                 <summary>Как играть</summary>
@@ -389,7 +389,7 @@ function App() {
               {!shared && (
                 <nav>
                   <span>
-                    Пакой <strong>{route.code}</strong>
+                    Комната <strong>{route.code}</strong>
                   </span>
                   <a href={`#/join/${route.code}`}>Вход и восстановление</a>
                   {snapshot?.isHost && (
@@ -399,7 +399,7 @@ function App() {
               )}
               {route.view === "join" ? (
                 <section>
-                  <h2>Далучайся да нас!</h2>
+                  <h2>Присоединяйся к нам!</h2>
                   {!recovery && (
                     <ProfileForm
                       disabled={busy}
@@ -436,7 +436,7 @@ function App() {
                             onChange={(e) => setRecoveryInput(e.target.value)}
                           />
                         </label>
-                        <button disabled={busy}>Аднавіць</button>
+                        <button disabled={busy}>Восстановить</button>
                       </form>
                       <a href={`#/play/${route.code}`}>
                         Продолжить в этом браузере
@@ -446,7 +446,7 @@ function App() {
                 </section>
               ) : !snapshot ? (
                 <section>
-                  <h2>Злучаемся…</h2>
+                  <h2>Подключаемся…</h2>
                   <p>Получаем состояние комнаты.</p>
                   {!online && (
                     <a href={`#/join/${route.code}`}>Восстановить доступ</a>
@@ -468,13 +468,13 @@ function App() {
                   {(host || shared || route.view === "history") &&
                   !snapshot.isHost ? (
                     <section>
-                      <h2>Няма доступу</h2>
+                      <h2>Нет доступа</h2>
                       <p>Этот экран доступен только ведущему в его браузере.</p>
                       <a href={`#/play/${route.code}`}>Открыть пульт игрока</a>
                     </section>
                   ) : route.view === "history" ? (
                     <section>
-                      <h2>Гісторыя гульняў</h2>
+                      <h2>История игр</h2>
                       <button
                         disabled={busy}
                         onClick={() =>
@@ -483,7 +483,7 @@ function App() {
                           )
                         }
                       >
-                        Абнавіць гісторыю
+                        Обновить историю
                       </button>
                       {history.map((game) => (
                         <article key={game.gameId}>
@@ -495,7 +495,7 @@ function App() {
                       ))}
                       {history.length === 0 && (
                         <p>
-                          Нажми «Абнавіць гісторыю», чтобы загрузить завершённые
+                          Нажми «Обновить историю», чтобы загрузить завершённые
                           партии.
                         </p>
                       )}
@@ -504,7 +504,7 @@ function App() {
                     <>
                       {host && (
                         <section className="host-controls">
-                          <h2>Пульт вядоўцы</h2>
+                          <h2>Пульт ведущего</h2>
                           <p>
                             Демонстрируй отдельную вкладку общего экрана. Эта
                             панель остаётся приватной.
@@ -516,9 +516,9 @@ function App() {
                               target="_blank"
                               rel="noopener"
                             >
-                              Адкрыць агульны экран
+                              Открыть общий экран
                             </a>
-                            <a href={`#/history/${route.code}`}>Гісторыя</a>
+                            <a href={`#/history/${route.code}`}>История</a>
                           </div>
                           <div className="actions">
                             {snapshot.status === "LOBBY" ? (
@@ -530,7 +530,7 @@ function App() {
                                   void act(() => client!.start(route.code))
                                 }
                               >
-                                Пачаць гульню
+                                Начать игру
                               </button>
                             ) : active ? (
                               <button
@@ -541,7 +541,7 @@ function App() {
                                   )
                                 }
                               >
-                                Завяршыць галасаванне
+                                Завершить голосование
                               </button>
                             ) : snapshot.status === "FINISHED" ? null : (
                               <button
@@ -556,8 +556,8 @@ function App() {
                                 }
                               >
                                 {snapshot.status === "FINAL_RESULTS"
-                                  ? "Завяршыць гульню"
-                                  : "Далей"}
+                                  ? "Завершить игру"
+                                  : "Далее"}
                               </button>
                             )}
                             {["FINAL_RESULTS", "FINISHED"].includes(
@@ -574,7 +574,7 @@ function App() {
                                   )
                                 }
                               >
-                                Гуляць яшчэ раз
+                                Сыграть ещё раз
                               </button>
                             )}
                           </div>
@@ -583,7 +583,7 @@ function App() {
                             {snapshot.status === "LOBBY"
                               ? "лобби"
                               : snapshot.position === 0
-                                ? "Размінка"
+                                ? "Разминка"
                                 : `${snapshot.position}/10`}
                           </p>
                           {q && (
@@ -641,12 +641,12 @@ function App() {
                                 </strong>
                                 <span>Счёт: {snapshot.myScore ?? 0}</span>
                                 {snapshot.myResult && (
-                                  <span>Месца: {snapshot.myResult.place}</span>
+                                  <span>Место: {snapshot.myResult.place}</span>
                                 )}
                               </div>
                               {!snapshot.playerId ? (
                                 <>
-                                  <h2>Профіль не знойдзены</h2>
+                                  <h2>Профиль не найден</h2>
                                   <a href={`#/join/${route.code}`}>
                                     Войти в игру
                                   </a>
@@ -655,8 +655,8 @@ function App() {
                                 <>
                                   <h2>
                                     {snapshot.position === 0
-                                      ? "Размінка"
-                                      : `Пытанне ${snapshot.position}/10`}
+                                      ? "Разминка"
+                                      : `Вопрос ${snapshot.position}/10`}
                                   </h2>
                                   <div className="timer" role="timer">
                                     {seconds} <small>секунд</small>
@@ -732,14 +732,14 @@ function App() {
                                 <>
                                   <h2>
                                     {snapshot.status === "LOBBY"
-                                      ? "Ты ў гульні!"
+                                      ? "Ты в игре!"
                                       : [
                                             "ROUND_RESULTS",
                                             "FINAL_RESULTS",
                                             "FINISHED",
                                           ].includes(snapshot.status)
-                                        ? "Твае вынікі"
-                                        : "Глядзі на агульны экран"}
+                                        ? "Твои результаты"
+                                        : "Смотри на общий экран"}
                                   </h2>
                                   <p>
                                     {snapshot.status === "LOBBY"
@@ -758,7 +758,7 @@ function App() {
                           ) : snapshot.status === "LOBBY" ? (
                             <>
                               <small>ПАКОЙ {route.code}</small>
-                              <h2>Збіраемся разам</h2>
+                              <h2>Собираемся вместе</h2>
                               <p className="count">
                                 {participantCount(
                                   snapshot.players?.length ?? 0,
@@ -792,11 +792,11 @@ function App() {
                             <Rules />
                           ) : snapshot.status === "ROUND_INTRO" ? (
                             <>
-                              <small>РАЎНД {snapshot.round}/4</small>
+                              <small>РАУНД {snapshot.round}/4</small>
                               <h2>{roundNames[snapshot.round - 1]}</h2>
                               <p>{roundInstructions[snapshot.round - 1]}</p>
                               <p>
-                                Сначала «Размінка», затем 10 вопросов.{" "}
+                                Сначала «Разминка», затем 10 вопросов.{" "}
                                 {snapshot.round}{" "}
                                 {snapshot.round === 1 ? "балл" : "балла"} за
                                 правильный ответ.
@@ -805,16 +805,16 @@ function App() {
                           ) : q ? (
                             <>
                               <div className="meta">
-                                <span>РАЎНД {snapshot.round}/4</span>
+                                <span>РАУНД {snapshot.round}/4</span>
                                 <strong>
                                   {snapshot.position === 0
-                                    ? "Размінка"
-                                    : `Пытанне ${snapshot.position}/10`}
+                                    ? "Разминка"
+                                    : `Вопрос ${snapshot.position}/10`}
                                 </strong>
                                 <span>
                                   {reveal
-                                    ? "Галасаванне завершана"
-                                    : `${seconds} с · адказалі ${q.answeredCount}/${q.eligibleCount}`}
+                                    ? "Голосование завершено"
+                                    : `${seconds} с · ответили ${q.answeredCount}/${q.eligibleCount}`}
                                 </span>
                               </div>
                               <h2>{roundNames[snapshot.round - 1]}</h2>
@@ -863,7 +863,7 @@ function App() {
                                         <small>
                                           {q.percentages?.[i] ?? 0}%
                                           {q.correctSlot === i
-                                            ? " · Правільны адказ"
+                                            ? " · Правильный ответ"
                                             : ""}
                                         </small>
                                       </>
@@ -876,16 +876,16 @@ function App() {
                             <>
                               <h2>
                                 {snapshot.status === "ROUND_RESULTS"
-                                  ? "Вынікі раўнда"
-                                  : "Вынікі гульні"}
+                                  ? "Итоги раунда"
+                                  : "Итоги игры"}
                               </h2>
                               {snapshot.leaderboard && (
                                 <Ranking rows={snapshot.leaderboard} />
                               )}
                               <p>
                                 {snapshot.status === "ROUND_RESULTS"
-                                  ? "Наступны раўнд — па камандзе вядоўцы."
-                                  : "Дзякуй за гульню!"}
+                                  ? "Следующий раунд — по команде ведущего."
+                                  : "Спасибо за игру!"}
                               </p>
                             </>
                           )}
@@ -899,7 +899,7 @@ function App() {
           )}
         </>
       )}
-      {!shared && <footer>Без спешки. Без звука. Разумеем разам.</footer>}
+      {!shared && <footer>Без спешки. Без звука. Понимаем вместе.</footer>}
     </main>
   );
 }

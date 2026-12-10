@@ -1,10 +1,10 @@
 export const colors = ["#BD4343", "#3974BD", "#D5A124", "#38945E"];
 export const colorNames = ["Красный", "Синий", "Жёлтый", "Зелёный"];
 export const roundNames = [
-  "Што гэта значыць?",
-  "Знайдзі карцінку!",
-  "Як гэта называецца?",
-  "Мама, што тут адбываецца?",
+  "Что это значит?",
+  "Найди картинку!",
+  "Как это называется?",
+  "Мама, что здесь происходит?",
 ];
 export const roundInstructions = [
   "Выбери русский перевод белорусского слова.",
@@ -27,7 +27,7 @@ export const avatars = {
 export function participantCount(n) {
   const last = n % 10,
     hundred = n % 100;
-  return `${n} ${hundred >= 11 && hundred <= 14 ? "удзельнікаў" : last === 1 ? "удзельнік" : last >= 2 && last <= 4 ? "удзельнікі" : "удзельнікаў"}`;
+  return `${n} ${hundred >= 11 && hundred <= 14 ? "участников" : last === 1 ? "участник" : last >= 2 && last <= 4 ? "участника" : "участников"}`;
 }
 export function secondsLeft(
   deadline,
