@@ -12,6 +12,7 @@ const initial = {
   playerId: "player",
   myProfile: { id: "player", name: "Олег", avatar: "fox" },
   myScore: 0,
+  myResult: { playerId: "player", name: "Олег", place: 1, score: 0, rounds: [0, 0, 0, 0] },
   contentPreview: true,
   serverTime: new Date().toISOString(),
   question: {
@@ -57,13 +58,16 @@ test("phone shows four empty colors, accepts overtime and locks one answer", asy
   await page.goto(`/#/play/${code}`);
   await expect(page.getByRole("heading", { name: "Мама, теперь я понимаю белорусский язык!" })).toHaveCount(0);
   await expect(page.getByText(/Пробный каталог:/)).toHaveCount(0);
+  await expect(page.getByText(/^Счёт:/)).toHaveCount(0);
+  await expect(page.getByText(/^Место:/)).toHaveCount(0);
+  await expect(page.getByText("Выбери цвет ответа на общем экране")).toHaveCount(0);
   await expect(page.getByRole("timer")).toHaveText("0 секунд");
   await expect(page.getByText("Время вышло — отвечать ещё можно.")).toHaveCount(0);
   const buttons = page.locator(".remote button");
   await expect(buttons).toHaveCount(4);
   for (const button of await buttons.all()) await expect(button).toHaveText("");
   await buttons.nth(1).click();
-  await expect(page.getByText("Ответ принят", { exact: true })).toBeVisible();
+  await expect(page.getByText("Ответ принят", { exact: true })).toHaveCount(0);
   await expect(buttons.nth(1)).toHaveAttribute("aria-pressed", "true");
   await expect(buttons.nth(0)).toHaveAttribute("aria-pressed", "false");
   await expect(buttons.nth(0)).toBeDisabled();

@@ -301,6 +301,7 @@ function App() {
       ? secondsLeft(q.deadlineAt, snapshot.serverTime, receivedAt, tick)
       : 0;
   const active = snapshot?.status === "QUESTION_ACTIVE";
+  const showingResults = ["ROUND_RESULTS", "FINAL_RESULTS", "FINISHED"].includes(snapshot?.status ?? "");
   const pending = pendingAnswer?.id === q?.id ? pendingAnswer : undefined;
   const chosen = q?.myAnswer ?? pending?.slot;
   const canControl = host && snapshot?.isHost && online && !busy;
@@ -566,7 +567,7 @@ function App() {
                                 />
                               </details>
                             )}
-                          {snapshot.playerId && recovery && recoveryRoom.current === route.code && (
+                          {snapshot.playerId && !q && recovery && recoveryRoom.current === route.code && (
                             <RecoveryDetails secret={recovery} />
                           )}
                           {snapshot.playerId && (
@@ -590,8 +591,8 @@ function App() {
                                     snapshot.myResult?.name ||
                                     "Участник"}
                                 </strong>
-                                <span>Счёт: {snapshot.myScore ?? 0}</span>
-                                {snapshot.myResult && (
+                                {showingResults && <span>Счёт: {snapshot.myScore ?? 0}</span>}
+                                {showingResults && snapshot.myResult && (
                                   <span>Место: {snapshot.myResult.place}</span>
                                 )}
                               </div>
@@ -649,15 +650,6 @@ function App() {
                                       />
                                     ))}
                                   </div>
-                                  <p role="status">
-                                    {q.myAnswer != null
-                                      ? "Ответ принят"
-                                      : pending
-                                        ? "Ответ отправлен. Проверяем подтверждение…"
-                                        : reveal
-                                          ? "Голосование закрыто"
-                                          : "Выбери цвет ответа на общем экране"}
-                                  </p>
                                   {pending && q.myAnswer == null && active && (
                                     <button
                                       disabled={busy || !online}
@@ -703,7 +695,7 @@ function App() {
                                   )}
                                 </>
                               )}
-                              {snapshot.playerId && recovery && recoveryRoom.current === route.code && (
+                              {snapshot.playerId && !q && recovery && recoveryRoom.current === route.code && (
                                 <RecoveryDetails secret={recovery} />
                               )}
                             </>
