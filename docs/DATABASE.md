@@ -1,0 +1,2 @@
+# База данных
+Модель: rooms, players (auth_id и секрет восстановления), games, game_roster, questions, game_questions (snapshot вариантов и порядок), player_answers. Уровень языка — language_pack. Результаты рассчитываются из ответов; история сохраняется по game_id. Миграция 001 — начальная схема и RLS deny-by-default; полноценные RPC, read projections, recovery, Realtime и тесты ещё необходимы. Нельзя включать клиентские SELECT на таблицы ответов и каталога с ключами правильных ответов. Публичный snapshot формируется RPC с проверкой членства/роли. 
