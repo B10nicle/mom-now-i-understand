@@ -89,3 +89,7 @@ RUN_SUPABASE_E2E=1 npm run test:e2e -- --grep 'real Supabase'
 Документация: [PRD](docs/PRD.md), [правила](docs/GAME_RULES.md), [клиент](docs/CLIENT.md), [БД](docs/DATABASE.md), [план](docs/ROADMAP.md).
 
 Для нового пустого **тестового** облачного Supabase подготовлен `supabase/install-test-project.sql`: выполнить целиком в SQL Editor. Он атомарно устанавливает миграции, импортирует DRAFT и явно включает пробный каталог. При обнаружении `public.rooms` отказывается продолжать. Этот файл не предназначен для production. Пересобрать: `node scripts/setup-supabase.mjs supabase/install-test-project.sql`. Затем включить Anonymous Sign-ins в Auth и указать публичные параметры в `.env.local`.
+
+## Автоматическая публикация
+
+GitHub Actions проверяет приложение, SQL, конкурирующие записи и полный игровой цикл на тестовом Supabase. После успешных проверок `main` публикуется в [GitHub Pages](https://b10nicle.github.io/mom-now-i-understand/). Настройки и ограничения пробной версии: [DEPLOYMENT.md](docs/DEPLOYMENT.md).
