@@ -1,5 +1,5 @@
 // Art revision 1: visual review by the project owner, 2026-12-10.
-// Pixel viewports omit review captions and answer buttons. No question/answer metadata.
+// Caption-free production atlases; viewports isolate individual illustrations. No answer metadata.
 /** @type {Record<string, {file: string, width: number, height: number, viewBox: number[]}>} */
 export const reviewedArt = {
   "asset-3a7bd3e2360a3d29": {
@@ -491,9 +491,9 @@ export const reviewedArt = {
     "width": 1536,
     "height": 1024,
     "viewBox": [
-      93,
+      20,
       90,
-      403,
+      476,
       282
     ]
   },
@@ -502,9 +502,9 @@ export const reviewedArt = {
     "width": 1536,
     "height": 1024,
     "viewBox": [
-      603,
+      531,
       90,
-      405,
+      477,
       282
     ]
   },
@@ -513,9 +513,9 @@ export const reviewedArt = {
     "width": 1536,
     "height": 1024,
     "viewBox": [
-      1117,
+      1041,
       90,
-      403,
+      476,
       282
     ]
   },
@@ -524,9 +524,9 @@ export const reviewedArt = {
     "width": 1536,
     "height": 1024,
     "viewBox": [
-      93,
+      20,
       550,
-      403,
+      476,
       283
     ]
   },
@@ -535,9 +535,9 @@ export const reviewedArt = {
     "width": 1536,
     "height": 1024,
     "viewBox": [
-      603,
+      531,
       550,
-      405,
+      477,
       283
     ]
   },
@@ -546,9 +546,9 @@ export const reviewedArt = {
     "width": 1536,
     "height": 1024,
     "viewBox": [
-      1117,
+      1041,
       550,
-      403,
+      476,
       283
     ]
   }

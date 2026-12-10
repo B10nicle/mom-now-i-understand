@@ -142,13 +142,14 @@ test("player cannot render private host screen", async ({ page }) => {
 
 test('reviewed illustrations load in rounds two, three and four without review captions', async ({ page }) => {
   const state = structuredClone(initial);
+  state.isHost = true;
   state.round = 2;
   state.question.prompt = { text: 'Сонца' };
   state.question.options = ['asset-27756f050e14a1cb', 'asset-3a7bd3e2360a3d29', 'asset-54f6d9fbe8ee576f', 'asset-13809668fb436386'].map(image => ({ image }));
   await mock(page, state);
   await page.goto(`/#/screen/${code}`);
   await expect(page.locator('.answers svg.illustration')).toHaveCount(4);
-  await expect(page.locator('.answers article')).not.toContainText('Яблык');
+  await expect(page.locator('.answers')).not.toContainText('Яблык');
   await expect(page.locator('.answers svg.illustration').first()).toHaveAttribute('overflow', 'hidden');
   const urls = await page.locator('svg.illustration image').evaluateAll(nodes => nodes.map(n => n.href.baseVal));
   for (const url of new Set(urls)) {
