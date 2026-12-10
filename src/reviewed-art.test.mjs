@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { reviewedArt } from './reviewed-art.mjs';
 
-test('reviewed art covers 44 vocabulary objects and only six reviewed scenes', () => {
+test('reviewed art covers all 44 vocabulary objects and all 22 scenes without sketch fallback', () => {
   const catalog = JSON.parse(readFileSync(new URL('../content/catalog.json', import.meta.url)));
   const objects = catalog.questions.filter(q => q.round === 3).map(q => q.prompt.image);
   assert.equal(objects.length, 44);
   assert.ok(objects.every(id => reviewedArt[id]));
   const scenes = catalog.questions.filter(q => q.round === 4).map(q => q.prompt.image);
-  assert.equal(scenes.filter(id => reviewedArt[id]).length, 6);
-  assert.equal(Object.keys(reviewedArt).length, 50);
+  assert.equal(scenes.filter(id => reviewedArt[id]).length, 22);
+  assert.equal(Object.keys(reviewedArt).length, 66);
+  assert.equal(new Set(Object.values(reviewedArt).map(a => a.file + ':' + a.viewBox.join(','))).size, 66);
   for (const [id, art] of Object.entries(reviewedArt)) {
     assert.match(id, /^asset-[a-f0-9]{16}$/);
     assert.match(art.file, /^atlas-[a-z]+-v1\.png$/);

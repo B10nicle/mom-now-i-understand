@@ -191,3 +191,38 @@ test('reviewed illustrations load in rounds two, three and four without review c
   state.version++;
   await expect(page.locator('.scene svg.illustration image')).toHaveAttribute('href', './art/atlas-scenes-v1.png');
 });
+
+test('all 66 catalog illustrations render without an SVG sketch fallback', async ({ page }) => {
+  test.setTimeout(180000);
+  const { readFileSync } = await import('node:fs');
+  const { reviewedArt } = await import('../../src/reviewed-art.mjs');
+  const catalog=JSON.parse(readFileSync(new URL('../../content/catalog.json',import.meta.url)));
+  const state={...structuredClone(initial),isHost:true,playerId:null};
+  await mock(page,state);
+  const checkedFiles=new Set();
+  for(const [index,q] of catalog.questions.filter(q=>q.round>=3).entries()) {
+    state.round=q.round;
+    state.position=index%10+1;
+    state.version++;
+    state.question={...state.question,id:q.key,prompt:q.prompt,options:q.options.map(({text})=>({text}))};
+    await page.goto(`/?art-check=${index}#/screen/${code}`);
+    const picture=page.locator('.scene svg.illustration');
+    await expect(picture,q.key).toHaveCount(1);
+    const art=reviewedArt[q.prompt.image];
+    await expect(picture.locator('image'),q.key).toHaveAttribute('href',`./art/${art.file}`);
+    await expect(picture,q.key).toHaveAttribute('viewBox',art.viewBox.join(' '));
+    await expect(page.locator('.scene img'),q.key).toHaveCount(0);
+    const clipped=await picture.evaluate(svg=>{
+      const image=svg.querySelector('image'),clip=svg.querySelector('clipPath');
+      return image.getAttribute('clip-path')===`url(#${clip.id})`;
+    });
+    expect(clipped,q.key).toBeTruthy();
+    if(!checkedFiles.has(art.file)) {
+      const response=await page.request.get(`./art/${art.file}`);
+      expect(response.ok(),art.file).toBeTruthy();
+      expect(response.headers()['content-type']).toContain('image/png');
+      checkedFiles.add(art.file);
+    }
+  }
+  expect(checkedFiles.size).toBe(9);
+});

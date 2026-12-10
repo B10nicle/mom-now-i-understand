@@ -14,7 +14,9 @@
     "catalog:sql": "node scripts/catalog.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "check": "npm test && npm run typecheck && npm run build",
-    "test:bundle": "node scripts/audit-bundle.mjs"
+    "test:bundle": "node scripts/audit-bundle.mjs",
+    "audit:content": "node scripts/audit-content.mjs",
+    "check:production-content": "node scripts/audit-content.mjs --production"
   },
   "dependencies": {
     "react": "^19.0.0",

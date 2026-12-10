@@ -20,6 +20,7 @@ import {
   roundInstructions,
   secondsLeft,
   capitalizeAnswer,
+  answerLabel,
 } from "./presentation.mjs";
 import type { Snapshot, History, Result } from "./types";
 import { qrDataUrl } from "./qr.mjs";
@@ -815,7 +816,7 @@ function App() {
                                         <p className="answer-label">
                                           {snapshot.round === 1
                                             ? capitalizeAnswer(option.label?.split(" — ")[0])
-                                            : option.label}
+                                            : answerLabel(option.label)}
                                         </p>
                                         <small>
                                           {q.percentages?.[i] ?? 0}%

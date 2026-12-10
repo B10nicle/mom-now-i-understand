@@ -34,6 +34,23 @@ test("publication requires real review evidence, translations and scene review",
   copy.questions[0].review.status = "APPROVED";
   assert.throws(() => validateCatalog(copy), /Approval requires/);
 });
+test("scene approval cannot bypass illustration review by omitting its record", () => {
+  // Synthetic evidence belongs only to this fixture; the source catalog is unchanged.
+  const copy = structuredClone(catalog);
+  const scene = copy.questions.find(q => q.round === 4);
+  scene.review = {
+    status: "APPROVED",
+    reviewer: "Test reviewer fixture",
+    reference: "test:illustration-review",
+  };
+  scene.artReview = "APPROVED";
+  delete scene.illustration;
+  assert.throws(() => validateCatalog(copy), /illustration review/);
+  scene.illustration = { status: "DRAFT" };
+  assert.throws(() => validateCatalog(copy), /illustration review/);
+  scene.illustration.status = "APPROVED";
+  assert.doesNotThrow(() => validateCatalog(copy));
+});
 test("catalog export is transactional, versioned and does not overwrite snapshots", () => {
   const sql = catalogSql(catalog);
   assert.ok(
@@ -50,4 +67,19 @@ test("rejected scenes remain excluded", () => {
   );
   for (const item of rejected)
     assert.ok(!catalog.questions.some((q) => q.key.includes(item.id)));
+});
+
+test('all 154 cards match separate editorial meaning references and use complete artwork', async () => {
+  const { auditContent } = await import('../scripts/audit-content.mjs');
+  const report = auditContent(catalog);
+  assert.deepEqual(report.rounds,[44,44,44,22]);
+  assert.equal(report.completeImages,66);
+  assert.equal(report.formalPending,154);
+  assert.equal(report.productionReady,false);
+});
+test('full-content audit catches a wrong meaning even when option structure is valid', async () => {
+  const { auditContent } = await import('../scripts/audit-content.mjs');
+  const copy=structuredClone(catalog);
+  copy.questions[0].correctSlot=1;
+  assert.throws(()=>auditContent(copy));
 });

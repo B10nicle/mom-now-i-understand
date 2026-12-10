@@ -1,5 +1,5 @@
-// Art revision 1: visual review by the project owner, 2026-12-10.
-// Caption-free production atlases; viewports isolate individual illustrations. No answer metadata.
+// Versioned caption-free illustration atlases. Owner-reviewed originals and assistant-reviewed additions.
+// Formal language approval is tracked separately in the server catalog.
 /** @type {Record<string, {file: string, width: number, height: number, viewBox: number[]}>} */
 export const reviewedArt = {
   "asset-3a7bd3e2360a3d29": {
@@ -550,6 +550,182 @@ export const reviewedArt = {
       550,
       476,
       283
+    ]
+  },
+  "asset-2e2c0ed8e1d8dde6": {
+    "file": "atlas-extraa-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      16,
+      16,
+      736,
+      480
+    ]
+  },
+  "asset-5a5aef3593e6e5a7": {
+    "file": "atlas-extraa-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      784,
+      16,
+      736,
+      480
+    ]
+  },
+  "asset-e16b80f5f2ac683a": {
+    "file": "atlas-extraa-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      16,
+      528,
+      736,
+      480
+    ]
+  },
+  "asset-4f4cbf19806d1c60": {
+    "file": "atlas-extraa-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      784,
+      528,
+      736,
+      480
+    ]
+  },
+  "asset-1c43c430f0ea5c74": {
+    "file": "atlas-extrab-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      16,
+      16,
+      736,
+      480
+    ]
+  },
+  "asset-4b5b85d970f69705": {
+    "file": "atlas-extrab-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      784,
+      16,
+      736,
+      480
+    ]
+  },
+  "asset-3a087455c3197993": {
+    "file": "atlas-extrab-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      16,
+      528,
+      736,
+      480
+    ]
+  },
+  "asset-414b9bcdada7dba1": {
+    "file": "atlas-extrab-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      784,
+      528,
+      736,
+      480
+    ]
+  },
+  "asset-8a9f5d792ff1ce92": {
+    "file": "atlas-extrac-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      16,
+      16,
+      736,
+      480
+    ]
+  },
+  "asset-88fbb5465f8b03b8": {
+    "file": "atlas-extrac-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      784,
+      16,
+      736,
+      480
+    ]
+  },
+  "asset-2311482cc5164ce7": {
+    "file": "atlas-extrac-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      16,
+      528,
+      736,
+      480
+    ]
+  },
+  "asset-18b9b3f189690085": {
+    "file": "atlas-extrac-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      784,
+      528,
+      736,
+      480
+    ]
+  },
+  "asset-edc28a477ed4baa8": {
+    "file": "atlas-extrad-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      16,
+      16,
+      736,
+      480
+    ]
+  },
+  "asset-6aef77ae0cc3122f": {
+    "file": "atlas-extrad-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      784,
+      16,
+      736,
+      480
+    ]
+  },
+  "asset-5c23aa4a0e857e6a": {
+    "file": "atlas-extrad-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      16,
+      528,
+      736,
+      480
+    ]
+  },
+  "asset-ba2b6c1ece0279aa": {
+    "file": "atlas-extrad-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "viewBox": [
+      784,
+      528,
+      736,
+      480
     ]
   }
 };

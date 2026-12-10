@@ -65,3 +65,8 @@ export function imageUrl(image) {
     ? `./art/${image}.svg`
     : undefined;
 }
+
+// Old game snapshots are immutable; normalize the known Russian gender typo at reveal.
+export function answerLabel(value = "") {
+  return value === "Улитка разлил чай" ? "Улитка разлила чай" : value;
+}

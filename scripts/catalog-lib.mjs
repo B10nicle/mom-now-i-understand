@@ -50,7 +50,8 @@ export function validateCatalog(catalog) {
         !q.options.every((o) => o.label?.trim()) ||
         ((q.prompt.image || q.options.some((o) => o.image)) &&
           q.artReview !== "APPROVED") ||
-        (q.illustration && q.illustration.status !== "APPROVED"))
+        ((q.round === 4 || q.illustration) &&
+          q.illustration?.status !== "APPROVED"))
     )
       throw new Error(
         `Approval requires reviewer, reference, translations and illustration review ${id}`,

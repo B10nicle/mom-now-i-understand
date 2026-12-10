@@ -62,3 +62,11 @@ test("only local catalog image identifiers are accepted", () => {
   ])
     assert.equal(imageUrl(bad), undefined);
 });
+
+test("legacy Russian snail translation is corrected without changing other labels", async () => {
+  const { answerLabel } = await import('./presentation.mjs');
+  assert.equal(answerLabel('Улитка разлил чай'), 'Улитка разлила чай');
+  assert.equal(answerLabel('Медведь разлил чай'), 'Медведь разлил чай');
+  assert.equal(answerLabel('Слімак разліў гарбату'), 'Слімак разліў гарбату');
+  assert.equal(answerLabel(), '');
+});

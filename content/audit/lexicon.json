@@ -1,0 +1,266 @@
+[
+  {
+    "key": "sun",
+    "be": "Сонца",
+    "ru": "солнце",
+    "image": "asset-27756f050e14a1cb"
+  },
+  {
+    "key": "apple",
+    "be": "Яблык",
+    "ru": "яблоко",
+    "image": "asset-3a7bd3e2360a3d29"
+  },
+  {
+    "key": "house",
+    "be": "Дом",
+    "ru": "дом",
+    "image": "asset-d6e21286621a8586"
+  },
+  {
+    "key": "pumpkin",
+    "be": "Гарбуз",
+    "ru": "тыква",
+    "image": "asset-ff48e511e1638fc3"
+  },
+  {
+    "key": "watermelon",
+    "be": "Кавун",
+    "ru": "арбуз",
+    "image": "asset-31a2d5282683edb3"
+  },
+  {
+    "key": "beet",
+    "be": "Бурак",
+    "ru": "свёкла",
+    "image": "asset-8ff449dcfa6e7bb6"
+  },
+  {
+    "key": "melon",
+    "be": "Дыня",
+    "ru": "дыня",
+    "image": "asset-a73860a05ec07cb9"
+  },
+  {
+    "key": "socks",
+    "be": "Шкарпэткі",
+    "ru": "носки",
+    "image": "asset-54f6d9fbe8ee576f"
+  },
+  {
+    "key": "umbrella",
+    "be": "Парасон",
+    "ru": "зонт",
+    "image": "asset-2974744982f08b20"
+  },
+  {
+    "key": "towel",
+    "be": "Ручнік",
+    "ru": "полотенце",
+    "image": "asset-10ca50a8a7148afd"
+  },
+  {
+    "key": "rug",
+    "be": "Дыван",
+    "ru": "ковёр",
+    "image": "asset-9fdaa7ee3f13a29e"
+  },
+  {
+    "key": "sofa",
+    "be": "Канапа",
+    "ru": "диван",
+    "image": "asset-d32ce7bf0277fd2c"
+  },
+  {
+    "key": "tea",
+    "be": "Гарбата",
+    "ru": "чай",
+    "image": "asset-a9f74d1ec36ebdeb"
+  },
+  {
+    "key": "pencil",
+    "be": "Аловак",
+    "ru": "карандаш",
+    "image": "asset-13809668fb436386"
+  },
+  {
+    "key": "notebook",
+    "be": "Сшытак",
+    "ru": "тетрадь",
+    "image": "asset-b53bcf919f24746d"
+  },
+  {
+    "key": "button",
+    "be": "Гузік",
+    "ru": "пуговица",
+    "image": "asset-c3e2d78f3ff33572"
+  },
+  {
+    "key": "hat",
+    "be": "Капялюш",
+    "ru": "шляпа",
+    "image": "asset-18e1dd392168f601"
+  },
+  {
+    "key": "dress",
+    "be": "Сукенка",
+    "ru": "платье",
+    "image": "asset-5b612edb571c479d"
+  },
+  {
+    "key": "skirt",
+    "be": "Спадніца",
+    "ru": "юбка",
+    "image": "asset-3abafce5bc548613"
+  },
+  {
+    "key": "shirt",
+    "be": "Кашуля",
+    "ru": "рубашка",
+    "image": "asset-a52514252adf8606"
+  },
+  {
+    "key": "fork",
+    "be": "Відэлец",
+    "ru": "вилка",
+    "image": "asset-8d0c7ac992af2f49"
+  },
+  {
+    "key": "plate",
+    "be": "Талерка",
+    "ru": "тарелка",
+    "image": "asset-3b56c3520006aaeb"
+  },
+  {
+    "key": "train",
+    "be": "Цягнік",
+    "ru": "поезд",
+    "image": "asset-116f54c41d0405db"
+  },
+  {
+    "key": "bike",
+    "be": "Ровар",
+    "ru": "велосипед",
+    "image": "asset-163c18e0068f0a59"
+  },
+  {
+    "key": "mirror",
+    "be": "Люстэрка",
+    "ru": "зеркало",
+    "image": "asset-00154761637ca746"
+  },
+  {
+    "key": "strawberry",
+    "be": "Трускаўка",
+    "ru": "клубника",
+    "image": "asset-5e737f891db11754"
+  },
+  {
+    "key": "onion",
+    "be": "Цыбуля",
+    "ru": "лук",
+    "image": "asset-288971671685b8da"
+  },
+  {
+    "key": "book",
+    "be": "Кніга",
+    "ru": "книга",
+    "image": "asset-92719fe0cf8cd515"
+  },
+  {
+    "key": "key",
+    "be": "Ключ",
+    "ru": "ключ",
+    "image": "asset-2c70e12b7a0646f9"
+  },
+  {
+    "key": "mushroom",
+    "be": "Грыб",
+    "ru": "гриб",
+    "image": "asset-5ef2c394d5b63e41"
+  },
+  {
+    "key": "chair",
+    "be": "Крэсла",
+    "ru": "стул",
+    "image": "asset-3d7eb3d3dab17ee5"
+  },
+  {
+    "key": "clock",
+    "be": "Гадзіннік",
+    "ru": "часы",
+    "image": "asset-d8198efa3604d164"
+  },
+  {
+    "key": "balloon",
+    "be": "Паветраны шар",
+    "ru": "воздушный шар",
+    "image": "asset-00477ad8a4431d45"
+  },
+  {
+    "key": "leaf",
+    "be": "Ліст дрэва",
+    "ru": "лист дерева",
+    "image": "asset-9f91161f43433e49"
+  },
+  {
+    "key": "gift",
+    "be": "Падарунак",
+    "ru": "подарок",
+    "image": "asset-a1954b15a7459a2f"
+  },
+  {
+    "key": "nail",
+    "be": "Цвік",
+    "ru": "гвоздь",
+    "image": "asset-0ac41a0ec75bfa52"
+  },
+  {
+    "key": "spoon",
+    "be": "Лыжка",
+    "ru": "ложка",
+    "image": "asset-7f480e744a79953e"
+  },
+  {
+    "key": "scissors",
+    "be": "Нажніцы",
+    "ru": "ножницы",
+    "image": "asset-493a15e7bda88b07"
+  },
+  {
+    "key": "comb",
+    "be": "Грабянец",
+    "ru": "расчёска",
+    "image": "asset-ef4e3f5079838746"
+  },
+  {
+    "key": "carrot",
+    "be": "Морква",
+    "ru": "морковь",
+    "image": "asset-b96482290a873ee9"
+  },
+  {
+    "key": "pear",
+    "be": "Груша",
+    "ru": "груша",
+    "image": "asset-97cfbe87531abe0c"
+  },
+  {
+    "key": "cucumber",
+    "be": "Агурок",
+    "ru": "огурец",
+    "image": "asset-dd832404e8eeb907"
+  },
+  {
+    "key": "potato",
+    "be": "Бульбіна",
+    "ru": "картофелина",
+    "image": "asset-e91c254ad58860a0"
+  },
+  {
+    "key": "snowflake",
+    "be": "Сняжынка",
+    "ru": "снежинка",
+    "image": "asset-de5a1adf4fedcce1"
+  }
+]

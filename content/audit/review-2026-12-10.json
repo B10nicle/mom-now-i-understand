@@ -1,0 +1,1584 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "reviewer": "Codex (AI-assisted editorial and visual review)",
+  "nativeSpeakerApproval": false,
+  "cards": [
+    {
+      "key": "r1-sun",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-apple",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-house",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-pumpkin",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-watermelon",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-beet",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-melon",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-socks",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-umbrella",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-towel",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-rug",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-sofa",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-tea",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-pencil",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-notebook",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-button",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-hat",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-dress",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-skirt",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-shirt",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-fork",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-plate",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-train",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-bike",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-mirror",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-strawberry",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Трускаўка: regional/historical usage is documented; ask native editor whether to use normative Трускалка in the base pack."
+      ]
+    },
+    {
+      "key": "r1-onion",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-book",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-key",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-mushroom",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-chair",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Крэсла includes a chair without armrests; wooden chair image matches this sense."
+      ]
+    },
+    {
+      "key": "r1-clock",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-balloon",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Everyday inflated balloon sense; distinguish from hot-air aerostat in native review."
+      ]
+    },
+    {
+      "key": "r1-leaf",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Ліст дрэва explicitly disambiguates a tree leaf from paper/mail."
+      ]
+    },
+    {
+      "key": "r1-gift",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-nail",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-spoon",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-scissors",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-comb",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Грабянец is marked colloquial by the explanatory dictionary; acceptable informal register needs native review."
+      ]
+    },
+    {
+      "key": "r1-carrot",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-pear",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-cucumber",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r1-potato",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Бульбіна denotes one potato; image shows one tuber."
+      ]
+    },
+    {
+      "key": "r1-snowflake",
+      "version": 1,
+      "round": 1,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "NOT_APPLICABLE",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-sun",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-apple",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-house",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-pumpkin",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-watermelon",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-beet",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-melon",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-socks",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-umbrella",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-towel",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-rug",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-sofa",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-tea",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-pencil",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-notebook",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-button",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-hat",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-dress",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-skirt",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-shirt",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-fork",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-plate",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-train",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-bike",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-mirror",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-strawberry",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Трускаўка: regional/historical usage is documented; ask native editor whether to use normative Трускалка in the base pack."
+      ]
+    },
+    {
+      "key": "r2-onion",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-book",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-key",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-mushroom",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-chair",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Крэсла includes a chair without armrests; wooden chair image matches this sense."
+      ]
+    },
+    {
+      "key": "r2-clock",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-balloon",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Everyday inflated balloon sense; distinguish from hot-air aerostat in native review."
+      ]
+    },
+    {
+      "key": "r2-leaf",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Ліст дрэва explicitly disambiguates a tree leaf from paper/mail."
+      ]
+    },
+    {
+      "key": "r2-gift",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-nail",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-spoon",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-scissors",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-comb",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Грабянец is marked colloquial by the explanatory dictionary; acceptable informal register needs native review."
+      ]
+    },
+    {
+      "key": "r2-carrot",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-pear",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-cucumber",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r2-potato",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Бульбіна denotes one potato; image shows one tuber."
+      ]
+    },
+    {
+      "key": "r2-snowflake",
+      "version": 1,
+      "round": 2,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-sun",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-apple",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-house",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-pumpkin",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-watermelon",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-beet",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-melon",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-socks",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-umbrella",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-towel",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-rug",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-sofa",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-tea",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-pencil",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-notebook",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-button",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-hat",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-dress",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-skirt",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-shirt",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-fork",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-plate",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-train",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-bike",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-mirror",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-strawberry",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Трускаўка: regional/historical usage is documented; ask native editor whether to use normative Трускалка in the base pack."
+      ]
+    },
+    {
+      "key": "r3-onion",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-book",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-key",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-mushroom",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-chair",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Крэсла includes a chair without armrests; wooden chair image matches this sense."
+      ]
+    },
+    {
+      "key": "r3-clock",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-balloon",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Everyday inflated balloon sense; distinguish from hot-air aerostat in native review."
+      ]
+    },
+    {
+      "key": "r3-leaf",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Ліст дрэва explicitly disambiguates a tree leaf from paper/mail."
+      ]
+    },
+    {
+      "key": "r3-gift",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-nail",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-spoon",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-scissors",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-comb",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Грабянец is marked colloquial by the explanatory dictionary; acceptable informal register needs native review."
+      ]
+    },
+    {
+      "key": "r3-carrot",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-pear",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-cucumber",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r3-potato",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": [
+        "Бульбіна denotes one potato; image shows one tuber."
+      ]
+    },
+    {
+      "key": "r3-snowflake",
+      "version": 1,
+      "round": 3,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-zyuzya-bike",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-rabbit-tea",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-hedgehog-umbrella",
+      "version": 2,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-squirrel-watermelon",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-duck-train",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-monster-mirror",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-snail-strawberry",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-bear-book",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-fox-gift",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-owl-clock",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-frog-umbrella",
+      "version": 2,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-rabbit-bike",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-bear-tea",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-fox-mirror",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-squirrel-book",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-hedgehog-gift",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-duck-watermelon",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-monster-bike",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-owl-book",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-frog-train",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-snail-tea",
+      "version": 2,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    },
+    {
+      "key": "r4-zyuzya-book",
+      "version": 1,
+      "round": 4,
+      "structure": "CHECKED",
+      "semantics": "AI_REVIEWED",
+      "visual": "AI_REVIEWED",
+      "formalLanguageApproval": "PENDING",
+      "notes": []
+    }
+  ]
+}
