@@ -731,7 +731,9 @@ function App() {
                                   <p>
                                     {snapshot.status === "LOBBY"
                                       ? "Ждём остальных участников и ведущего."
-                                      : "Ведущий откроет следующую карточку."}
+                                      : ["FINAL_RESULTS", "FINISHED"].includes(snapshot.status)
+                                        ? "Игра завершена. Спасибо за игру!"
+                                        : "Ведущий откроет следующую карточку."}
                                   </p>
                                   {snapshot.status === "LOBBY" && <Waiting label="Ожидаем начала игры" />}
                                   {snapshot.myResult && (
