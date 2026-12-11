@@ -11,6 +11,9 @@ export class ApiError extends Error {
     this.code = body?.code;
   }
 }
+export class RequestTimeoutError extends Error {
+  constructor() { super("request timed out"); this.name = "RequestTimeoutError"; }
+}
 
 export function createGameClient({
   url,
@@ -19,6 +22,7 @@ export function createGameClient({
   fetch: request = globalThis.fetch,
   now = Date.now,
   WebSocket: Socket = globalThis.WebSocket,
+  requestTimeoutMs = 10000,
 }) {
   const base = new URL(url);
   if (!["https:", "http:"].includes(base.protocol))
@@ -35,9 +39,19 @@ export function createGameClient({
   let authenticating;
 
   async function send(path, body, token, signal) {
+    const controller = new AbortController();
+    let timedOut = false, rejectAbort;
+    const aborted = new Promise((_, reject) => { rejectAbort = reject; });
+    const abort = () => rejectAbort(timedOut ? new RequestTimeoutError() : new DOMException("Request aborted", "AbortError"));
+    const cancel = () => controller.abort();
+    controller.signal.addEventListener("abort", abort, {once:true});
+    signal?.addEventListener("abort", cancel, {once:true});
+    if (signal?.aborted) cancel();
+    const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, requestTimeoutMs);
+    try { return await Promise.race([aborted, (async () => {
     const response = await request(`${root}${path}`, {
       method: "POST",
-      signal,
+      signal: controller.signal,
       headers: {
         apikey: key,
         "Content-Type": "application/json",
@@ -54,6 +68,11 @@ export function createGameClient({
     }
     if (!response.ok) throw new ApiError(response.status, data);
     return data;
+    })()]); } finally {
+      clearTimeout(timeout);
+      signal?.removeEventListener("abort", cancel);
+      controller.signal.removeEventListener("abort", abort);
+    }
   }
 
   async function authenticate() {

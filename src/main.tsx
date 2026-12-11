@@ -56,6 +56,7 @@ const errors: Record<string, string> = {
   "answer already submitted": "Ответ уже принят, изменить его нельзя.",
   "no players": "Сначала пригласи хотя бы одного игрока.",
   "room full": "В комнате уже 100 участников.",
+  "request timed out": "Сервер не ответил вовремя. Проверяем состояние перед повторной попыткой.",
 };
 function message(error: unknown) {
   const raw = error instanceof Error ? error.message : "";
