@@ -214,7 +214,7 @@ function App() {
   const [loadingFailure, setLoadingFailure] = useState(false);
   const [retry, setRetry] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [codeInput, setCodeInput] = useState("");
+  const [codeInput, setCodeInput] = useState(() => route.invalidCode ?? "");
   const [recoveryInput, setRecoveryInput] = useState("");
   const [recovery, setRecovery] = useState("");
   const recoveryRoom = useRef("");
@@ -276,7 +276,8 @@ function App() {
     setSnapshot(undefined);
     setOnline(false);
     setLoadingFailure(false);
-    setError("");
+    setError(route.invalidCode != null ? "В ссылке неверный код комнаты. Проверь и исправь его." : "");
+    if (route.invalidCode != null) setCodeInput(route.invalidCode);
     setConnectionError("");
     setPendingAnswer(undefined);
     setHistory([]);
@@ -324,11 +325,12 @@ function App() {
     }
   }
   async function join(name: string) {
+    const requested = currentRoute.current;
     const code = route.code;
     await act(async () => {
       // Migration 002 still requires an internal avatar value; the UI uses names only.
       const result = await client!.joinRoom(code, name, "fox");
-      if (currentRoute.current.code !== code) return;
+      if (currentRoute.current !== requested) return;
       if (result.recoveryCode) {
         recoveryRoom.current = code;
         setRecovery(result.recoveryCode);
@@ -337,13 +339,14 @@ function App() {
     });
   }
   async function recover() {
+    const requested = currentRoute.current;
     const code = route.code;
     await act(async () => {
       const result = await client!.recoverPlayer(
         code,
         recoveryInput.trim(),
       );
-      if (currentRoute.current.code !== code) return;
+      if (currentRoute.current !== requested) return;
       recoveryRoom.current = code;
       setRecovery(result.recoveryCode);
       setRecoveryInput("");
@@ -395,12 +398,14 @@ function App() {
                 disabled={busy}
                 onClick={() =>
                   void act(async () => {
+                    const requested = currentRoute.current;
                     const result = await client!.createRoom(
                       "be-ru",
                       createRequest.current,
                     );
-                    go("host", result.code);
                     createRequest.current = crypto.randomUUID();
+                    if (currentRoute.current !== requested) return;
+                    go("host", result.code);
                   })
                 }
               >
@@ -416,10 +421,10 @@ function App() {
                   Код комнаты
                   <input
                     pattern="[A-Fa-f0-9]{8}"
-                    maxLength={8}
+                    maxLength={32}
                     required
                     value={codeInput}
-                    onChange={(e) => setCodeInput(e.target.value)}
+                    onChange={(e) => setCodeInput(e.target.value.trim().toUpperCase())}
                     placeholder="Например, A1B2C3D4"
                   />
                 </label>
