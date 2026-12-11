@@ -68,7 +68,9 @@ export function redact(text, value) {
   let result = String(text).replaceAll(value, "[database connection redacted]");
   let password;
   try { password = new URL(value).password; } catch { return result; }
-  for (const token of new Set([password, decodeURIComponent(password)]))
+  let decoded = password;
+  try { decoded = decodeURIComponent(password); } catch { /* Invalid percent escapes must not break redaction. */ }
+  for (const token of new Set([password, decoded]))
     if (token) result = result.replaceAll(token, "[redacted]");
   return result;
 }

@@ -53,4 +53,6 @@ test("remote deployments require encrypted direct or session connections; errors
   const url="postgresql://postgres:secret%3Avalue@db.example/test?sslmode=require";
   const log=redact(`Failed ${url}: secret:value / secret%3Avalue`,url);
   assert.ok(!log.includes("secret"));
+  assert.equal(redact("invalid-connection", "invalid-connection"), "[database connection redacted]");
+  assert.equal(redact("bad%ZZ", "postgresql://postgres:bad%ZZ@localhost/test"), "[redacted]");
 });
