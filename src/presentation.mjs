@@ -54,6 +54,8 @@ export function parseRoute(hash) {
     /^[A-F0-9]{8}$/.test(code)
   )
     return { view: path, code };
+  if (["join", "host", "screen", "play", "history"].includes(path))
+    return { view: "home", code: "", invalidCode: code };
   return { view: "home", code: "" };
 }
 export function roomLink(view, code, location = globalThis.location) {
