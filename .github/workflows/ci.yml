@@ -14,10 +14,16 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --ignore-scripts
+      - name: Validate immutable SQL migrations
+        run: npm run db:check
+        env:
+          MIGRATIONS_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
       - run: npm test
       - run: npm run typecheck
       - run: npm run build
@@ -32,6 +38,10 @@ jobs:
   database:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        migration-path: [fresh, upgrade]
     services:
       postgres:
         image: postgres:15
@@ -49,11 +59,51 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Read pinned Supabase CLI version
+        id: cli-version
+        run: echo "version=$(cat supabase/cli-version)" >> "$GITHUB_OUTPUT"
+      - uses: supabase/setup-cli@v1
+        with:
+          version: ${{ steps.cli-version.outputs.version }}
       - run: npm run test:sql
         env:
           TEST_DATABASE_URL: postgresql://postgres:local-test-only@localhost:5432/mom_test
+          MIGRATION_TEST_PATH: ${{ matrix.migration-path }}
+  migrations:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [app, database]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Require administrative database connection
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [[ -z "$SUPABASE_DB_URL" ]]; then
+            echo '::error::Add the SUPABASE_DB_URL Actions secret and reconcile the existing database history; see docs/MIGRATIONS.md.'
+            exit 1
+          fi
+      - name: Read pinned Supabase CLI version
+        id: cli-version
+        run: echo "version=$(cat supabase/cli-version)" >> "$GITHUB_OUTPUT"
+      - uses: supabase/setup-cli@v1
+        with:
+          version: ${{ steps.cli-version.outputs.version }}
+      - name: Show pending migrations without applying
+        run: npm run db:plan
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      - name: Apply pending migrations
+        run: npm run db:deploy
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
   cloud:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: migrations
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -76,7 +126,7 @@ jobs:
           path: test-results/
   build-pages:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [app, database, cloud]
+    needs: [app, database, migrations, cloud]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
