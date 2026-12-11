@@ -75,7 +75,20 @@ function Illustration({
   alt?: string;
 }) {
   const clipId = useId();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => { setFailed(false); setAttempt(0); }, [image]);
   const art = reviewedArt[image];
+  const retryUrl = (src: string) => attempt ? `${src}?retry=${attempt}` : src;
+  if (failed) return (
+    <div role="alert" className="illustration-error">
+      <p>Не удалось загрузить иллюстрацию. Повтори загрузку, чтобы увидеть задание.</p>
+      <button onClick={() => { setFailed(false); setAttempt((value) => value + 1); }}>
+        Загрузить иллюстрацию ещё раз
+      </button>
+      <p>После нуля на таймере можно ответить, пока голосование открыто.</p>
+    </div>
+  );
   if (art) return (
     <svg className="illustration" role="img" aria-label={alt}
       viewBox={art.viewBox.join(" ")} overflow="hidden">
@@ -85,13 +98,14 @@ function Illustration({
             width={art.viewBox[2]} height={art.viewBox[3]} />
         </clipPath>
       </defs>
-      <image href={`./art/${art.file}`} width={art.width} height={art.height}
-        clipPath={`url(#${clipId})`} />
+      <image key={`${image}:${attempt}`} href={retryUrl(`./art/${art.file}`)} width={art.width} height={art.height}
+        onError={() => setFailed(true)} clipPath={`url(#${clipId})`} />
     </svg>
   );
   const src = imageUrl(image);
   return src ? (
-    <img className="illustration" src={src} alt={alt} />
+    <img key={`${image}:${attempt}`} className="illustration" src={retryUrl(src)} alt={alt}
+      onError={() => setFailed(true)} />
   ) : (
     <p>Иллюстрация недоступна</p>
   );
