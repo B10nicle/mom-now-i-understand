@@ -204,6 +204,7 @@ function App() {
   const [recovery, setRecovery] = useState("");
   const recoveryRoom = useRef("");
   const [history, setHistory] = useState<History>([]);
+  const [historyLoaded, setHistoryLoaded] = useState(false);
   const [pendingAnswer, setPendingAnswer] = useState<{
     id: string;
     slot: number;
@@ -251,6 +252,7 @@ function App() {
     setConnectionError("");
     setPendingAnswer(undefined);
     setHistory([]);
+    setHistoryLoaded(false);
     if (recoveryRoom.current !== route.code) setRecovery("");
     if (!client || !route.code || route.view === "join") return;
     return client.watch(
@@ -486,9 +488,14 @@ function App() {
                       <button
                         disabled={busy}
                         onClick={() =>
-                          void act(async () =>
-                            setHistory(await client!.history(route.code)),
-                          )
+                          void act(async () => {
+                            const requested = currentRoute.current;
+                            const token = generation.current;
+                            const games = await client!.history(requested.code);
+                            if (generation.current !== token) return;
+                            setHistory(games);
+                            setHistoryLoaded(true);
+                          })
                         }
                       >
                         Обновить историю
@@ -503,8 +510,9 @@ function App() {
                       ))}
                       {history.length === 0 && (
                         <p>
-                          Нажми «Обновить историю», чтобы загрузить завершённые
-                          партии.
+                          {historyLoaded
+                            ? "Завершённых игр пока нет."
+                            : "Нажми «Обновить историю», чтобы загрузить завершённые партии."}
                         </p>
                       )}
                     </section>
