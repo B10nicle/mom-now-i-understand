@@ -213,6 +213,7 @@ function App() {
   const generation = useRef(0);
   const latestSnapshot = useRef<Snapshot | undefined>(undefined);
   function receive(next: Snapshot) {
+    setLoadingFailure(false);
     const previous = latestSnapshot.current;
     if (
       previous &&
@@ -224,7 +225,6 @@ function App() {
     setSnapshot(next);
     setReceivedAt(Date.now());
     setOnline(true);
-    setLoadingFailure(false);
   }
   const createRequest = useRef(crypto.randomUUID());
   const shared = route.view === "screen";
@@ -257,8 +257,8 @@ function App() {
         if (next.question?.myAnswer != null) setPendingAnswer(undefined);
       },
       () => {
-        setOnline(false);
         setLoadingFailure(true);
+        setOnline(false);
         setError(
           "Не удалось получить состояние. Проверь соединение или восстанови доступ.",
         );
