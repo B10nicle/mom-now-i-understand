@@ -224,6 +224,7 @@ function App() {
     id: string;
     slot: number;
   }>();
+  const answerFailure = useRef<{ id: string; slot: number } | undefined>(undefined);
   const inFlight = useRef(false);
   const currentRoute = useRef(route);
   currentRoute.current = route;
@@ -256,6 +257,13 @@ function App() {
     setReceivedAt(received);
     setOnline(true);
     setConnectionError("");
+    setPendingAnswer(previous => previous && previous.id === next.question?.id &&
+      next.status === "QUESTION_ACTIVE" && next.question.myAnswer == null ? previous : undefined);
+    const failed = answerFailure.current;
+    if (failed && (next.question?.id !== failed.id || next.question.myAnswer === failed.slot)) {
+      answerFailure.current = undefined;
+      setError("");
+    }
   }
   const createRequest = useRef(crypto.randomUUID());
   const shared = route.view === "screen";
@@ -288,7 +296,6 @@ function App() {
       route.code,
       (next: Snapshot) => {
         receive(next);
-        if (next.question?.myAnswer != null) setPendingAnswer(undefined);
       },
       () => {
         setLoadingFailure(true);
@@ -299,7 +306,7 @@ function App() {
       },
     );
   }, [route.code, route.view, retry]);
-  async function act(work: () => Promise<unknown>) {
+  async function act(work: () => Promise<unknown>, answer?: { id: string; slot: number }) {
     if (inFlight.current) return;
     inFlight.current = true;
     setBusy(true);
@@ -309,7 +316,14 @@ function App() {
     try {
       await work();
     } catch (e) {
-      if (generation.current === token) setError(message(e));
+      if (generation.current === token) {
+        const confirmed = answer && latestSnapshot.current?.question?.id === answer.id &&
+          latestSnapshot.current.question.myAnswer === answer.slot;
+        if (!confirmed) {
+          if (answer) answerFailure.current = answer;
+          setError(message(e));
+        }
+      }
     } finally {
       // Always reconcile after a mutation: its response can be lost after commit.
       if (client && requested.code && generation.current === token) {
@@ -724,7 +738,7 @@ function App() {
                                               route.code,
                                               answer.id,
                                               answer.slot,
-                                            ),
+                                            ), answer,
                                           );
                                         }}
                                       />
@@ -740,7 +754,7 @@ function App() {
                                             route.code,
                                             pending.id,
                                             pending.slot,
-                                          ),
+                                          ), pending,
                                         )
                                       }
                                     >
