@@ -36,12 +36,12 @@ export function secondsLeft(
   deadline,
   serverTime,
   receivedAt,
-  now = Date.now(),
+  now = performance.now(),
 ) {
   return Math.max(
     0,
     Math.ceil(
-      (Date.parse(deadline) - Date.parse(serverTime) - (now - receivedAt)) /
+      (Date.parse(deadline) - Date.parse(serverTime) - Math.max(0, now - receivedAt)) /
         1000,
     ),
   );
@@ -71,4 +71,13 @@ export function imageUrl(image) {
 // Old game snapshots are immutable; normalize the known Russian gender typo at reveal.
 export function answerLabel(value = "") {
   return value === "Улитка разлил чай" ? "Улитка разлила чай" : value;
+}
+
+export function secondsLabel(n) {
+  const last=n%10, hundred=n%100;
+  return `${n} ${hundred>=11 && hundred<=14 ? "секунд" : last===1 ? "секунда" : last>=2 && last<=4 ? "секунды" : "секунд"}`;
+}
+export function hostPhase(snapshot) {
+  if(snapshot.question) return snapshot.position>0 ? `${snapshot.position}/10` : "Незачётный вопрос";
+  return {LOBBY:"Лобби",RULES:"Правила игры",ROUND_INTRO:"Начало раунда",ROUND_RESULTS:"Итоги раунда",FINAL_RESULTS:"Итоги игры",FINISHED:"Игра завершена"}[snapshot.status] || "Смотри на общий экран";
 }
