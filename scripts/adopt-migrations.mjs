@@ -19,6 +19,12 @@ export function verifyBaseline(reference,remote) {
   if(!remote.data006Valid)throw new Error('Migration 006 data corrections are missing or differ. No history was written.');
   return {relations:Object.keys(remote.schema.relations).length,functions:Object.keys(remote.schema.functions).length};
 }
+export function verifyPreviewTarget(value,expectedRef) {
+  const url=databaseUrl(value);
+  const direct=url.hostname===`db.${expectedRef}.supabase.co`;
+  const pooler=url.hostname.endsWith('.pooler.supabase.com') && decodeURIComponent(url.username)===`postgres.${expectedRef}`;
+  if(!direct && !pooler)throw new Error('Database target does not match the configured preview project.');
+}
 function execute(command,args,env) {
   const r=spawnSync(command,args,{cwd:root,env,encoding:'utf8',stdio:['ignore','pipe','pipe'],maxBuffer:10*1024*1024});
   if(r.error || r.status!==0)throw new Error(redact(`${command} failed: ${r.stderr || r.error?.message || r.status}`,env.SUPABASE_DB_URL));
@@ -28,6 +34,8 @@ export function adopt(args=process.argv.slice(2),env=process.env,run=execute) {
   if(args.some(arg=>arg!=='--record'))throw new Error('Only --record is supported; default mode is read-only audit.');
   const remoteUrl=env.SUPABASE_DB_URL,referenceUrl=env.REFERENCE_DATABASE_URL;
   databaseUrl(remoteUrl);databaseUrl(referenceUrl);
+  const configured=JSON.parse(readFileSync(new URL('../deploy/supabase-public.json',import.meta.url)));
+  verifyPreviewTarget(remoteUrl,new URL(configured.url).hostname.split('.')[0]);
   if(remoteUrl===referenceUrl)throw new Error('Reference and remote databases must be different.');
   const migrations=readMigrations(root);
   if(!isDeepStrictEqual(migrations.map(m=>m.file),legacyFiles))throw new Error('Adoption is restricted to the original six migrations.');

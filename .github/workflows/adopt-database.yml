@@ -1,4 +1,4 @@
-name: One-time database baseline audit
+name: One-time verified database history adoption
 on:
   push:
     branches: [codex/versioned-supabase-migrations]
@@ -44,8 +44,12 @@ jobs:
         run: |
           psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -f supabase/tests/bootstrap.sql
           npm run db:deploy
-      - name: Read-only comparison against the existing preview database
+      - name: Verify the baseline and record only its existing migration versions
         env:
           REFERENCE_DATABASE_URL: postgresql://postgres:local-test-only@localhost:5432/reference
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-        run: node scripts/adopt-migrations.mjs
+        run: node scripts/adopt-migrations.mjs --record
+      - name: Confirm no application SQL remains pending
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: npm run db:plan
