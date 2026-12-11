@@ -194,6 +194,7 @@ function App() {
   const [receivedAt, setReceivedAt] = useState(Date.now());
   const [tick, setTick] = useState(Date.now());
   const [error, setError] = useState("");
+  const [connectionError, setConnectionError] = useState("");
   const [online, setOnline] = useState(false);
   const [busy, setBusy] = useState(false);
   const [codeInput, setCodeInput] = useState("");
@@ -222,6 +223,7 @@ function App() {
     setSnapshot(next);
     setReceivedAt(Date.now());
     setOnline(true);
+    setConnectionError("");
   }
   const createRequest = useRef(crypto.randomUUID());
   const shared = route.view === "screen";
@@ -242,6 +244,7 @@ function App() {
     setSnapshot(undefined);
     setOnline(false);
     setError("");
+    setConnectionError("");
     setPendingAnswer(undefined);
     setHistory([]);
     if (recoveryRoom.current !== route.code) setRecovery("");
@@ -254,7 +257,7 @@ function App() {
       },
       () => {
         setOnline(false);
-        setError(
+        setConnectionError(
           "Не удалось получить состояние. Проверь соединение или восстанови доступ.",
         );
       },
@@ -341,9 +344,9 @@ function App() {
         </section>
       ) : (
         <>
-          {!shared && error && (
+          {!shared && (error || connectionError) && (
             <p className="notice error" role="alert">
-              {error}
+              {error || connectionError}
             </p>
           )}
           {route.view === "home" ? (
