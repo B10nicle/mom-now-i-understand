@@ -624,9 +624,13 @@ function App() {
                                   <h2>
                                     {snapshot.position > 0 ? `Вопрос ${snapshot.position}/10` : "Вопрос"}
                                   </h2>
-                                  <div className="timer" role="timer">
-                                    {seconds} <small>секунд</small>
-                                  </div>
+                                  {active ? (
+                                    <div className="timer" role="timer">
+                                      {seconds} <small>секунд</small>
+                                    </div>
+                                  ) : (
+                                    <p role="status">Голосование завершено</p>
+                                  )}
                                   <div className="remote">
                                     {colors.map((color, i) => (
                                       <button
