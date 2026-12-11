@@ -148,6 +148,9 @@ export function createGameClient({
         ...codeArgs(code),
         p_recovery_code: recoveryCode,
       }),
+    rotateRecoveryCode: (code, recoveryCode) => rpc("rotate_recovery_code", {
+      ...codeArgs(code), p_recovery_code: recoveryCode,
+    }),
     snapshot: (code, signal) => rpc("get_snapshot", codeArgs(code), signal),
     start: (code) => rpc("start_game", codeArgs(code)),
     advance: (code, version) =>

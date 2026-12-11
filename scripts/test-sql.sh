@@ -23,5 +23,5 @@ psql "$TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/tests/migration_hist
 if [[ "${MIGRATION_TEST_PATH:-fresh}" == "upgrade" ]]; then
   psql "$TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f supabase/tests/upgrade_preserved.sql
 fi
-for file in supabase/tests/content_revision.sql supabase/tests/game_engine.sql supabase/tests/full_game.sql supabase/tests/security.sql supabase/tests/legacy_flow.sql; do psql "$TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f "$file"; done
+for file in supabase/tests/content_revision.sql supabase/tests/game_engine.sql supabase/tests/full_game.sql supabase/tests/security.sql supabase/tests/recovery_rotation.sql supabase/tests/legacy_flow.sql; do psql "$TEST_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f "$file"; done
 node scripts/test-concurrency.mjs

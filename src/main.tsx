@@ -8,7 +8,7 @@ import {
   type CSSProperties,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { createGameClient, BrowserStorageError, SessionExpiredError } from "./supabase-client.mjs";
+import { createGameClient, ApiError, BrowserStorageError, SessionExpiredError } from "./supabase-client.mjs";
 import {
   colors,
   colorNames,
@@ -223,6 +223,7 @@ function App() {
   const [recoveryInput, setRecoveryInput] = useState("");
   const [recovery, setRecovery] = useState("");
   const recoveryRoom = useRef("");
+  const recoveryAttempt = useRef<{code: string; secret: string} | undefined>(undefined);
   const [history, setHistory] = useState<History>([]);
   const [historyLoaded, setHistoryLoaded] = useState(false);
   const [pendingAnswer, setPendingAnswer] = useState<{
@@ -363,15 +364,37 @@ function App() {
     const requested = currentRoute.current;
     const code = route.code;
     await act(async () => {
-      const result = await client!.recoverPlayer(
-        code,
-        recoveryInput.trim(),
-      );
+      let result;
+      try { result = await client!.recoverPlayer(code, recoveryInput.trim()); }
+      catch (error) {
+        if (!(error instanceof ApiError) || error.status >= 500) {
+          try {
+            const next = await client!.snapshot(code) as Snapshot;
+            if (next.playerId && currentRoute.current === requested) {
+              receive(next); go("play", code); return;
+            }
+          } catch { /* Preserve the original uncertain write error. */ }
+        }
+        throw error;
+      }
       if (currentRoute.current !== requested) return;
       recoveryRoom.current = code;
       setRecovery(result.recoveryCode);
       setRecoveryInput("");
       go("play", code);
+    });
+  }
+  async function rotateRecovery() {
+    const requested = currentRoute.current, code = route.code;
+    if (!recoveryAttempt.current || recoveryAttempt.current.code !== code) {
+      const bytes = crypto.getRandomValues(new Uint8Array(24));
+      recoveryAttempt.current = { code, secret: Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("") };
+    }
+    const attempt = recoveryAttempt.current;
+    await act(async () => {
+      await client!.rotateRecoveryCode(code, attempt.secret);
+      if (currentRoute.current !== requested) return;
+      recoveryRoom.current = code; setRecovery(attempt.secret); recoveryAttempt.current = undefined;
     });
   }
   const q = snapshot?.question;
@@ -675,8 +698,8 @@ function App() {
                                 />
                               </details>
                             )}
-                          {snapshot.playerId && !q && recovery && recoveryRoom.current === route.code && (
-                            <RecoveryDetails secret={recovery} />
+                          {snapshot.playerId && (
+                            <RecoveryDetails secret={recoveryRoom.current === route.code ? recovery : ""} disabled={busy || !online} onRotate={() => void rotateRecovery()} />
                           )}
                           {snapshot.playerId && (
                             <a
@@ -807,8 +830,8 @@ function App() {
                                   )}
                                 </>
                               )}
-                              {snapshot.playerId && !q && recovery && recoveryRoom.current === route.code && (
-                                <RecoveryDetails secret={recovery} />
+                              {snapshot.playerId && (
+                                <RecoveryDetails secret={recoveryRoom.current === route.code ? recovery : ""} disabled={busy || !online} onRotate={() => void rotateRecovery()} />
                               )}
                             </>
                           ) : snapshot.status === "LOBBY" ? (
@@ -954,12 +977,13 @@ function App() {
     </main>
   );
 }
-function RecoveryDetails({ secret }: { secret: string }) {
+function RecoveryDetails({ secret, disabled, onRotate }: { secret: string; disabled: boolean; onRotate: () => void }) {
   return (
     <details className="recovery-details">
       <summary>Восстановление на другом устройстве</summary>
-      <p>Сохрани код для входа с другого устройства. Он доступен здесь до обновления страницы. После использования код меняется.</p>
-      <code className="secret">{secret}</code>
+      <p>Сохрани код для входа с другого устройства. После использования или обновления кода прежний код недействителен.</p>
+      {secret && <code className="secret">{secret}</code>}
+      <button disabled={disabled} onClick={onRotate}>{secret ? "Обновить код" : "Получить новый код"}</button>
     </details>
   );
 }

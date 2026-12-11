@@ -12,11 +12,12 @@ test("editing history and its lock together is still rejected against the base c
   assert.throws(()=>validateMigrations(files.slice(1),lock,files),/removed/);
 });
 test("new migrations need unique, increasing timestamp versions and a checksum",()=>{
-  const next={file:"20261211090000_add_settings.sql",version:"20261211090000",sha256:"new"};
+  const version=(BigInt(files.at(-1).version)+1n).toString().padStart(14,"0");
+  const next={file:`${version}_add_settings.sql`,version,sha256:"new"};
   const newLock={...lock,[next.file]:next.sha256};
   validateMigrations([...files,next],newLock,files);
   assert.throws(()=>validateMigrations([...files,next],lock,files),/checksum/);
-  const duplicate={...next,file:"20261211090000_other.sql"};
+  const duplicate={...next,file:`${version}_other.sql`};
   assert.throws(()=>validateMigrations([...files,next,duplicate],{...newLock,[duplicate.file]:"new"}),/Duplicate/);
   const older={...next,file:"20261210090000_earlier.sql",version:"20261210090000"};
   assert.throws(()=>validateMigrations([...files,next,older],{...newLock,[older.file]:"new"},[...files,next]),/follow/);

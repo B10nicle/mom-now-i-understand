@@ -4,5 +4,6 @@
   "003_content_and_client.sql": "f754ca98d1a30f71dad60e943851465e3f5a09326d706b9184687f2d75eb3f37",
   "004_automatic_history.sql": "9eaa3f17b0f29b80d345d32224dac60bcac005b90eed137b97aaaaff5c24d796",
   "005_game_flow.sql": "3bb39ef0821c3b74b483dbef15322c8316c135dceb9d040a92ca599de8b14da8",
-  "006_content_review.sql": "e755d7f414f71bc3944526bea00f7368f0d1b28634afddaa19a907e18a4c08c3"
+  "006_content_review.sql": "e755d7f414f71bc3944526bea00f7368f0d1b28634afddaa19a907e18a4c08c3",
+  "20261211123653_recovery_code_rotation.sql": "32dfddb1a8b80a59e8544ceb903fbbab83013dc2eed5f6672cea1eca00d916b6"
 }
