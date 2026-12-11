@@ -12,5 +12,6 @@ delete from public.game_questions where game_id='00000000-0000-4000-8000-0000000
 delete from public.game_roster where game_id='00000000-0000-4000-8000-000000000005';
 delete from public.games where id='00000000-0000-4000-8000-000000000005';
 delete from public.players where id='00000000-0000-4000-8000-000000000003';
+delete from public.room_signals where room_id='00000000-0000-4000-8000-000000000001';
 delete from public.rooms where id='00000000-0000-4000-8000-000000000001';
 delete from public.questions where id='00000000-0000-4000-8000-000000000006';
