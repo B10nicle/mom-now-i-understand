@@ -21,6 +21,8 @@ import {
   secondsLeft,
   capitalizeAnswer,
   answerLabel,
+  secondsLabel,
+  hostPhase,
 } from "./presentation.mjs";
 import type { Snapshot, History, Result } from "./types";
 import { qrDataUrl } from "./qr.mjs";
@@ -210,8 +212,8 @@ function ProfileForm({
 function App() {
   const [route, setRoute] = useState(() => parseRoute(location.hash));
   const [snapshot, setSnapshot] = useState<Snapshot>();
-  const [receivedAt, setReceivedAt] = useState(Date.now());
-  const [tick, setTick] = useState(Date.now());
+  const [receivedAt, setReceivedAt] = useState(performance.now());
+  const [tick, setTick] = useState(performance.now());
   const [error, setError] = useState("");
   const [sessionExpired, setSessionExpired] = useState(false);
   const [connectionError, setConnectionError] = useState("");
@@ -236,7 +238,7 @@ function App() {
   currentRoute.current = route;
   const generation = useRef(0);
   const latestSnapshot = useRef<Snapshot | undefined>(undefined);
-  const clockReceivedAt = useRef(Date.now());
+  const clockReceivedAt = useRef(performance.now());
   function receive(next: Snapshot) {
     setLoadingFailure(false);
     const previous = latestSnapshot.current;
@@ -246,7 +248,7 @@ function App() {
         (next.gameId === previous.gameId && next.version < previous.version))
     )
       return;
-    const now = Date.now();
+    const now = performance.now();
     const sameDeadline = previous?.gameId === next.gameId &&
       previous?.question?.id === next.question?.id &&
       previous?.question?.deadlineAt === next.question?.deadlineAt;
@@ -261,6 +263,7 @@ function App() {
     latestSnapshot.current = next;
     setSnapshot(next);
     setReceivedAt(received);
+    setTick(now);
     setOnline(true);
     setConnectionError("");
     setPendingAnswer(previous => previous && previous.id === next.question?.id &&
@@ -278,7 +281,7 @@ function App() {
   useEffect(() => {
     const update = () => setRoute(parseRoute(location.hash));
     addEventListener("hashchange", update);
-    const timer = setInterval(() => setTick(Date.now()), 250);
+    const timer = setInterval(() => setTick(performance.now()), 250);
     return () => {
       removeEventListener("hashchange", update);
       clearInterval(timer);
@@ -678,14 +681,12 @@ function App() {
                           </div>
                           <p>
                             {roundNames[snapshot.round - 1]} ·{" "}
-                            {snapshot.status === "LOBBY"
-                              ? "лобби"
-                              : q ? `${Math.max(1, snapshot.position)}/10` : "Подготовка"}
+                            {hostPhase(snapshot)}
                           </p>
                           {q && (
                             <p>
                               Ответили {q.answeredCount} из {q.eligibleCount} ·{" "}
-                              {seconds} с
+                              {active ? secondsLabel(seconds) : "Голосование завершено"}
                             </p>
                           )}
                           {snapshot.status === "LOBBY" &&
@@ -741,7 +742,7 @@ function App() {
                                   </h2>
                                   {active ? (
                                     <div className="timer" role="timer">
-                                      {seconds} <small>секунд</small>
+                                      {seconds} <small>{secondsLabel(seconds).split(" ")[1]}</small>
                                     </div>
                                   ) : (
                                     <p role="status">Голосование завершено</p>
@@ -903,7 +904,7 @@ function App() {
                               )}
                               {active && (
                                 <div className="timer" role="timer">
-                                  {seconds} <small>секунд</small>
+                                  {seconds} <small>{secondsLabel(seconds).split(" ")[1]}</small>
                                 </div>
                               )}
                               <div className="answers">
