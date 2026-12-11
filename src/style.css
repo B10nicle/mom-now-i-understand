@@ -574,6 +574,7 @@ footer {
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .player { max-width: none; min-height: 100svh; padding: 8px; justify-content: flex-start; }
+  .player > nav { margin: 0 0 4px; font-size: 11px; gap: 4px; }
   .player section:has(.remote) {
     margin: 0; padding: 8px; display: grid;
     grid-template-columns: minmax(160px, .65fr) minmax(0, 1fr);
