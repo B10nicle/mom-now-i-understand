@@ -196,6 +196,8 @@ function App() {
   const [error, setError] = useState("");
   const [connectionError, setConnectionError] = useState("");
   const [online, setOnline] = useState(false);
+  const [loadingFailure, setLoadingFailure] = useState(false);
+  const [retry, setRetry] = useState(0);
   const [busy, setBusy] = useState(false);
   const [codeInput, setCodeInput] = useState("");
   const [recoveryInput, setRecoveryInput] = useState("");
@@ -212,6 +214,7 @@ function App() {
   const generation = useRef(0);
   const latestSnapshot = useRef<Snapshot | undefined>(undefined);
   function receive(next: Snapshot) {
+    setLoadingFailure(false);
     const previous = latestSnapshot.current;
     if (
       previous &&
@@ -243,6 +246,7 @@ function App() {
     latestSnapshot.current = undefined;
     setSnapshot(undefined);
     setOnline(false);
+    setLoadingFailure(false);
     setError("");
     setConnectionError("");
     setPendingAnswer(undefined);
@@ -256,13 +260,14 @@ function App() {
         if (next.question?.myAnswer != null) setPendingAnswer(undefined);
       },
       () => {
+        setLoadingFailure(true);
         setOnline(false);
         setConnectionError(
           "Не удалось получить состояние. Проверь соединение или восстанови доступ.",
         );
       },
     );
-  }, [route.code, route.view]);
+  }, [route.code, route.view, retry]);
   async function act(work: () => Promise<unknown>) {
     if (inFlight.current) return;
     inFlight.current = true;
@@ -441,9 +446,22 @@ function App() {
                 </section>
               ) : !snapshot ? (
                 <section>
-                  <h2>Подключаемся…</h2>
-                  <Waiting label="Подключаемся к комнате" />
-                  <p>Получаем состояние комнаты.</p>
+                  {loadingFailure ? (
+                    <>
+                      <h2>Не удалось загрузить комнату</h2>
+                      <p role="alert">Проверь соединение и код комнаты.</p>
+                      <button onClick={() => setRetry((value) => value + 1)}>
+                        Повторить попытку
+                      </button>
+                      <p><a href="#/">На главную</a></p>
+                    </>
+                  ) : (
+                    <>
+                      <h2>Подключаемся…</h2>
+                      <Waiting label="Подключаемся к комнате" />
+                      <p>Получаем состояние комнаты.</p>
+                    </>
+                  )}
                   {!online && (
                     <a href={`#/join/${route.code}`}>Восстановить доступ</a>
                   )}
