@@ -7,7 +7,7 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "test": "node --test src/*.test.mjs tests/content.test.mjs",
+    "test": "node --test src/*.test.mjs tests/*.test.mjs",
     "test:sql": "bash scripts/test-sql.sh",
     "test:e2e": "playwright test",
     "test:content": "node --test tests/content.test.mjs",
@@ -16,7 +16,14 @@
     "check": "npm test && npm run typecheck && npm run build",
     "test:bundle": "node scripts/audit-bundle.mjs",
     "audit:content": "node scripts/audit-content.mjs",
-    "check:production-content": "node scripts/audit-content.mjs --production"
+    "check:production-content": "node scripts/audit-content.mjs --production",
+    "db:new": "node scripts/migrations.mjs new",
+    "db:lock": "node scripts/migrations.mjs lock",
+    "db:check": "node scripts/migrations.mjs check",
+    "db:status": "node scripts/migrations.mjs status",
+    "db:plan": "node scripts/migrations.mjs plan",
+    "db:deploy": "node scripts/migrations.mjs deploy",
+    "db:adopt": "node scripts/adopt-migrations.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

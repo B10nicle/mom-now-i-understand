@@ -88,7 +88,7 @@ RUN_SUPABASE_E2E=1 npm run test:e2e -- --grep 'real Supabase'
 
 Документация: [PRD](docs/PRD.md), [правила](docs/GAME_RULES.md), [клиент](docs/CLIENT.md), [БД](docs/DATABASE.md), [план](docs/ROADMAP.md).
 
-Для нового пустого **тестового** облачного Supabase подготовлен `supabase/install-test-project.sql`: выполнить целиком в SQL Editor. Он атомарно устанавливает миграции, импортирует DRAFT и явно включает пробный каталог. При обнаружении `public.rooms` отказывается продолжать. Этот файл не предназначен для production. Пересобрать: `node scripts/setup-supabase.mjs supabase/install-test-project.sql`. Затем включить Anonymous Sign-ins в Auth и указать публичные параметры в `.env.local`.
+Версионирование и применение SQL выполняет **Supabase CLI**: `npm run db:new -- add_settings` → SQL → `npm run db:lock` → PR. Для подключения доступны `db:status`, `db:plan`, `db:deploy`. Инструкция, контрольные суммы, обновление существующей БД и настройка `SUPABASE_DB_URL` в CI: [docs/MIGRATIONS.md](docs/MIGRATIONS.md). Старый `supabase/install-test-project.sql` сохранён для воспроизводимости прежней тестовой установки; для новых установок использовать CLI, а каталог и разрешение DRAFT настраивать отдельно.
 
 ## Автоматическая публикация
 
