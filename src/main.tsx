@@ -642,8 +642,8 @@ function App() {
                                         style={{
                                           background: reveal
                                             ? q.correctSlot === i
-                                              ? "#208B49"
-                                              : "#777"
+                                              ? "#1D8043"
+                                              : "#707070"
                                             : color,
                                           opacity:
                                             chosen != null && chosen !== i
@@ -793,8 +793,8 @@ function App() {
                                       {
                                         background: reveal
                                           ? q.correctSlot === i
-                                            ? "#208B49"
-                                            : "#777"
+                                            ? "#1D8043"
+                                            : "#707070"
                                           : colors[i],
                                         color:
                                           !reveal && i === 2
