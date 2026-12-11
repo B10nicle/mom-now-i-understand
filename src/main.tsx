@@ -210,6 +210,7 @@ function App() {
   currentRoute.current = route;
   const generation = useRef(0);
   const latestSnapshot = useRef<Snapshot | undefined>(undefined);
+  const clockReceivedAt = useRef(Date.now());
   function receive(next: Snapshot) {
     const previous = latestSnapshot.current;
     if (
@@ -218,9 +219,21 @@ function App() {
         (next.gameId === previous.gameId && next.version < previous.version))
     )
       return;
+    const now = Date.now();
+    const sameDeadline = previous?.gameId === next.gameId &&
+      previous?.question?.id === next.question?.id &&
+      previous?.question?.deadlineAt === next.question?.deadlineAt;
+    let received = now;
+    if (sameDeadline && previous?.question && next.question) {
+      const previousExpiry = clockReceivedAt.current +
+        Date.parse(previous.question.deadlineAt) - Date.parse(previous.serverTime);
+      const nextDuration = Date.parse(next.question.deadlineAt) - Date.parse(next.serverTime);
+      received = Math.min(now, previousExpiry - nextDuration);
+    }
+    clockReceivedAt.current = received;
     latestSnapshot.current = next;
     setSnapshot(next);
-    setReceivedAt(Date.now());
+    setReceivedAt(received);
     setOnline(true);
   }
   const createRequest = useRef(crypto.randomUUID());
