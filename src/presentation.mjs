@@ -1,4 +1,4 @@
-export const colors = ["#BD4343", "#3974BD", "#D5A124", "#38945E"];
+export const colors = ["#BD4343", "#3974BD", "#D5A124", "#2E7D50"];
 export const colorNames = ["Красный", "Синий", "Жёлтый", "Зелёный"];
 export function capitalizeAnswer(value = "") {
   return value.charAt(0).toLocaleUpperCase("ru-RU") + value.slice(1);
