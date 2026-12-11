@@ -233,6 +233,12 @@ function App() {
     slot: number;
   }>();
   const answerFailure = useRef<{ id: string; slot: number } | undefined>(undefined);
+  const keyboardAction = useRef(false);
+  const hostControls = useRef<HTMLElement | null>(null);
+  const playerQuestionFocus = useRef<HTMLHeadingElement | null>(null);
+  function rememberKeyboard(event: {key: string; target: EventTarget}) {
+    if (["Enter", " "].includes(event.key) && event.target instanceof HTMLButtonElement) keyboardAction.current = true;
+  }
   const inFlight = useRef(false);
   const currentRoute = useRef(route);
   currentRoute.current = route;
@@ -289,6 +295,7 @@ function App() {
   }, []);
   useEffect(() => {
     generation.current++;
+    keyboardAction.current = false;
     latestSnapshot.current = undefined;
     setSnapshot(undefined);
     setOnline(false);
@@ -411,6 +418,11 @@ function App() {
   const pending = pendingAnswer?.id === q?.id ? pendingAnswer : undefined;
   const chosen = q?.myAnswer ?? pending?.slot;
   const canControl = host && snapshot?.isHost && online && !busy;
+  useEffect(() => {
+    if (busy || !keyboardAction.current) return;
+    const target = host ? hostControls.current?.querySelector<HTMLButtonElement>(".actions button:not(:disabled)") : playerQuestionFocus.current;
+    if (target) { target.focus(); keyboardAction.current = false; }
+  }, [busy, snapshot?.status, chosen, host]);
   const link = route.code ? roomLink("join", route.code) : "";
   return (
     <main className={shared ? "shared" : player ? "player" : ""}>
@@ -608,7 +620,7 @@ function App() {
                   ) : (
                     <>
                       {host && (
-                        <section className="host-controls">
+                        <section className="host-controls" ref={hostControls} onKeyDownCapture={rememberKeyboard}>
                           <h2>Пульт ведущего</h2>
                           <div className="actions">
                             <a
@@ -737,7 +749,7 @@ function App() {
                                 </>
                               ) : q ? (
                                 <>
-                                  <h2>
+                                  <h2 ref={playerQuestionFocus} tabIndex={-1}>
                                     {snapshot.position > 0 ? `Вопрос ${snapshot.position}/10` : "Вопрос"}
                                   </h2>
                                   {active ? (
@@ -747,7 +759,7 @@ function App() {
                                   ) : (
                                     <p role="status">Голосование завершено</p>
                                   )}
-                                  <div className="remote">
+                                  <div className="remote" onKeyDownCapture={rememberKeyboard}>
                                     {colors.map((color, i) => (
                                       <button
                                         key={color}
