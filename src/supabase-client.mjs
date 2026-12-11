@@ -14,16 +14,25 @@ export class ApiError extends Error {
 export class RequestTimeoutError extends Error {
   constructor() { super("request timed out"); this.name = "RequestTimeoutError"; }
 }
+export class BrowserStorageError extends Error {
+  constructor() { super("browser storage unavailable"); this.name = "BrowserStorageError"; }
+}
+export class SessionExpiredError extends ApiError {
+  constructor(error) { super(error.status, {message:error.message,code:error.code}); this.name = "SessionExpiredError"; }
+}
 
 export function createGameClient({
   url,
   key,
-  storage = globalThis.localStorage,
+  storage = undefined,
   fetch: request = globalThis.fetch,
   now = Date.now,
   WebSocket: Socket = globalThis.WebSocket,
   requestTimeoutMs = 10000,
 }) {
+  if (storage === undefined) {
+    try { storage = globalThis.localStorage; } catch { throw new BrowserStorageError(); }
+  }
   const base = new URL(url);
   if (!["https:", "http:"].includes(base.protocol))
     throw new Error("Invalid Supabase URL");
@@ -31,8 +40,10 @@ export function createGameClient({
   const root = base.href.replace(/\/$/, "");
   const storageKey = `mom-game-session:${root}`;
   let session;
+  let saved;
+  try { saved = storage?.getItem(storageKey); } catch { throw new BrowserStorageError(); }
   try {
-    session = JSON.parse(storage?.getItem(storageKey) || "null");
+    session = JSON.parse(saved || "null");
   } catch {
     session = null;
   }
@@ -84,9 +95,12 @@ export function createGameClient({
       if (session?.refresh_token) {
         // Do not silently replace an identity after a failed refresh: room access
         // belongs to that identity and must be restored with the recovery code.
-        next = await send("/auth/v1/token?grant_type=refresh_token", {
+        try { next = await send("/auth/v1/token?grant_type=refresh_token", {
           refresh_token: session.refresh_token,
-        });
+        }); } catch (error) {
+          if (error instanceof ApiError && [400,401,403].includes(error.status)) throw new SessionExpiredError(error);
+          throw error;
+        }
       } else {
         next = await send("/auth/v1/signup", { data: {} });
       }
@@ -97,7 +111,7 @@ export function createGameClient({
         expires_at:
           next.expires_at ?? Math.floor(now() / 1000) + next.expires_in,
       };
-      storage?.setItem(storageKey, JSON.stringify(session));
+      try { storage?.setItem(storageKey, JSON.stringify(session)); } catch { throw new BrowserStorageError(); }
       return session;
     })();
     try {
@@ -115,6 +129,10 @@ export function createGameClient({
   const codeArgs = (code) => ({ p_code: code.trim().toUpperCase() });
   const client = {
     authenticate,
+    resetSession: () => {
+      try { storage?.removeItem?.(storageKey); } catch { throw new BrowserStorageError(); }
+      session = null;
+    },
     createRoom: (
       languagePack = "be-ru",
       requestId = globalThis.crypto.randomUUID(),

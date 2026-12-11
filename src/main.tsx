@@ -8,7 +8,7 @@ import {
   type CSSProperties,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { createGameClient } from "./supabase-client.mjs";
+import { createGameClient, BrowserStorageError, SessionExpiredError } from "./supabase-client.mjs";
 import {
   colors,
   colorNames,
@@ -31,14 +31,16 @@ const env = (import.meta as ImportMeta & { env: Record<string, string> }).env;
 const configured = !!env.VITE_SUPABASE_URL && !!env.VITE_SUPABASE_ANON_KEY;
 let client: Client | undefined;
 let configurationError = "";
+let storageUnavailable = false;
 try {
   if (configured)
     client = createGameClient({
       url: env.VITE_SUPABASE_URL,
       key: env.VITE_SUPABASE_ANON_KEY,
     });
-} catch {
-  configurationError = "Не удалось прочитать настройки подключения.";
+} catch (error) {
+  storageUnavailable = error instanceof BrowserStorageError;
+  configurationError = storageUnavailable ? "Разреши хранение данных в этом браузере и перезагрузи страницу." : "Не удалось прочитать настройки подключения.";
 }
 const errors: Record<string, string> = {
   "join required":
@@ -59,6 +61,8 @@ const errors: Record<string, string> = {
   "request timed out": "Сервер не ответил вовремя. Проверяем состояние перед повторной попыткой.",
 };
 function message(error: unknown) {
+  if (error instanceof SessionExpiredError) return "Сессия истекла. Восстанови профиль по персональному коду или начни новую сессию.";
+  if (error instanceof BrowserStorageError) return "Разреши хранение данных в этом браузере, чтобы сохранить доступ к игре.";
   const raw = error instanceof Error ? error.message : "";
   if (errors[raw]) return errors[raw];
   if (raw.startsWith("insufficient questions"))
@@ -209,6 +213,7 @@ function App() {
   const [receivedAt, setReceivedAt] = useState(Date.now());
   const [tick, setTick] = useState(Date.now());
   const [error, setError] = useState("");
+  const [sessionExpired, setSessionExpired] = useState(false);
   const [connectionError, setConnectionError] = useState("");
   const [online, setOnline] = useState(false);
   const [loadingFailure, setLoadingFailure] = useState(false);
@@ -297,9 +302,10 @@ function App() {
       (next: Snapshot) => {
         receive(next);
       },
-      () => {
+      (error: unknown) => {
         setLoadingFailure(true);
         setOnline(false);
+        if (error instanceof SessionExpiredError) setSessionExpired(true);
         setConnectionError(
           "Не удалось получить состояние. Проверь соединение или восстанови доступ.",
         );
@@ -316,6 +322,7 @@ function App() {
     try {
       await work();
     } catch (e) {
+      if (e instanceof SessionExpiredError && generation.current === token) setSessionExpired(true);
       if (generation.current === token) {
         const confirmed = answer && latestSnapshot.current?.question?.id === answer.id &&
           latestSnapshot.current.question.myAnswer === answer.slot;
@@ -383,14 +390,13 @@ function App() {
     <main className={shared ? "shared" : player ? "player" : ""}>
       {!client || configurationError ? (
         <section>
-          <h2>Подготовка к игре</h2>
+          <h2>{storageUnavailable ? "Разреши хранение данных" : "Подготовка к игре"}</h2>
           <p>
             {configurationError ||
               "Подключение к игровому серверу ещё не настроено."}
           </p>
           <p>
-            Укажи URL Supabase и публичный ключ в настройках приложения.
-            Инструкция находится в README проекта.
+            {storageUnavailable ? "Браузер должен сохранять сессию, чтобы не потерять твой профиль и доступ к комнате." : "Укажи URL Supabase и публичный ключ в настройках приложения. Инструкция находится в README проекта."}
           </p>
           <Rules />
         </section>
@@ -400,6 +406,16 @@ function App() {
             <p className="notice error" role="alert">
               {error || connectionError}
             </p>
+          )}
+          {!shared && sessionExpired && (
+            <section>
+              <h2>Сессия истекла</h2>
+              <p>Для входа в прежний профиль игрока понадобится персональный код. Доступ ведущего привязан к прежней сессии.</p>
+              <button onClick={() => {
+                try { client!.resetSession(); location.hash = ""; location.reload(); }
+                catch (error) { setError(message(error)); }
+              }}>Начать новую сессию</button>
+            </section>
           )}
           {route.view === "home" ? (
             <section className="welcome">
