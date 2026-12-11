@@ -22,7 +22,8 @@
     "db:check": "node scripts/migrations.mjs check",
     "db:status": "node scripts/migrations.mjs status",
     "db:plan": "node scripts/migrations.mjs plan",
-    "db:deploy": "node scripts/migrations.mjs deploy"
+    "db:deploy": "node scripts/migrations.mjs deploy",
+    "db:adopt": "node scripts/adopt-migrations.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

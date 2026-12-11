@@ -33,7 +33,10 @@ function execute(command,args,env) {
 export function adopt(args=process.argv.slice(2),env=process.env,run=execute) {
   if(args.some(arg=>arg!=='--record'))throw new Error('Only --record is supported; default mode is read-only audit.');
   const remoteUrl=env.SUPABASE_DB_URL,referenceUrl=env.REFERENCE_DATABASE_URL;
-  databaseUrl(remoteUrl);databaseUrl(referenceUrl);
+  databaseUrl(remoteUrl);
+  const referenceTarget=databaseUrl(referenceUrl);
+  if(!['localhost','127.0.0.1','[::1]'].includes(referenceTarget.hostname))
+    throw new Error('The reference must be a disposable local database, never another live database.');
   const configured=JSON.parse(readFileSync(new URL('../deploy/supabase-public.json',import.meta.url)));
   verifyPreviewTarget(remoteUrl,new URL(configured.url).hostname.split('.')[0]);
   if(remoteUrl===referenceUrl)throw new Error('Reference and remote databases must be different.');
