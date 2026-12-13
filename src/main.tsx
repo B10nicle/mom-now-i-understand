@@ -61,6 +61,7 @@ const errors: Record<string, string> = {
   "no players": "Сначала пригласи хотя бы одного игрока.",
   "room full": "В комнате уже 100 участников.",
   "request timed out": "Сервер не ответил вовремя. Проверяем состояние перед повторной попыткой.",
+  "invalid server response": "Сервер вернул некорректные данные. Повтори загрузку; предыдущие данные сохранены.",
 };
 function message(error: unknown) {
   if (error instanceof SessionExpiredError) return "Сессия истекла. Восстанови профиль по персональному коду или начни новую сессию.";

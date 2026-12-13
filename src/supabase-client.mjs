@@ -14,6 +14,29 @@ export class ApiError extends Error {
 export class RequestTimeoutError extends Error {
   constructor() { super("request timed out"); this.name = "RequestTimeoutError"; }
 }
+export class InvalidResponseError extends Error {
+  constructor() { super("invalid server response"); this.name = "InvalidResponseError"; }
+}
+const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const nonempty = value => typeof value === "string" && !!value.trim();
+const resultRow = row => object(row) && nonempty(row.playerId) && typeof row.name === "string" &&
+  Array.isArray(row.rounds) && row.rounds.length === 4 && row.rounds.every(Number.isFinite) &&
+  Number.isFinite(row.score) && Number.isFinite(row.place);
+function validateSnapshot(value) {
+  if (!object(value)) throw new InvalidResponseError();
+  const q = value.question;
+  if (q != null) {
+    const tile = o => object(o) && (nonempty(o.text) || nonempty(o.image)) &&
+      ["text", "image", "label"].every(k => o[k] === undefined || nonempty(o[k]));
+    // Player snapshots intentionally omit host-only question content.
+    if (!object(q) || (q.prompt !== undefined && !tile(q.prompt)) ||
+      (q.options !== undefined && (!Array.isArray(q.options) ||
+      q.options.length !== 4 || !q.options.every(tile)))) throw new InvalidResponseError();
+  }
+  if (value.leaderboard !== undefined && (!Array.isArray(value.leaderboard) || !value.leaderboard.every(resultRow))) throw new InvalidResponseError();
+  if (value.myResult != null && !resultRow(value.myResult)) throw new InvalidResponseError();
+  return value;
+}
 export class BrowserStorageError extends Error {
   constructor() { super("browser storage unavailable"); this.name = "BrowserStorageError"; }
 }
@@ -75,6 +98,7 @@ export function createGameClient({
     try {
       data = text ? JSON.parse(text) : null;
     } catch {
+      if (response.ok) throw new InvalidResponseError();
       data = null;
     }
     if (!response.ok) throw new ApiError(response.status, data);
@@ -151,7 +175,7 @@ export function createGameClient({
     rotateRecoveryCode: (code, recoveryCode) => rpc("rotate_recovery_code", {
       ...codeArgs(code), p_recovery_code: recoveryCode,
     }),
-    snapshot: (code, signal) => rpc("get_snapshot", codeArgs(code), signal),
+    snapshot: async (code, signal) => validateSnapshot(await rpc("get_snapshot", codeArgs(code), signal)),
     start: (code) => rpc("start_game", codeArgs(code)),
     advance: (code, version) =>
       rpc("advance_game", { ...codeArgs(code), p_expected_version: version }),
@@ -168,7 +192,13 @@ export function createGameClient({
     },
     rematch: (code, gameId) =>
       rpc("rematch", { ...codeArgs(code), p_game_id: gameId }),
-    history: (code) => rpc("get_game_history", codeArgs(code)),
+    history: async (code) => {
+      const games = await rpc("get_game_history", codeArgs(code));
+      if (!Array.isArray(games) || !games.every(game => object(game) && nonempty(game.gameId) &&
+        nonempty(game.finishedAt) && Number.isFinite(Date.parse(game.finishedAt)) &&
+        Array.isArray(game.leaderboard) && game.leaderboard.every(resultRow))) throw new InvalidResponseError();
+      return games;
+    },
     // Realtime carries revision notifications only; RPC remains authoritative.
     // Polling also reconciles missed events and disconnected sockets.
     watch(code, onSnapshot, onError, interval = 1500) {

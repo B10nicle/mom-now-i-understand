@@ -36,7 +36,7 @@ test("concurrent RPCs share anonymous signup; requests use public key and bearer
   const { client, calls } = fixture([
     [200, session],
     [200, {}],
-    [200, {}],
+    [200, []],
   ]);
   await Promise.all([client.snapshot(" abcd "), client.history("abcd")]);
   assert.equal(calls.filter((c) => c.url.endsWith("/signup")).length, 1);
