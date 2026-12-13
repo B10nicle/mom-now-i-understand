@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {connect,gameState,code,auth} from './resilience-helper.mjs';
 import {mockGame} from './qa-fixture.mjs';
 import {reviewedArt} from '../../src/reviewed-art.mjs';
-for(const name of ['Участник '+'😀'.repeat(16)+'X','Я'.repeat(40),'😀'.repeat(40)])test(`QA-58: name with ${Array.from(name).length} code points is sent unchanged`,async({page})=>{
+for(const name of ['Участник '+'😀'.repeat(16)+'X','Я'.repeat(40),'😀'.repeat(40)])test(`QA-58: name ${name.slice(0,2)} with ${Array.from(name).length} code points is sent unchanged`,async({page})=>{
   let received;await connect(page,gameState(),async(route,method)=>{if(method!=='join_room')return false;received=route.request().postDataJSON().p_name;await route.fulfill({json:{}});return true;});
   await page.goto(`/#/join/${code}`);await page.getByLabel('Имя',{exact:true}).fill(name);
   await page.getByRole('button',{name:'Присоединиться',exact:true}).click();
