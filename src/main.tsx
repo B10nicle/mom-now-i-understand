@@ -200,8 +200,11 @@ function ProfileForm({
   disabled: boolean;
 }) {
   const [name, setName] = useState("");
+  const validationId = useId();
+  const tooLong = Array.from(name.trim()).length > 40;
   function submit(e: FormEvent) {
     e.preventDefault();
+    if (tooLong || !name.trim()) return;
     onJoin(name.trim());
   }
   return (
@@ -210,13 +213,15 @@ function ProfileForm({
         Имя
         <input
           required
-          maxLength={40}
+          aria-invalid={tooLong || undefined}
+          aria-describedby={tooLong ? validationId : undefined}
           autoComplete="nickname"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
       </label>
-      <button disabled={disabled || !name.trim()}>Присоединиться</button>
+      {tooLong && <p id={validationId} role="alert">Имя должно содержать не больше 40 символов.</p>}
+      <button disabled={disabled || !name.trim() || tooLong}>Присоединиться</button>
     </form>
   );
 }
@@ -511,7 +516,13 @@ function App() {
               }}>Начать новую сессию</button>
             </section>
           )}
-          {route.view === "home" ? (
+          {shared && sessionExpired ? (
+            <section>
+              <h2>Сессия истекла</h2>
+              <p role="alert">Сессия этого браузера истекла. Открой пульт ведущего в исходном браузере и проверь доступ.</p>
+              <a href={`#/host/${route.code}`} target="_blank" rel="noopener">Открыть пульт ведущего</a>
+            </section>
+          ) : route.view === "home" ? (
             <section className="welcome">
               <small>ЧЕТЫРЕ РАУНДА · ОДИН ОБЩИЙ ЭКРАН</small>
               <h2>Поймём вместе!</h2>
@@ -891,7 +902,7 @@ function App() {
                                         : "Ведущий откроет следующую карточку."}
                                   </p>
                                   {snapshot.status === "LOBBY" && <Waiting label="Ожидаем начала игры" />}
-                                  {snapshot.myResult && (
+                                  {showingResults && snapshot.myResult && (
                                     <p>
                                       По раундам:{" "}
                                       {snapshot.myResult.rounds.join(" / ")}
@@ -967,7 +978,7 @@ function App() {
                               )}
                               {q.prompt?.image && (
                                 <div className="scene">
-                                  <Illustration image={q.prompt.image} />
+                                  <Illustration key={`${snapshot.gameId}:${q.id}`} image={q.prompt.image} />
                                 </div>
                               )}
                               {active && (
@@ -995,6 +1006,7 @@ function App() {
                                   >
                                     {option.image ? (
                                       <Illustration
+                                        key={`${snapshot.gameId}:${q.id}`}
                                         image={option.image}
                                         alt="Вариант ответа"
                                       />
