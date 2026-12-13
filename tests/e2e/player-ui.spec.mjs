@@ -39,9 +39,9 @@ test('QA-57: image failure resets for a new question, but reveal keeps its loade
   await mockGame(page,state);
   await page.route('**/art/**',async route=>{requests++;if(broken)return route.fulfill({status:503,body:'missing'});return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><rect width="10" height="10"/></svg>'});});
   await page.goto(`/#/screen/${code}`);await expect(page.getByRole('button',{name:'Загрузить иллюстрацию ещё раз'})).toHaveCount(4);
-  broken=false;state.question.id='next';state.version++;
+  const failedRequests=requests;broken=false;state.question.id='next';state.version++;
   await expect(page.getByRole('button',{name:'Загрузить иллюстрацию ещё раз'})).toHaveCount(0);
-  await expect.poll(()=>requests).toBeGreaterThan(4);const loaded=requests;
+  await expect.poll(()=>requests).toBeGreaterThan(failedRequests);const loaded=requests;
   state.status='ANSWER_REVEAL';state.version++;state.question.correctSlot=0;
   await expect(page.getByText('Голосование завершено',{exact:true})).toBeVisible();
   expect(requests).toBe(loaded);
