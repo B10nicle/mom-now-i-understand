@@ -25,22 +25,34 @@ export function validateCatalog(catalog) {
       !Number.isInteger(q.correctSlot) ||
       q.correctSlot < 0 ||
       q.correctSlot > 3 ||
-      q.options.length !== 4
+      !Array.isArray(q.options) || q.options.length !== 4
     )
       throw new Error(`Invalid options ${id}`);
-    if (new Set(q.options.map((o) => o.text || o.image)).size !== 4)
-      throw new Error(`Repeated options ${id}`);
-    if (
-      ![q.prompt, ...q.options].every(
-        (o) =>
-          (o.text || o.image) && (!o.image || /^[a-z0-9-]+$/.test(o.image)),
-      )
-    )
-      throw new Error(`Invalid content ${id}`);
-    if (q.round === 2 && !q.options.every((o) => o.image && !o.text))
-      throw new Error(`Round 2 must contain unlabelled images ${id}`);
-    if (q.round >= 3 && !q.prompt.image)
-      throw new Error(`Missing prompt image ${id}`);
+    function fieldError(field) { throw new Error(`Invalid content ${id}: ${field}`); }
+    function text(value, field) {
+      if (typeof value !== "string" || !value.trim()) fieldError(field);
+    }
+    function image(value, field) {
+      if (typeof value !== "string" || !/^[a-z0-9-]+$/.test(value)) fieldError(field);
+    }
+    for (const [field, value] of [["prompt", q.prompt], ...q.options.map((o, i) => [`options[${i}]`, o])]) {
+      if (!value || typeof value !== "object" || Array.isArray(value)) fieldError(field);
+      for (const key of ["text", "label"]) if (value[key] !== undefined) text(value[key], `${field}.${key}`);
+      if (value.image !== undefined) image(value.image, `${field}.image`);
+    }
+    if (q.round <= 2) text(q.prompt.text, "prompt.text");
+    else image(q.prompt.image, "prompt.image");
+    q.options.forEach((o, i) => {
+      if (q.round === 2) {
+        image(o.image, `options[${i}].image`);
+        if (o.text !== undefined) fieldError(`options[${i}].text (round 2 uses unlabelled images)`);
+      } else {
+        text(o.text, `options[${i}].text`);
+        if (o.image !== undefined) fieldError(`options[${i}].image (text answer required)`);
+      }
+    });
+    const visible = q.options.map(o => (q.round === 2 ? o.image : o.text).normalize("NFC").trim().toLocaleLowerCase("be-BY"));
+    if (new Set(visible).size !== 4) throw new Error(`Repeated options ${id}`);
     if (!["DRAFT", "APPROVED", "REJECTED"].includes(q.review?.status))
       throw new Error(`Missing review ${id}`);
     if (

@@ -83,3 +83,22 @@ test('full-content audit catches a wrong meaning even when option structure is v
   copy.questions[0].correctSlot=1;
   assert.throws(()=>auditContent(copy));
 });
+
+test('QA-54/55: export rejects malformed and visually ambiguous options with field context', () => {
+  function reject(round, mutate, field) {
+    const copy = structuredClone(catalog);
+    const q = copy.questions.find(q => q.round === round);
+    mutate(q);
+    assert.throws(() => catalogSql(copy), error => error.message.includes(`${q.key}:${q.version}`) && error.message.includes(field));
+  }
+  for (const round of [1,3,4]) reject(round, q => {
+    q.options[0].image = q.options[1].image = 'asset-27756f050e14a1cb';
+  }, 'options[0].image');
+  reject(1,q=>q.options[0].text=1,'options[0].text');
+  reject(1,q=>q.prompt.text='  ','prompt.text');
+  reject(1,q=>{delete q.options[0].text;q.options[0].image='r3-sun';},'options[0].text');
+  reject(3,q=>delete q.prompt.image,'prompt.image');
+  reject(2,q=>q.options[1].image=q.options[0].image,'Repeated options');
+  reject(1,q=>q.options[1].text=` ${q.options[0].text.toUpperCase()} `,'Repeated options');
+  reject(1,q=>q.options[0].label=123,'options[0].label');
+});
