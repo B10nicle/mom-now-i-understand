@@ -590,3 +590,19 @@ footer {
   .player .remote button { min-height: 0; padding: 0; }
   .player section:has(.remote) > .recovery-details { grid-column: 1; grid-row: 4; font-size: 12px; }
 }
+
+/* Compact shared-screen mode for a presentation window beside a video call. */
+@media (min-width: 800px) and (max-height: 700px) {
+  .shared { padding: 12px; justify-content: flex-start; }
+  .shared section:has(.answers) { margin: 0; padding: 14px; min-height: 0; }
+  .shared section:has(.answers) > h2 { font-size: 28px; margin: 6px 100px; }
+  .shared section:has(.answers) > .prompt { font-size: 34px; margin: 8px; }
+  .shared section:has(.answers) > .meta { font-size: 14px; }
+  .shared .question-with-timer > .timer { top: 48px; right: 16px; font-size: 40px; }
+  .shared .scene .illustration { height: 128px; }
+  .shared .answers { margin: 10px 0 0; gap: 10px; }
+  .shared .answers article { min-height: 84px; padding: 10px; font-size: 20px; line-height: 1.25; }
+  .shared .answers .illustration { height: 132px; }
+  .shared .answers p { margin: 4px 0; font-size: 14px; }
+  .shared .answers small { font-size: 11px; }
+}
