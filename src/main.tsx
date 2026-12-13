@@ -8,7 +8,7 @@ import {
   type CSSProperties,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { createGameClient, ApiError, BrowserStorageError, SessionExpiredError } from "./supabase-client.mjs";
+import { createGameClient, ApiError, BrowserStorageError, SessionExpiredError, snapshotReadOrder } from "./supabase-client.mjs";
 import {
   colors,
   colorNames,
@@ -29,6 +29,16 @@ import { qrDataUrl } from "./qr.mjs";
 import "./style.css";
 
 type Client = ReturnType<typeof createGameClient>;
+type Command = "start" | "advance" | "close" | "rematch";
+function confirmsCommand(before: Snapshot, next: Snapshot, kind: Command) {
+  if (before.code !== next.code) return false;
+  if (kind === "rematch") return before.gameId !== next.gameId;
+  if (before.gameId !== next.gameId || next.version <= before.version) return false;
+  if (kind === "start") return next.status !== "LOBBY";
+  if (kind === "close") return next.question?.id === before.question?.id && next.status === "ANSWER_REVEAL";
+  return next.status !== before.status || next.round !== before.round || next.position !== before.position;
+}
+const uncertain = (error: unknown) => !(error instanceof ApiError) || error.status >= 500;
 const env = (import.meta as ImportMeta & { env: Record<string, string> }).env;
 const configured = !!env.VITE_SUPABASE_URL && !!env.VITE_SUPABASE_ANON_KEY;
 let client: Client | undefined;
@@ -234,6 +244,8 @@ function App() {
     slot: number;
   }>();
   const answerFailure = useRef<{ id: string; slot: number } | undefined>(undefined);
+  const commandFailure = useRef<{ before: Snapshot; kind: Command } | undefined>(undefined);
+  const joinFailure = useRef<typeof route | undefined>(undefined);
   const keyboardAction = useRef(false);
   const hostControls = useRef<HTMLElement | null>(null);
   const playerQuestionFocus = useRef<HTMLHeadingElement | null>(null);
@@ -246,7 +258,9 @@ function App() {
   const generation = useRef(0);
   const latestSnapshot = useRef<Snapshot | undefined>(undefined);
   const clockReceivedAt = useRef(performance.now());
-  function receive(next: Snapshot) {
+  const settledRead = useRef(0);
+  function receive(next: Snapshot, requested = currentRoute.current) {
+    if (currentRoute.current !== requested || snapshotReadOrder(next) < settledRead.current) return;
     setLoadingFailure(false);
     const previous = latestSnapshot.current;
     if (
@@ -268,6 +282,7 @@ function App() {
     }
     clockReceivedAt.current = received;
     latestSnapshot.current = next;
+    settledRead.current = snapshotReadOrder(next);
     setSnapshot(next);
     setReceivedAt(received);
     setTick(now);
@@ -280,6 +295,24 @@ function App() {
       answerFailure.current = undefined;
       setError("");
     }
+    const command = commandFailure.current;
+    if (command && confirmsCommand(command.before, next, command.kind)) {
+      commandFailure.current = undefined;
+      setError("");
+    }
+    if (joinFailure.current === requested && next.playerId) {
+      joinFailure.current = undefined;
+      setError("");
+      if (requested.view === "join") go("play", requested.code);
+    }
+  }
+  function rejectRead(error: unknown, requested: typeof route, token: number) {
+    if (currentRoute.current !== requested || generation.current !== token || snapshotReadOrder(error) < settledRead.current) return;
+    settledRead.current = snapshotReadOrder(error);
+    setLoadingFailure(true);
+    setOnline(false);
+    if (error instanceof SessionExpiredError) setSessionExpired(true);
+    setConnectionError("Не удалось получить состояние. Проверь соединение или восстанови доступ.");
   }
   const createRequest = useRef(crypto.randomUUID());
   const shared = route.view === "screen";
@@ -296,6 +329,10 @@ function App() {
   }, []);
   useEffect(() => {
     generation.current++;
+    settledRead.current = 0;
+    answerFailure.current = undefined;
+    commandFailure.current = undefined;
+    joinFailure.current = undefined;
     keyboardAction.current = false;
     latestSnapshot.current = undefined;
     setSnapshot(undefined);
@@ -309,37 +346,38 @@ function App() {
     setHistoryLoaded(false);
     if (recoveryRoom.current !== route.code) setRecovery("");
     if (!client || !route.code || route.view === "join") return;
+    const requested = route, token = generation.current;
     return client.watch(
       route.code,
       (next: Snapshot) => {
-        receive(next);
+        receive(next, requested);
       },
       (error: unknown) => {
-        setLoadingFailure(true);
-        setOnline(false);
-        if (error instanceof SessionExpiredError) setSessionExpired(true);
-        setConnectionError(
-          "Не удалось получить состояние. Проверь соединение или восстанови доступ.",
-        );
+        rejectRead(error, requested, token);
       },
     );
   }, [route.code, route.view, retry]);
-  async function act(work: () => Promise<unknown>, answer?: { id: string; slot: number }) {
+  async function act(work: () => Promise<unknown>, answer?: { id: string; slot: number }, command?: Command) {
     if (inFlight.current) return;
     inFlight.current = true;
     setBusy(true);
     setError("");
+    answerFailure.current = undefined;
+    commandFailure.current = undefined;
     const token = generation.current;
     const requested = currentRoute.current;
+    const before = latestSnapshot.current;
     try {
       await work();
     } catch (e) {
-      if (e instanceof SessionExpiredError && generation.current === token) setSessionExpired(true);
-      if (generation.current === token) {
+      if (e instanceof SessionExpiredError && generation.current === token && currentRoute.current === requested) setSessionExpired(true);
+      if (generation.current === token && currentRoute.current === requested) {
         const confirmed = answer && latestSnapshot.current?.question?.id === answer.id &&
           latestSnapshot.current.question.myAnswer === answer.slot;
-        if (!confirmed) {
+        const commandConfirmed = command && before && latestSnapshot.current && confirmsCommand(before, latestSnapshot.current, command);
+        if (!confirmed && !commandConfirmed) {
           if (answer) answerFailure.current = answer;
+          if (command && before && uncertain(e)) commandFailure.current = { before, kind: command };
           setError(message(e));
         }
       }
@@ -348,9 +386,9 @@ function App() {
       if (client && requested.code && generation.current === token) {
         try {
           const next = (await client.snapshot(requested.code)) as Snapshot;
-          receive(next);
-        } catch {
-          setOnline(false);
+          if (generation.current === token) receive(next, requested);
+        } catch (error) {
+          rejectRead(error, requested, token);
         }
       }
       inFlight.current = false;
@@ -362,7 +400,22 @@ function App() {
     const code = route.code;
     await act(async () => {
       // Migration 002 still requires an internal avatar value; the UI uses names only.
-      const result = await client!.joinRoom(code, name, "fox");
+      let result;
+      try { result = await client!.joinRoom(code, name, "fox"); }
+      catch (error) {
+        if (uncertain(error)) {
+          if (currentRoute.current === requested) joinFailure.current = requested;
+          try {
+            const next = await client!.snapshot(code) as Snapshot;
+            if (next.playerId && currentRoute.current === requested) {
+              receive(next, requested);
+              if (requested.view === "join") go("play", code);
+              return;
+            }
+          } catch { /* Keep the uncertain registration error until a profile is confirmed. */ }
+        }
+        throw error;
+      }
       if (currentRoute.current !== requested) return;
       if (result.recoveryCode) {
         recoveryRoom.current = code;
@@ -641,7 +694,7 @@ function App() {
                                   !canControl || !snapshot.players?.length
                                 }
                                 onClick={() =>
-                                  void act(() => client!.start(route.code))
+                                  void act(() => client!.start(route.code), undefined, "start")
                                 }
                               >
                                 Начать игру
@@ -651,7 +704,7 @@ function App() {
                                 disabled={!canControl}
                                 onClick={() =>
                                   void act(() =>
-                                    client!.close(route.code, q!.id),
+                                    client!.close(route.code, q!.id), undefined, "close",
                                   )
                                 }
                               >
@@ -665,7 +718,7 @@ function App() {
                                     client!.advance(
                                       route.code,
                                       snapshot.version,
-                                    ),
+                                    ), undefined, "advance",
                                   )
                                 }
                               >
@@ -684,7 +737,7 @@ function App() {
                                     client!.rematch(
                                       route.code,
                                       snapshot.gameId,
-                                    ),
+                                    ), undefined, "rematch",
                                   )
                                 }
                               >
