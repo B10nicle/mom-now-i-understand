@@ -19,7 +19,8 @@ export class InvalidResponseError extends Error {
 }
 const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const snapshotReads = new WeakMap();
-export const snapshotReadOrder = value => snapshotReads.get(value) ?? 0;
+export const snapshotReadOrder = value => snapshotReads.get(value)?.order ?? 0;
+export const snapshotStartedAt = value => snapshotReads.get(value)?.startedAt;
 const nonempty = value => typeof value === "string" && !!value.trim();
 const resultRow = row => object(row) && nonempty(row.playerId) && typeof row.name === "string" &&
   Array.isArray(row.rounds) && row.rounds.length === 4 && row.rounds.every(Number.isFinite) &&
@@ -180,12 +181,13 @@ export function createGameClient({
     }),
     snapshot: async (code, signal) => {
       const order = ++readOrder;
+      const startedAt = performance.now();
       try {
         const value = validateSnapshot(await rpc("get_snapshot", codeArgs(code), signal));
-        snapshotReads.set(value, order);
+        snapshotReads.set(value, {order, startedAt});
         return value;
       } catch (error) {
-        if (object(error)) snapshotReads.set(error, order);
+        if (object(error)) snapshotReads.set(error, {order, startedAt});
         throw error;
       }
     },
