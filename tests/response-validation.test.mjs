@@ -13,3 +13,8 @@ test('QA-55: malformed question fields are rejected before reaching React',async
     await assert.rejects(client(JSON.stringify({question:{prompt:{text:'valid'},options:[tile,...Array(3).fill({text:'ok'})]}})).snapshot('ABCDEF12'),InvalidResponseError);
   }
 });
+
+test('player snapshots accept intentionally omitted prompt/options',async()=>{
+  const value={isHost:false,question:{id:'question',myAnswer:null}};
+  assert.deepEqual(await client(JSON.stringify(value)).snapshot('ABCDEF12'),value);
+});

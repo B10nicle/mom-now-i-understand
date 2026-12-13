@@ -30,8 +30,10 @@ function validateSnapshot(value) {
   if (q != null) {
     const tile = o => object(o) && (nonempty(o.text) || nonempty(o.image)) &&
       ["text", "image", "label"].every(k => o[k] === undefined || nonempty(o[k]));
-    if (!object(q) || !tile(q.prompt) || !Array.isArray(q.options) ||
-      q.options.length !== 4 || !q.options.every(tile)) throw new InvalidResponseError();
+    // Player snapshots intentionally omit host-only question content.
+    if (!object(q) || (q.prompt !== undefined && !tile(q.prompt)) ||
+      (q.options !== undefined && (!Array.isArray(q.options) ||
+      q.options.length !== 4 || !q.options.every(tile)))) throw new InvalidResponseError();
   }
   if (value.leaderboard !== undefined && (!Array.isArray(value.leaderboard) || !value.leaderboard.every(resultRow))) throw new InvalidResponseError();
   if (value.myResult != null && !resultRow(value.myResult)) throw new InvalidResponseError();
