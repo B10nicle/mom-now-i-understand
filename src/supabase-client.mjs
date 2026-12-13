@@ -18,6 +18,8 @@ export class InvalidResponseError extends Error {
   constructor() { super("invalid server response"); this.name = "InvalidResponseError"; }
 }
 const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const snapshotReads = new WeakMap();
+export const snapshotReadOrder = value => snapshotReads.get(value) ?? 0;
 const nonempty = value => typeof value === "string" && !!value.trim();
 const resultRow = row => object(row) && nonempty(row.playerId) && typeof row.name === "string" &&
   Array.isArray(row.rounds) && row.rounds.length === 4 && row.rounds.every(Number.isFinite) &&
@@ -69,6 +71,7 @@ export function createGameClient({
     session = null;
   }
   let authenticating;
+  let readOrder = 0;
 
   async function send(path, body, token, signal) {
     const controller = new AbortController();
@@ -173,7 +176,17 @@ export function createGameClient({
     rotateRecoveryCode: (code, recoveryCode) => rpc("rotate_recovery_code", {
       ...codeArgs(code), p_recovery_code: recoveryCode,
     }),
-    snapshot: async (code, signal) => validateSnapshot(await rpc("get_snapshot", codeArgs(code), signal)),
+    snapshot: async (code, signal) => {
+      const order = ++readOrder;
+      try {
+        const value = validateSnapshot(await rpc("get_snapshot", codeArgs(code), signal));
+        snapshotReads.set(value, order);
+        return value;
+      } catch (error) {
+        if (object(error)) snapshotReads.set(error, order);
+        throw error;
+      }
+    },
     start: (code) => rpc("start_game", codeArgs(code)),
     advance: (code, version) =>
       rpc("advance_game", { ...codeArgs(code), p_expected_version: version }),
