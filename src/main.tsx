@@ -8,7 +8,7 @@ import {
   type CSSProperties,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { createGameClient, ApiError, BrowserStorageError, SessionExpiredError, snapshotReadOrder } from "./supabase-client.mjs";
+import { createGameClient, ApiError, BrowserStorageError, SessionExpiredError, snapshotReadOrder, snapshotStartedAt } from "./supabase-client.mjs";
 import {
   colors,
   colorNames,
@@ -273,12 +273,14 @@ function App() {
     const sameDeadline = previous?.gameId === next.gameId &&
       previous?.question?.id === next.question?.id &&
       previous?.question?.deadlineAt === next.question?.deadlineAt;
-    let received = now;
+    // The first snapshot may already have expired in transit. Use the earliest
+    // possible server sampling time, including on reload, without trusting the wall clock.
+    let received = snapshotStartedAt(next) ?? now;
     if (sameDeadline && previous?.question && next.question) {
       const previousExpiry = clockReceivedAt.current +
         Date.parse(previous.question.deadlineAt) - Date.parse(previous.serverTime);
       const nextDuration = Date.parse(next.question.deadlineAt) - Date.parse(next.serverTime);
-      received = Math.min(now, previousExpiry - nextDuration);
+      received = Math.min(received, previousExpiry - nextDuration);
     }
     clockReceivedAt.current = received;
     latestSnapshot.current = next;
